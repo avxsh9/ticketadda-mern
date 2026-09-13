@@ -1,0 +1,520 @@
+// Ticket Adda — Enterprise Multi-Tenant Ticketing Database Schema
+// Optimized for PostgreSQL in Production and SQLite for zero-config local development
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String            @id @default(cuid())
+  email             String            @unique
+  phone             String?           @unique
+  passwordHash      String?
+  name              String
+  role              String            @default("CUSTOMER") // CUSTOMER | ORGANIZER | ADMIN | SUPER_ADMIN
+  status            String            @default("ACTIVE") // ACTIVE | SUSPENDED | DISABLED | TRASHED
+  avatarUrl         String?
+  isEmailVerified   Boolean           @default(false)
+  emailVerifiedAt   DateTime?
+  isPhoneVerified   Boolean           @default(false)
+  phoneVerifiedAt   DateTime?
+  trashedAt         DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  organizers        Organizer[]
+  orders            Order[]
+  checkInsPerformed CheckIn[]         @relation("StaffCheckIns")
+  refundsProcessed  Refund[]          @relation("StaffRefunds")
+  auditLogs         AuditLog[]
+  notifications     Notification[]
+  staffAssignments  StaffAssignment[]
+
+  @@index([email])
+  @@index([role])
+  @@index([status])
+}
+
+model OtpVerification {
+  id         String    @id @default(cuid())
+  identifier String    // email or phone
+  codeHash   String
+  purpose    String    @default("LOGIN") // LOGIN | VERIFICATION | PASSWORD_RESET
+  expiresAt  DateTime
+  usedAt     DateTime?
+  attempts   Int       @default(0)
+  createdAt  DateTime  @default(now())
+
+  @@index([identifier, purpose])
+}
+
+model Organizer {
+  id                 String    @id @default(cuid())
+  userId             String
+  companyName        String    // e.g. "The Eventbash"
+  slug               String    @unique
+  description        String?
+  contactEmail       String
+  contactPhone       String?
+  logoUrl            String?
+  bannerUrl          String?
+  isVerified         Boolean   @default(false)
+  bankAccountDetails String?   // JSON string of encrypted settlement details
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  events             Event[]
+
+  @@index([slug])
+  @@index([userId])
+}
+
+model Venue {
+  id            String    @id @default(cuid())
+  name          String
+  slug          String    @unique
+  address       String
+  city          String
+  state         String
+  postalCode    String
+  latitude      Float?
+  longitude     Float?
+  capacity      Int
+  googleMapsUrl String?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  events        Event[]
+
+  @@index([city])
+  @@index([slug])
+}
+
+model Event {
+  id              String      @id @default(cuid())
+  organizerId     String
+  venueId         String
+  title           String      // e.g. "The Eventbash Dandiya Night 2026"
+  slug            String      @unique
+  tagline         String?
+  description     String
+  category        String      @default("FESTIVAL") // FESTIVAL | CONCERT | COLLEGE | SPORTS | MOVIE | EXPERIENCE
+  tags            String?     // JSON array of strings
+  bannerUrl       String
+  posterUrl       String
+  galleryUrls     String?     // JSON array of image URLs
+  startDate       DateTime
+  endDate         DateTime
+  gatesOpenTime   String?     // e.g. "06:30 PM"
+  ageRestriction  String?     // e.g. "Open to All" or "18+"
+  dressCode       String?     // e.g. "Traditional Festive Attire"
+  status          String      @default("PUBLISHED") // DRAFT | PUBLISHED | SOLD_OUT | CANCELLED | COMPLETED | ARCHIVED
+  isFeatured      Boolean     @default(false)
+  city            String      @default("Bengaluru")
+  seoTitle        String?
+  seoDescription  String?
+  termsConditions String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  organizer       Organizer   @relation(fields: [organizerId], references: [id], onDelete: Cascade)
+  venue           Venue       @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  ticketTypes     TicketType[]
+  orders          Order[]
+  coupons         Coupon[]
+  staffAssignments StaffAssignment[]
+
+  @@index([slug])
+  @@index([category])
+  @@index([status])
+  @@index([startDate])
+  @@index([city])
+}
+
+model TicketType {
+  id                  String            @id @default(cuid())
+  eventId             String
+  name                String            // e.g. "Early Bird Female", "Couple Pass", "VIP Lounge"
+  category            String            @default("GENERAL") // GENERAL | VIP | TABLE | COUPLE | FAMILY
+  description         String?
+  priceInPaise        Int               // e.g. 49900 for ₹499.00
+  originalPriceInPaise Int?             // Strikethrough price for discount psychology
+  currency            String            @default("INR")
+  totalCapacity       Int
+  maxPerOrder         Int               @default(6)
+  salesStartTime      DateTime?
+  salesEndTime        DateTime?
+  sortOrder           Int               @default(0)
+  status              String            @default("ACTIVE") // ACTIVE | PAUSED | SOLD_OUT
+  isHidden            Boolean           @default(false)
+  isComplimentary     Boolean           @default(false)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  event               Event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  inventory           TicketInventory?
+  reservations        TicketReservation[]
+  orderItems          OrderItem[]
+  tickets             Ticket[]
+
+  @@index([eventId])
+  @@index([status])
+}
+
+model TicketInventory {
+  id            String      @id @default(cuid())
+  ticketTypeId  String      @unique
+  totalCapacity Int
+  reservedCount Int         @default(0)
+  soldCount     Int         @default(0)
+  version       Int         @default(0) // Optimistic locking
+  updatedAt     DateTime    @updatedAt
+
+  ticketType    TicketType  @relation(fields: [ticketTypeId], references: [id], onDelete: Cascade)
+
+  @@index([ticketTypeId])
+}
+
+model TicketReservation {
+  id           String      @id @default(cuid())
+  orderId      String
+  ticketTypeId String
+  quantity     Int
+  expiresAt    DateTime    // 10-minute hold TTL
+  releasedAt   DateTime?
+  createdAt    DateTime    @default(now())
+
+  ticketType   TicketType  @relation(fields: [ticketTypeId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([expiresAt])
+}
+
+model Order {
+  id                  String      @id @default(cuid())
+  orderNumber         String      @unique // e.g. "TA-2026-98124"
+  userId              String?
+  eventId             String
+  customerName        String
+  customerEmail       String
+  customerPhone       String
+  subtotalInPaise     Int
+  discountInPaise     Int         @default(0)
+  platformFeeInPaise  Int         @default(0)
+  gstInPaise          Int         @default(0)
+  totalAmountInPaise  Int
+  currency            String      @default("INR")
+  status              String      @default("PENDING") // PENDING | RESERVED | PAID | FAILED | EXPIRED | REFUNDED
+  expiresAt           DateTime?   // TTL lock expiry
+  paidAt              DateTime?
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+
+  user                User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  event               Event       @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  orderItems          OrderItem[]
+  payments            Payment[]
+  tickets             Ticket[]
+  refunds             Refund[]
+
+  @@index([orderNumber])
+  @@index([userId])
+  @@index([eventId])
+  @@index([status])
+  @@index([customerEmail])
+}
+
+model OrderItem {
+  id               String      @id @default(cuid())
+  orderId          String
+  ticketTypeId     String
+  quantity         Int
+  unitPriceInPaise Int
+  subtotalInPaise  Int
+
+  order            Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  ticketType       TicketType  @relation(fields: [ticketTypeId], references: [id], onDelete: Restrict)
+  tickets          Ticket[]
+
+  @@index([orderId])
+  @@index([ticketTypeId])
+}
+
+model Payment {
+  id                String      @id @default(cuid())
+  orderId           String
+  gateway           String      @default("RAZORPAY")
+  gatewayOrderId    String?     @unique
+  gatewayPaymentId  String?     @unique
+  gatewaySignature  String?
+  amountInPaise     Int
+  currency          String      @default("INR")
+  method            String?     // UPI | CARD | NETBANKING | WALLET
+  status            String      @default("INITIATED") // INITIATED | SUCCESS | FAILED | REFUNDED
+  errorDetails      String?     // JSON error info
+  rawResponse       String?     // JSON raw payload
+  verifiedAt        DateTime?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  order             Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  refunds           Refund[]
+
+  @@index([orderId])
+  @@index([gatewayOrderId])
+  @@index([gatewayPaymentId])
+  @@index([status])
+}
+
+model Ticket {
+  id            String      @id @default(cuid())
+  orderId       String
+  orderItemId   String
+  ticketTypeId  String
+  ticketCode    String      @unique // e.g. "TA-DAN-2026-X891"
+  attendeeName  String
+  attendeeEmail String?
+  attendeePhone String?
+  qrData        String      // Encrypted or signed token payload
+  qrSignature   String      // HMAC-SHA256 signature for offline/online security
+  status        String      @default("VALID") // VALID | USED | CANCELLED | REFUNDED
+  issuedAt      DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  order         Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderItem     OrderItem   @relation(fields: [orderItemId], references: [id], onDelete: Restrict)
+  ticketType    TicketType  @relation(fields: [ticketTypeId], references: [id], onDelete: Restrict)
+  checkIns      CheckIn[]
+
+  @@index([ticketCode])
+  @@index([orderId])
+  @@index([status])
+}
+
+model CheckIn {
+  id              String    @id @default(cuid())
+  ticketId        String
+  scannedByUserId String?
+  gateName        String    @default("Main Gate")
+  deviceId        String?
+  scannedAt       DateTime  @default(now())
+  status          String    // SUCCESS | ALREADY_CHECKED_IN | INVALID
+  failureReason   String?
+
+  ticket          Ticket    @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  scannedByUser   User?     @relation("StaffCheckIns", fields: [scannedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([ticketId])
+  @@index([scannedAt])
+  @@index([status])
+}
+
+model Coupon {
+  id                 String    @id @default(cuid())
+  code               String    @unique
+  discountType       String    @default("PERCENTAGE") // PERCENTAGE | FLAT
+  discountValue      Int       // Percentage (e.g. 10 for 10%) or Flat paise (e.g. 10000 for ₹100)
+  minOrderInPaise    Int       @default(0)
+  maxDiscountInPaise Int?
+  maxUses            Int?
+  usedCount          Int       @default(0)
+  validFrom          DateTime  @default(now())
+  validUntil         DateTime?
+  isActive           Boolean   @default(true)
+  eventId            String?
+
+  event              Event?    @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  @@index([code])
+  @@index([isActive])
+}
+
+model Refund {
+  id                String    @id @default(cuid())
+  orderId           String
+  paymentId         String?
+  amountInPaise     Int
+  reason            String
+  status            String    @default("PENDING") // PENDING | APPROVED | REJECTED | INITIATED | PROCESSED | FAILED
+  gatewayRefundId   String?
+  initiatedByUserId String?
+  processedAt       DateTime?
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  order             Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  payment           Payment?  @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+  initiatedByUser   User?     @relation("StaffRefunds", fields: [initiatedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([status])
+}
+
+model Notification {
+  id                String    @id @default(cuid())
+  userId            String?
+  type              String    // EMAIL | SMS | WHATSAPP
+  recipient         String    // email address or phone number
+  subject           String?
+  content           String
+  template          String?   // ORDER_CONFIRMATION | EMAIL_OTP | REFUND_NOTICE | PAYMENT_FAILED | SYSTEM_ALERT | TEST_EMAIL
+  provider          String?   @default("HOSTINGER_SMTP") // HOSTINGER_SMTP | WHATSAPP_CLOUD_API
+  providerMessageId String?
+  errorMessage      String?
+  metadata          String?   // JSON string
+  orderId           String?
+  status            String    @default("PENDING") // PENDING | SENT | FAILED
+  sentAt            DateTime?
+  createdAt         DateTime  @default(now())
+
+  user              User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([recipient])
+  @@index([status])
+  @@index([orderId])
+  @@index([orderId, template])
+}
+
+
+model AuditLog {
+  id           String    @id @default(cuid())
+  userId       String?
+  actorRole    String    @default("SYSTEM")
+  action       String    // e.g. "ORDER_CREATED", "CHECKIN_SUCCESS", "PRICE_MODIFIED"
+  resourceType String    // e.g. "ORDER", "TICKET", "EVENT"
+  resourceId   String?
+  ipAddress    String?
+  userAgent    String?
+  payload      String?   // JSON string
+  createdAt    DateTime  @default(now())
+
+  user         User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+  @@index([resourceType, resourceId])
+  @@index([createdAt])
+}
+
+model SystemSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String   // JSON value or string
+  category    String   @default("GENERAL") // GENERAL | PAYMENTS | FEES | NOTIFICATIONS | SECURITY | FEATURE_FLAGS
+  description String?
+  updatedAt   DateTime @updatedAt
+
+  @@index([key])
+  @@index([category])
+}
+
+model SiteContent {
+  id        String   @id @default(cuid())
+  section   String   @unique // ANNOUNCEMENT_BAR | HERO_BANNER | HOMEPAGE_PROMO
+  title     String?
+  content   String   // JSON string containing configuration/text
+  isActive  Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+
+  @@index([section])
+}
+
+model StaffAssignment {
+  id        String   @id @default(cuid())
+  userId    String
+  eventId   String
+  gateName  String   @default("Main Gate")
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
+  @@index([userId])
+  @@index([eventId])
+}
+
+model Category {
+  id            String        @id @default(cuid())
+  name          String        @unique
+  slug          String        @unique
+  description   String?
+  icon          String?
+  sortOrder     Int           @default(0)
+  isActive      Boolean       @default(true)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  subcategories Subcategory[]
+
+  @@index([slug])
+  @@index([isActive])
+}
+
+model Subcategory {
+  id          String    @id @default(cuid())
+  categoryId  String
+  name        String
+  slug        String
+  description String?
+  isActive    Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, slug])
+  @@index([categoryId])
+}
+
+model City {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  state     String
+  country   String   @default("India")
+  isPopular Boolean  @default(false)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([slug])
+  @@index([isActive])
+}
+
+model WhatsAppMessageLog {
+  id             String    @id @default(cuid())
+  wamid          String?   @unique
+  recipientPhone String
+  messageType    String    @default("OTP") // OTP | TEST | NOTIFICATION
+  templateName   String?
+  status         String    @default("PENDING") // PENDING | SENT | DELIVERED | READ | FAILED
+  errorCode      String?
+  errorMessage   String?
+  metadata       String?   // JSON string
+  sentAt         DateTime?
+  deliveredAt    DateTime?
+  readAt         DateTime?
+  failedAt       DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([recipientPhone])
+  @@index([status])
+  @@index([wamid])
+  @@index([createdAt])
+}
+
+
+
