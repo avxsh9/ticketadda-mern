@@ -66,7 +66,7 @@ export async function POST(req: Request) {
         });
       }
 
-      if (currentEventId && order.eventId !== currentEventId) {
+      if (currentEventId && currentEventId !== 'ALL' && order.eventId !== currentEventId) {
         return NextResponse.json({
           status: 'WRONG_EVENT',
           message: `ENTRY DENIED: Booking pass is for "${order.event.title}", not the selected event!`,
@@ -233,7 +233,7 @@ export async function POST(req: Request) {
     }
 
     // 2. Event Match Verification
-    if (currentEventId && ticket.order.eventId !== currentEventId) {
+    if (currentEventId && currentEventId !== 'ALL' && ticket.order.eventId !== currentEventId) {
       return NextResponse.json({
         status: 'WRONG_EVENT',
         message: `ENTRY DENIED: Ticket is for "${ticket.order.event.title}", not the selected event!`,

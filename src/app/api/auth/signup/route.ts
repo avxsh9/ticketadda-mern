@@ -22,7 +22,8 @@ function normalizePhone(rawPhone: string): string {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { name, email, phone, password, confirmPassword } = body;
+    const { name, email, phone, password, confirmPassword, accountType = 'BUYER' } = body;
+    const targetRole = accountType === 'ORGANIZER' ? 'ORGANIZER' : 'CUSTOMER';
 
     // 1. Basic validation
     if (!name || typeof name !== 'string' || name.trim().length < 2) {
@@ -137,29 +138,63 @@ export async function POST(req: Request) {
     }
 
     // 5. Create or update user in unverified state
+    let createdUserId = '';
     if (existingUser) {
+      createdUserId = existingUser.id;
       await prisma.user.update({
         where: { id: existingUser.id },
         data: {
           name: name.trim(),
           phone: cleanPhone,
           passwordHash,
+          role: targetRole,
           isEmailVerified: false,
           emailVerifiedAt: null,
         },
       });
     } else {
-      await prisma.user.create({
+      const newUser = await prisma.user.create({
         data: {
           email: cleanEmail,
           name: name.trim(),
           phone: cleanPhone,
           passwordHash,
-          role: 'CUSTOMER',
+          role: targetRole,
           isEmailVerified: false,
           isPhoneVerified: false,
         },
       });
+      createdUserId = newUser.id;
+    }
+
+    // If signed up as an ORGANIZER, ensure an Organizer company record exists
+    if (targetRole === 'ORGANIZER' && createdUserId) {
+      const existingOrg = await prisma.organizer.findFirst({
+        where: { userId: createdUserId },
+      });
+
+      if (!existingOrg) {
+        const orgName = `${name.trim()}'s Productions`;
+        const slug =
+          name
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '') +
+          '-' +
+          Math.floor(100 + Math.random() * 900);
+
+        await prisma.organizer.create({
+          data: {
+            userId: createdUserId,
+            companyName: orgName,
+            slug,
+            contactEmail: cleanEmail,
+            contactPhone: cleanPhone,
+            isVerified: true,
+          },
+        });
+      }
     }
 
     // 6. Invalidate prior unused OTPs

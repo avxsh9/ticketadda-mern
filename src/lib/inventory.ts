@@ -1,4 +1,5 @@
 import { prisma } from './prisma';
+import { Prisma } from '@prisma/client';
 
 const HOLD_DURATION_MS = 10 * 60 * 1000; // 10 minutes
 
@@ -17,7 +18,7 @@ export async function cleanupExpiredReservations(): Promise<number> {
   if (expired.length === 0) return 0;
 
   for (const res of expired) {
-    await prisma.$transaction(async (tx) => {
+    await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       // Release reserved counter
       await tx.ticketInventory.updateMany({
         where: { ticketTypeId: res.ticketTypeId },
@@ -59,7 +60,7 @@ export async function reserveTicketQuantities(
   const expiresAt = new Date(Date.now() + HOLD_DURATION_MS);
 
   try {
-    return await prisma.$transaction(async (tx) => {
+    return await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       for (const item of items) {
         if (item.quantity <= 0) continue;
 
@@ -115,7 +116,7 @@ export async function commitSoldTickets(orderId: string): Promise<void> {
   });
 
   const now = new Date();
-  await prisma.$transaction(async (tx) => {
+  await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
     for (const res of reservations) {
       await tx.ticketInventory.updateMany({
         where: { ticketTypeId: res.ticketTypeId },
@@ -143,7 +144,7 @@ export async function releaseOrderReservation(orderId: string): Promise<void> {
   });
 
   const now = new Date();
-  await prisma.$transaction(async (tx) => {
+  await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
     for (const res of reservations) {
       await tx.ticketInventory.updateMany({
         where: { ticketTypeId: res.ticketTypeId },

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { Prisma } from '@prisma/client';
 import { getCurrentUser, requireAuth } from '@/lib/auth-server';
 import { logAudit } from '@/lib/audit';
 import { generateTicketSignature, generateQrDataUrl } from '@/lib/qr';
@@ -13,7 +14,7 @@ export async function GET(req: Request) {
     const status = searchParams.get('status');
     const eventId = searchParams.get('eventId');
 
-    const where: any = {};
+    const where: Prisma.OrderWhereInput = {};
     if (status && status !== 'ALL') {
       where.status = status;
     }
@@ -73,7 +74,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: 'Order is already refunded' }, { status: 400 });
       }
 
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
         // Mark all tickets as REFUNDED
         await tx.ticket.updateMany({
           where: { orderId: order.id },
@@ -136,7 +137,7 @@ export async function POST(req: Request) {
 
       if (!order) return NextResponse.json({ error: 'Order not found' }, { status: 404 });
 
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
         // Release reservations if any
         await tx.ticketReservation.deleteMany({ where: { orderId: order.id } });
 
@@ -320,7 +321,7 @@ export async function POST(req: Request) {
       const subtotal = tier.priceInPaise * parsedQty;
       const orderNumber = `TA-MANUAL-${Math.floor(100000 + Math.random() * 900000)}`;
 
-      const createdOrder = await prisma.$transaction(async (tx) => {
+      const createdOrder = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
         // Create Order
         const ord = await tx.order.create({
           data: {
@@ -463,7 +464,7 @@ export async function DELETE(req: Request) {
 
     // ACTION 1: PERMANENT WIPE / HARD DELETE
     if (action === 'PERMANENT') {
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
         // If order was PAID, release sold capacity back to inventory
         if (order.status === 'PAID') {
           for (const item of order.orderItems) {
@@ -514,7 +515,7 @@ export async function DELETE(req: Request) {
     }
 
     // ACTION 2: CANCEL & ARCHIVE (Safe Deletion with Capacity Release)
-    await prisma.$transaction(async (tx) => {
+    await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       // Release reservations
       await tx.ticketReservation.deleteMany({ where: { orderId: order.id } });
 

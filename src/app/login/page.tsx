@@ -36,6 +36,7 @@ function LoginContent() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [otp, setOtp] = useState('');
+  const [accountType, setAccountType] = useState<'BUYER' | 'ORGANIZER'>('BUYER');
 
   // UI States
   const [showPassword, setShowPassword] = useState(false);
@@ -165,6 +166,7 @@ function LoginContent() {
           phone: cleanPhone,
           password,
           confirmPassword,
+          accountType,
         }),
       });
 
@@ -558,6 +560,62 @@ function LoginContent() {
           {/* =============================================================== */}
           {mode === 'SIGN_UP' && (
             <form onSubmit={handleSignUp}>
+              {/* Account Type Selector (Organiser vs Buyer) */}
+              <div style={{ marginBottom: '18px' }}>
+                <label style={{ display: 'block', fontSize: '0.82rem', color: '#374151', fontWeight: 700, marginBottom: '8px' }}>
+                  I am registering as:
+                </label>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                  <button
+                    type="button"
+                    onClick={() => setAccountType('BUYER')}
+                    style={{
+                      padding: '12px 10px',
+                      borderRadius: '8px',
+                      border: accountType === 'BUYER' ? '2px solid #FF5500' : '1px solid #D1D5DB',
+                      background: accountType === 'BUYER' ? '#FFF5F0' : '#FFFFFF',
+                      textAlign: 'left',
+                      cursor: 'pointer',
+                      transition: 'all 0.15s ease',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+                      <span style={{ fontSize: '1.1rem' }}>🎟️</span>
+                      <strong style={{ fontSize: '0.86rem', color: accountType === 'BUYER' ? '#FF5500' : '#111827' }}>
+                        Ticket Buyer
+                      </strong>
+                    </div>
+                    <div style={{ fontSize: '0.72rem', color: '#6B7280', lineHeight: 1.3 }}>
+                      Discover festivals &amp; attend events
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setAccountType('ORGANIZER')}
+                    style={{
+                      padding: '12px 10px',
+                      borderRadius: '8px',
+                      border: accountType === 'ORGANIZER' ? '2px solid #FF5500' : '1px solid #D1D5DB',
+                      background: accountType === 'ORGANIZER' ? '#FFF5F0' : '#FFFFFF',
+                      textAlign: 'left',
+                      cursor: 'pointer',
+                      transition: 'all 0.15s ease',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+                      <span style={{ fontSize: '1.1rem' }}>🎪</span>
+                      <strong style={{ fontSize: '0.86rem', color: accountType === 'ORGANIZER' ? '#FF5500' : '#111827' }}>
+                        Event Organiser
+                      </strong>
+                    </div>
+                    <div style={{ fontSize: '0.72rem', color: '#6B7280', lineHeight: 1.3 }}>
+                      Publish events &amp; manage box office
+                    </div>
+                  </button>
+                </div>
+              </div>
+
               {/* Full Name */}
               <div style={{ marginBottom: '14px' }}>
                 <label style={{ display: 'block', fontSize: '0.82rem', color: '#374151', fontWeight: 600, marginBottom: '6px' }}>

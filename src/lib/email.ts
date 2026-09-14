@@ -6,6 +6,7 @@ import {
   renderOrderConfirmationEmail,
   renderRefundEmail,
   renderTestEmail,
+  type TicketPassItem,
 } from './email-templates';
 
 export interface SendEmailOptions {
@@ -350,8 +351,15 @@ export async function sendOrderConfirmationEmail(orderId: string): Promise<boole
     const masterQrCid = 'master-gate-pass-qr';
 
     // Enrich ticket items list for attendees breakdown
-    const ticketItems = await Promise.all(
-      order.tickets.map(async (t) => {
+    const ticketItems: TicketPassItem[] = await Promise.all(
+      order.tickets.map(async (t: {
+        id: string;
+        ticketCode: string;
+        attendeeName: string;
+        qrData: string | null;
+        qrSignature: string | null;
+        ticketType?: { name: string } | null;
+      }) => {
         let qrCodeDataUrl = t.qrData;
         if (!qrCodeDataUrl || !qrCodeDataUrl.startsWith('data:image/')) {
           const sig = t.qrSignature || generateTicketSignature(t.ticketCode, order.eventId);

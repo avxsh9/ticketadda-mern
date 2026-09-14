@@ -118,19 +118,37 @@ export async function GET(req: Request) {
       }),
     ]);
 
-    const totalRevenueInPaise = allPaidOrders.reduce((sum, o) => sum + o.totalAmountInPaise, 0);
-    const todayRevenueInPaise = todayPaidOrders.reduce((sum, o) => sum + o.totalAmountInPaise, 0);
+    const totalRevenueInPaise = allPaidOrders.reduce(
+      (sum: number, o: { totalAmountInPaise: number }) => sum + o.totalAmountInPaise,
+      0
+    );
+    const todayRevenueInPaise = todayPaidOrders.reduce(
+      (sum: number, o: { totalAmountInPaise: number }) => sum + o.totalAmountInPaise,
+      0
+    );
     const totalRefundedInPaise = refundRecords
-      .filter((r) => r.status === 'PROCESSED')
-      .reduce((sum, r) => sum + r.amountInPaise, 0);
+      .filter((r: { status: string; amountInPaise: number }) => r.status === 'PROCESSED')
+      .reduce((sum: number, r: { amountInPaise: number }) => sum + r.amountInPaise, 0);
 
-    const totalCapacity = allInventories.reduce((sum, inv) => sum + inv.totalCapacity, 0);
-    const totalInventorySold = allInventories.reduce((sum, inv) => sum + inv.soldCount, 0);
+    const totalCapacity = allInventories.reduce(
+      (sum: number, inv: { totalCapacity: number }) => sum + inv.totalCapacity,
+      0
+    );
+    const totalInventorySold = allInventories.reduce(
+      (sum: number, inv: { soldCount: number }) => sum + inv.soldCount,
+      0
+    );
     const totalRemainingCapacity = Math.max(0, totalCapacity - totalInventorySold);
 
     // Primary event for deep drilldown
     const primaryEvent = eventsList[0] || null;
-    const tierStats = primaryEvent?.ticketTypes.map((tier) => {
+    const tierStats = primaryEvent?.ticketTypes.map((tier: {
+      id: string;
+      name: string;
+      priceInPaise: number;
+      totalCapacity: number;
+      inventory?: { totalCapacity: number; soldCount: number; reservedCount: number } | null;
+    }) => {
       const cap = tier.inventory?.totalCapacity || tier.totalCapacity;
       const sold = tier.inventory?.soldCount || 0;
       const reserved = tier.inventory?.reservedCount || 0;

@@ -31,6 +31,7 @@ import {
   Ticket,
 } from 'lucide-react';
 import { getSavedCity, setSavedCity, isGpsDetected } from '@/lib/location';
+import SpotlightModal from '@/components/SpotlightModal';
 
 interface EventItem {
   id: string;
@@ -185,7 +186,10 @@ export default function HomePage() {
   });
 
   return (
-    <div style={{ background: 'var(--bg-canvas)', color: 'var(--text-primary)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <div style={{ background: 'var(--bg-canvas)', color: 'var(--text-primary)', minHeight: '100vh', overflowX: 'clip' }}>
+      {/* Spotlight Pop-up Modal Banner for Flagship Dandiya Night */}
+      <SpotlightModal />
+
       {/* ========================================================
           1. HERO SECTION (MODERN LIGHT EDITORIAL WITH FLOATING CARDS)
           ======================================================== */}

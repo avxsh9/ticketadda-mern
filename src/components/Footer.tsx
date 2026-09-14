@@ -212,7 +212,15 @@ export default function Footer() {
               Support &amp; Trust
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.84rem', color: '#4B5563' }}>
-              <div>Concierge: contact@ticketadda.in</div>
+              <Link href="/contact" style={{ color: '#4B5563', textDecoration: 'none' }}>
+                Concierge Helpdesk: contact@ticketadda.in
+              </Link>
+              <Link href="/refund" style={{ color: '#4B5563', textDecoration: 'none' }}>
+                Cancellation &amp; Refund Policy
+              </Link>
+              <Link href="/about" style={{ color: '#4B5563', textDecoration: 'none' }}>
+                About Ticket Adda
+              </Link>
               <a
                 href="https://wa.me/919310429158?text=Hi%20Ticket%20Adda%20Team%2C%20I%20need%20assistance"
                 target="_blank"
@@ -256,12 +264,26 @@ export default function Footer() {
           <div>
             © {new Date().getFullYear()} Ticket Adda Technologies (ticketadda.in). All rights reserved.
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-            <span>Privacy Policy</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            <Link href="/privacy" style={{ color: '#4B5563', textDecoration: 'none' }}>
+              Privacy Policy
+            </Link>
             <span>•</span>
-            <span>Terms of Service</span>
+            <Link href="/terms" style={{ color: '#4B5563', textDecoration: 'none' }}>
+              Terms of Service
+            </Link>
             <span>•</span>
-            <span>Cashfree Verified Gateway</span>
+            <Link href="/refund" style={{ color: '#4B5563', textDecoration: 'none' }}>
+              Refund Policy
+            </Link>
+            <span>•</span>
+            <Link href="/contact" style={{ color: '#4B5563', textDecoration: 'none' }}>
+              Contact Us
+            </Link>
+            <span>•</span>
+            <Link href="/about" style={{ color: '#4B5563', textDecoration: 'none' }}>
+              About
+            </Link>
             <span>•</span>
 
             <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>

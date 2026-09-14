@@ -4842,10 +4842,11 @@ export default function AdminConsolePage() {
             {/* MODAL FORM BODY */}
             <form onSubmit={handleSaveEvent} style={{ overflowY: 'auto', padding: '24px', flex: 1 }}>
               {/* SECTION 1: BASIC INFO */}
+              {/* SECTION 1: BASIC INFO */}
               {eventModal.activeSection === 'basic' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Event Name / Title *</label>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Event Name / Title *</label>
                     <input
                       type="text"
                       required
@@ -4859,41 +4860,41 @@ export default function AdminConsolePage() {
                         }));
                       }}
                       placeholder="e.g. The Eventbash Dandiya Night 2026"
-                      style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                      style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                     />
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>URL Slug *</label>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>URL Slug *</label>
                       <input
                         type="text"
                         required
                         value={eventModal.formData.slug}
                         onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, slug: e.target.value } }))}
                         placeholder="the-eventbash-dandiya-night-2026"
-                        style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                       />
                     </div>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Short Tagline</label>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Short Tagline</label>
                       <input
                         type="text"
                         value={eventModal.formData.tagline || ''}
                         onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, tagline: e.target.value } }))}
                         placeholder="Bengaluru's Most Premium Navratri Dandiya Festival"
-                        style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                       />
                     </div>
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Category *</label>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Category *</label>
                       <select
                         value={eventModal.formData.category}
                         onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, category: e.target.value } }))}
-                        style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                       >
                         {categoriesList.map((c) => (
                           <option key={c.id} value={c.slug}>{c.name}</option>
@@ -4901,11 +4902,11 @@ export default function AdminConsolePage() {
                       </select>
                     </div>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Organizer Entity *</label>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Organizer Entity *</label>
                       <select
                         value={eventModal.formData.organizerId}
                         onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, organizerId: e.target.value } }))}
-                        style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                       >
                         <option value="">Select Official Organizer</option>
                         {organizersList.map((org) => (
@@ -4916,14 +4917,14 @@ export default function AdminConsolePage() {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Comprehensive Event Description *</label>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Comprehensive Event Description *</label>
                     <textarea
                       required
                       rows={5}
                       value={eventModal.formData.description}
                       onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, description: e.target.value } }))}
                       placeholder="Detailed event overview, headlining artists, food stalls, and experience highlights..."
-                      style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                      style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem', lineHeight: 1.4 }}
                     />
                   </div>
                 </div>
@@ -4933,10 +4934,10 @@ export default function AdminConsolePage() {
               {eventModal.activeSection === 'media' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                   {/* Hero Banner Upload */}
-                  <div style={{ border: '1px dashed var(--border-subtle)', padding: '16px', borderRadius: 'var(--radius-sm)' }}>
+                  <div style={{ border: '1px dashed #D1D5DB', padding: '16px', borderRadius: 'var(--radius-sm)', background: '#FAFAF9' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                      <label style={{ fontSize: '0.86rem', fontWeight: 700 }}>Main Hero Banner (1600x900 recommended)</label>
-                      <label style={{ padding: '4px 10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', cursor: 'pointer', fontSize: '0.78rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <label style={{ fontSize: '0.86rem', fontWeight: 700, color: '#111827' }}>Main Hero Banner (1600x900 recommended)</label>
+                      <label style={{ padding: '4px 10px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', cursor: 'pointer', fontSize: '0.78rem', display: 'flex', alignItems: 'center', gap: '4px', color: '#111827' }}>
                         <Upload size={12} />
                         <span>Upload File</span>
                         <input
@@ -4954,20 +4955,20 @@ export default function AdminConsolePage() {
                       value={eventModal.formData.bannerUrl}
                       onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, bannerUrl: e.target.value } }))}
                       placeholder="Enter image URL or upload directly above"
-                      style={{ width: '100%', padding: '8px 10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff', fontSize: '0.84rem', marginBottom: '8px' }}
+                      style={{ width: '100%', padding: '8px 10px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.84rem', marginBottom: '8px' }}
                     />
                     {eventModal.formData.bannerUrl && (
-                      <div style={{ width: '100%', height: '140px', borderRadius: 'var(--radius-xs)', overflow: 'hidden', border: '1px solid var(--border-hairline)' }}>
+                      <div style={{ width: '100%', height: '140px', borderRadius: 'var(--radius-xs)', overflow: 'hidden', border: '1px solid #E5E7EB' }}>
                         <img src={eventModal.formData.bannerUrl} alt="Hero preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
                     )}
                   </div>
 
                   {/* Poster Thumbnail Upload */}
-                  <div style={{ border: '1px dashed var(--border-subtle)', padding: '16px', borderRadius: 'var(--radius-sm)' }}>
+                  <div style={{ border: '1px dashed #D1D5DB', padding: '16px', borderRadius: 'var(--radius-sm)', background: '#FAFAF9' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                      <label style={{ fontSize: '0.86rem', fontWeight: 700 }}>Poster Artwork (800x1200 portrait)</label>
-                      <label style={{ padding: '4px 10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', cursor: 'pointer', fontSize: '0.78rem', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <label style={{ fontSize: '0.86rem', fontWeight: 700, color: '#111827' }}>Poster Artwork (800x1200 portrait)</label>
+                      <label style={{ padding: '4px 10px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', cursor: 'pointer', fontSize: '0.78rem', display: 'flex', alignItems: 'center', gap: '4px', color: '#111827' }}>
                         <Upload size={12} />
                         <span>Upload File</span>
                         <input
@@ -4985,10 +4986,10 @@ export default function AdminConsolePage() {
                       value={eventModal.formData.posterUrl}
                       onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, posterUrl: e.target.value } }))}
                       placeholder="Enter image URL or upload directly"
-                      style={{ width: '100%', padding: '8px 10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff', fontSize: '0.84rem', marginBottom: '8px' }}
+                      style={{ width: '100%', padding: '8px 10px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.84rem', marginBottom: '8px' }}
                     />
                     {eventModal.formData.posterUrl && (
-                      <div style={{ width: '90px', height: '120px', borderRadius: 'var(--radius-xs)', overflow: 'hidden', border: '1px solid var(--border-hairline)' }}>
+                      <div style={{ width: '90px', height: '120px', borderRadius: 'var(--radius-xs)', overflow: 'hidden', border: '1px solid #E5E7EB' }}>
                         <img src={eventModal.formData.posterUrl} alt="Poster preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
                     )}
@@ -5001,7 +5002,7 @@ export default function AdminConsolePage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                   {/* City selector */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Operating City *</label>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Operating City *</label>
                     <select
                       value={eventModal.formData.city}
                       onChange={(e) => {
@@ -5018,7 +5019,7 @@ export default function AdminConsolePage() {
                           },
                         }));
                       }}
-                      style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                      style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                     >
                       {citiesList.map((ct) => (
                         <option key={ct.id} value={ct.name}>{ct.name}</option>
@@ -5028,8 +5029,8 @@ export default function AdminConsolePage() {
 
                   {/* Venue Assignment Mode Selector */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '8px' }}>Venue Assignment Method *</label>
-                    <div style={{ display: 'flex', gap: '8px', background: 'var(--bg-elevated)', padding: '4px', borderRadius: 'var(--radius-xs)', border: '1px solid var(--border-subtle)', width: 'fit-content' }}>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '8px', color: '#111827' }}>Venue Assignment Method *</label>
+                    <div style={{ display: 'flex', gap: '8px', background: '#F3F4F6', padding: '4px', borderRadius: 'var(--radius-xs)', border: '1px solid #D1D5DB', width: 'fit-content' }}>
                       <button
                         type="button"
                         onClick={() => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, venueMode: 'existing' } }))}
@@ -5037,7 +5038,7 @@ export default function AdminConsolePage() {
                           padding: '8px 16px',
                           borderRadius: 'var(--radius-xs)',
                           background: (eventModal.formData.venueMode || 'existing') === 'existing' ? 'var(--accent-primary)' : 'transparent',
-                          color: '#fff',
+                          color: (eventModal.formData.venueMode || 'existing') === 'existing' ? '#fff' : '#4B5563',
                           border: 'none',
                           fontSize: '0.84rem',
                           fontWeight: 700,
@@ -5064,7 +5065,7 @@ export default function AdminConsolePage() {
                           padding: '8px 16px',
                           borderRadius: 'var(--radius-xs)',
                           background: eventModal.formData.venueMode === 'custom' ? 'var(--accent-primary)' : 'transparent',
-                          color: '#fff',
+                          color: eventModal.formData.venueMode === 'custom' ? '#fff' : '#4B5563',
                           border: 'none',
                           fontSize: '0.84rem',
                           fontWeight: 700,
@@ -5079,8 +5080,8 @@ export default function AdminConsolePage() {
 
                   {/* If Existing Venue Mode */}
                   {(eventModal.formData.venueMode || 'existing') === 'existing' ? (
-                    <div style={{ background: 'var(--bg-elevated)', padding: '16px', borderRadius: 'var(--radius-xs)', border: '1px solid var(--border-subtle)' }}>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Select Pre-registered Venue *</label>
+                    <div style={{ background: '#F9FAFB', padding: '16px', borderRadius: 'var(--radius-xs)', border: '1px solid #E5E7EB' }}>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Select Pre-registered Venue *</label>
                       <select
                         value={eventModal.formData.venueId}
                         onChange={(e) => {
@@ -5100,7 +5101,7 @@ export default function AdminConsolePage() {
                             setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, venueId: e.target.value } }));
                           }
                         }}
-                        style={{ width: '100%', padding: '10px', background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                       >
                         <option value="">Select an Existing Venue</option>
                         {venuesList.map((v) => (
@@ -5125,7 +5126,7 @@ export default function AdminConsolePage() {
                       </div>
 
                       <div>
-                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Venue Name / Stadium / Grounds *</label>
+                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Venue Name / Stadium / Grounds *</label>
                         <input
                           type="text"
                           required={eventModal.formData.venueMode === 'custom'}
@@ -5138,12 +5139,12 @@ export default function AdminConsolePage() {
                             },
                           }))}
                           placeholder="e.g. Royal Orchid Convention Grounds / Palace Grounds Gate 5"
-                          style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                          style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                         />
                       </div>
 
                       <div>
-                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Physical Address &amp; Area / Landmark *</label>
+                        <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Physical Address &amp; Area / Landmark *</label>
                         <input
                           type="text"
                           required={eventModal.formData.venueMode === 'custom'}
@@ -5156,13 +5157,13 @@ export default function AdminConsolePage() {
                             },
                           }))}
                           placeholder="e.g. Bellary Road, Near Jayamahal Palace, Sadashivanagar"
-                          style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                          style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                         />
                       </div>
 
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' }}>
                         <div>
-                          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Venue City *</label>
+                          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Venue City *</label>
                           <input
                             type="text"
                             required={eventModal.formData.venueMode === 'custom'}
@@ -5175,12 +5176,12 @@ export default function AdminConsolePage() {
                               },
                             }))}
                             placeholder="e.g. Bengaluru"
-                            style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                            style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                           />
                         </div>
 
                         <div>
-                          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>State</label>
+                          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>State</label>
                           <input
                             type="text"
                             value={eventModal.formData.customVenue?.state || 'Karnataka'}
@@ -5192,12 +5193,12 @@ export default function AdminConsolePage() {
                               },
                             }))}
                             placeholder="e.g. Karnataka / Delhi / Maharashtra"
-                            style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                            style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                           />
                         </div>
 
                         <div>
-                          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Pincode / Postal Code</label>
+                          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Pincode / Postal Code</label>
                           <input
                             type="text"
                             value={eventModal.formData.customVenue?.postalCode || '560001'}
@@ -5209,14 +5210,14 @@ export default function AdminConsolePage() {
                               },
                             }))}
                             placeholder="e.g. 560006"
-                            style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                            style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                           />
                         </div>
                       </div>
 
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '12px' }}>
                         <div>
-                          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Total Venue Capacity *</label>
+                          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Total Venue Capacity *</label>
                           <input
                             type="number"
                             min="1"
@@ -5229,12 +5230,12 @@ export default function AdminConsolePage() {
                               },
                             }))}
                             placeholder="2000"
-                            style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                            style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                           />
                         </div>
 
                         <div>
-                          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Google Maps Location URL</label>
+                          <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Google Maps Location URL</label>
                           <input
                             type="url"
                             value={eventModal.formData.customVenue?.googleMapsUrl || ''}
@@ -5246,7 +5247,7 @@ export default function AdminConsolePage() {
                               },
                             }))}
                             placeholder="https://maps.google.com/?q=..."
-                            style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                            style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                           />
                         </div>
                       </div>
@@ -5260,35 +5261,35 @@ export default function AdminConsolePage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Event Start Date &amp; Time *</label>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Event Start Date &amp; Time *</label>
                       <input
                         type="datetime-local"
                         required
                         value={eventModal.formData.startDate}
                         onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, startDate: e.target.value } }))}
-                        style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                       />
                     </div>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Event End Date &amp; Time *</label>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Event End Date &amp; Time *</label>
                       <input
                         type="datetime-local"
                         required
                         value={eventModal.formData.endDate}
                         onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, endDate: e.target.value } }))}
-                        style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Turnstiles &amp; Gates Opening Time</label>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Turnstiles &amp; Gates Opening Time</label>
                     <input
                       type="text"
                       value={eventModal.formData.gatesOpenTime || ''}
                       onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, gatesOpenTime: e.target.value } }))}
                       placeholder="e.g. 06:00 PM"
-                      style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                      style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                     />
                   </div>
                 </div>
@@ -5299,11 +5300,11 @@ export default function AdminConsolePage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Lifecycle Status *</label>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Lifecycle Status *</label>
                       <select
                         value={eventModal.formData.status}
                         onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, status: e.target.value } }))}
-                        style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                       >
                         <option value="PUBLISHED">PUBLISHED (Active on Portal)</option>
                         <option value="DRAFT">DRAFT (Hidden from Public)</option>
@@ -5313,11 +5314,11 @@ export default function AdminConsolePage() {
                       </select>
                     </div>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Featured Spotlight</label>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Featured Spotlight</label>
                       <select
                         value={eventModal.formData.isFeatured ? 'true' : 'false'}
                         onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, isFeatured: e.target.value === 'true' } }))}
-                        style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                       >
                         <option value="true">YES — Feature on Homepage</option>
                         <option value="false">NO — Standard Catalog</option>
@@ -5327,34 +5328,34 @@ export default function AdminConsolePage() {
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Age Restriction</label>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Age Restriction</label>
                       <input
                         type="text"
                         value={eventModal.formData.ageRestriction || ''}
                         onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, ageRestriction: e.target.value } }))}
                         placeholder="Open to All Ages or 18+"
-                        style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                       />
                     </div>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Dress Code / Attire</label>
+                      <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Dress Code / Attire</label>
                       <input
                         type="text"
                         value={eventModal.formData.dressCode || ''}
                         onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, dressCode: e.target.value } }))}
                         placeholder="Traditional Festive Chaniya Choli / Kurta"
-                        style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Terms &amp; Conditions / Entry Rules</label>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Terms &amp; Conditions / Entry Rules</label>
                     <textarea
                       rows={4}
                       value={eventModal.formData.termsConditions || ''}
                       onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, termsConditions: e.target.value } }))}
-                      style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                      style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem', lineHeight: 1.4 }}
                     />
                   </div>
                 </div>
@@ -5364,23 +5365,23 @@ export default function AdminConsolePage() {
               {eventModal.activeSection === 'seo' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>SEO Meta Title</label>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>SEO Meta Title</label>
                     <input
                       type="text"
                       value={eventModal.formData.seoTitle || ''}
                       onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, seoTitle: e.target.value } }))}
                       placeholder="Title for Google search results"
-                      style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                      style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                     />
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>SEO Meta Description</label>
+                    <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>SEO Meta Description</label>
                     <textarea
                       rows={3}
                       value={eventModal.formData.seoDescription || ''}
                       onChange={(e) => setEventModal((prev) => ({ ...prev, formData: { ...prev.formData, seoDescription: e.target.value } }))}
                       placeholder="Meta snippet previewed in social shares and search engines"
-                      style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                      style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem', lineHeight: 1.4 }}
                     />
                   </div>
                 </div>
@@ -5474,7 +5475,7 @@ export default function AdminConsolePage() {
                   disabled={ticketModal.mode === 'edit'}
                   value={ticketModal.formData.eventId}
                   onChange={(e) => setTicketModal((prev) => ({ ...prev, formData: { ...prev.formData, eventId: e.target.value } }))}
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 >
                   {eventsList.map((ev) => (
                     <option key={ev.id} value={ev.id}>{ev.title}</option>
@@ -5484,22 +5485,22 @@ export default function AdminConsolePage() {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Tier Name *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Tier Name *</label>
                   <input
                     type="text"
                     required
                     value={ticketModal.formData.name}
                     onChange={(e) => setTicketModal((prev) => ({ ...prev, formData: { ...prev.formData, name: e.target.value } }))}
                     placeholder="e.g. Early Bird Female Pass"
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Pass Category *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Pass Category *</label>
                   <select
                     value={ticketModal.formData.category}
                     onChange={(e) => setTicketModal((prev) => ({ ...prev, formData: { ...prev.formData, category: e.target.value } }))}
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   >
                     <option value="GENERAL">GENERAL</option>
                     <option value="VIP">VIP</option>
@@ -5512,47 +5513,47 @@ export default function AdminConsolePage() {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Ticket Price (₹) *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Ticket Price (₹) *</label>
                   <input
                     type="number"
                     required
                     min={0}
                     value={ticketModal.formData.priceInRupees}
                     onChange={(e) => setTicketModal((prev) => ({ ...prev, formData: { ...prev.formData, priceInRupees: parseFloat(e.target.value) || 0 } }))}
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Total Capacity / Quota *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Total Capacity / Quota *</label>
                   <input
                     type="number"
                     required
                     min={1}
                     value={ticketModal.formData.totalCapacity}
                     onChange={(e) => setTicketModal((prev) => ({ ...prev, formData: { ...prev.formData, totalCapacity: parseInt(e.target.value, 10) || 0 } }))}
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   />
                 </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Max Purchase Per Order</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Max Purchase Per Order</label>
                   <input
                     type="number"
                     min={1}
                     max={20}
                     value={ticketModal.formData.maxPerOrder}
                     onChange={(e) => setTicketModal((prev) => ({ ...prev, formData: { ...prev.formData, maxPerOrder: parseInt(e.target.value, 10) || 6 } }))}
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Sales Status</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Sales Status</label>
                   <select
                     value={ticketModal.formData.status}
                     onChange={(e) => setTicketModal((prev) => ({ ...prev, formData: { ...prev.formData, status: e.target.value } }))}
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   >
                     <option value="ACTIVE">ACTIVE (On Sale)</option>
                     <option value="PAUSED">PAUSED (Temporarily Suspended)</option>
@@ -5562,13 +5563,13 @@ export default function AdminConsolePage() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Description &amp; Perks</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Description &amp; Perks</label>
                 <textarea
                   rows={3}
                   value={ticketModal.formData.description || ''}
                   onChange={(e) => setTicketModal((prev) => ({ ...prev, formData: { ...prev.formData, description: e.target.value } }))}
                   placeholder="e.g. Includes access to main dance floor and 1 complimentary refreshment voucher."
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
@@ -5791,7 +5792,7 @@ export default function AdminConsolePage() {
                       formData: { ...prev.formData, eventId, ticketTypeId: defaultTier?.id || '' },
                     }));
                   }}
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 >
                   {eventsList.map((ev) => (
                     <option key={ev.id} value={ev.id}>{ev.title}</option>
@@ -5801,12 +5802,12 @@ export default function AdminConsolePage() {
 
               <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Ticket Tier *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Ticket Tier *</label>
                   <select
                     required
                     value={manualOrderModal.formData.ticketTypeId}
                     onChange={(e) => setManualOrderModal((prev) => ({ ...prev, formData: { ...prev.formData, ticketTypeId: e.target.value } }))}
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   >
                     {ticketTypesList
                       .filter((t) => t.eventId === manualOrderModal.formData.eventId)
@@ -5816,7 +5817,7 @@ export default function AdminConsolePage() {
                   </select>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Quantity *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Quantity *</label>
                   <input
                     type="number"
                     required
@@ -5824,44 +5825,44 @@ export default function AdminConsolePage() {
                     max={10}
                     value={manualOrderModal.formData.quantity}
                     onChange={(e) => setManualOrderModal((prev) => ({ ...prev, formData: { ...prev.formData, quantity: parseInt(e.target.value, 10) || 1 } }))}
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Attendee Name *</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Attendee Name *</label>
                 <input
                   type="text"
                   required
                   value={manualOrderModal.formData.customerName}
                   onChange={(e) => setManualOrderModal((prev) => ({ ...prev, formData: { ...prev.formData, customerName: e.target.value } }))}
                   placeholder="e.g. VIP Guest / Counter Attendee"
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Email Address *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Email Address *</label>
                   <input
                     type="email"
                     required
                     value={manualOrderModal.formData.customerEmail}
                     onChange={(e) => setManualOrderModal((prev) => ({ ...prev, formData: { ...prev.formData, customerEmail: e.target.value } }))}
                     placeholder="attendee@example.com"
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Phone Number *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Phone Number *</label>
                   <input
                     type="tel"
                     required
                     value={manualOrderModal.formData.customerPhone}
                     onChange={(e) => setManualOrderModal((prev) => ({ ...prev, formData: { ...prev.formData, customerPhone: e.target.value } }))}
                     placeholder="+91 98765 43210"
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   />
                 </div>
               </div>
@@ -5923,37 +5924,37 @@ export default function AdminConsolePage() {
 
             <form onSubmit={handleSaveOrganizer} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Company / Entity Name *</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Company / Entity Name *</label>
                 <input
                   type="text"
                   required
                   value={organizerModal.formData.companyName}
                   onChange={(e) => setOrganizerModal((prev) => ({ ...prev, formData: { ...prev.formData, companyName: e.target.value } }))}
                   placeholder="e.g. The Eventbash"
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Official Contact Email *</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Official Contact Email *</label>
                 <input
                   type="email"
                   required
                   value={organizerModal.formData.contactEmail}
                   onChange={(e) => setOrganizerModal((prev) => ({ ...prev, formData: { ...prev.formData, contactEmail: e.target.value } }))}
                   placeholder="organizer@eventbash.in"
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Phone Number</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Phone Number</label>
                 <input
                   type="tel"
                   value={organizerModal.formData.contactPhone || ''}
                   onChange={(e) => setOrganizerModal((prev) => ({ ...prev, formData: { ...prev.formData, contactPhone: e.target.value } }))}
                   placeholder="+91 99887 76655"
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
@@ -6012,37 +6013,37 @@ export default function AdminConsolePage() {
 
             <form onSubmit={handleSaveStaff} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Staff Name *</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Staff Name *</label>
                 <input
                   type="text"
                   required
                   value={staffModal.formData.name}
                   onChange={(e) => setStaffModal((prev) => ({ ...prev, formData: { ...prev.formData, name: e.target.value } }))}
                   placeholder="e.g. Ramesh Kumar"
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Staff Email (Login ID) *</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Staff Email (Login ID) *</label>
                 <input
                   type="email"
                   required
                   value={staffModal.formData.email}
                   onChange={(e) => setStaffModal((prev) => ({ ...prev, formData: { ...prev.formData, email: e.target.value } }))}
                   placeholder="gate1@eventbash.in"
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Assign Event *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Assign Event *</label>
                   <select
                     required
                     value={staffModal.formData.eventId}
                     onChange={(e) => setStaffModal((prev) => ({ ...prev, formData: { ...prev.formData, eventId: e.target.value } }))}
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   >
                     {eventsList.map((ev) => (
                       <option key={ev.id} value={ev.id}>{ev.title}</option>
@@ -6050,13 +6051,13 @@ export default function AdminConsolePage() {
                   </select>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Turnstile Gate Name</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Turnstile Gate Name</label>
                   <input
                     type="text"
                     value={staffModal.formData.gateName}
                     onChange={(e) => setStaffModal((prev) => ({ ...prev, formData: { ...prev.formData, gateName: e.target.value } }))}
                     placeholder="Gate A / VIP Turnstile"
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   />
                 </div>
               </div>
@@ -6131,25 +6132,25 @@ export default function AdminConsolePage() {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Discount Type</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Discount Type</label>
                   <select
                     value={couponModal.formData.discountType}
                     onChange={(e) => setCouponModal((prev) => ({ ...prev, formData: { ...prev.formData, discountType: e.target.value } }))}
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   >
                     <option value="PERCENTAGE">PERCENTAGE (%)</option>
                     <option value="FLAT">FLAT (₹)</option>
                   </select>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Discount Value *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Discount Value *</label>
                   <input
                     type="number"
                     required
                     min={1}
                     value={couponModal.formData.discountValue}
                     onChange={(e) => setCouponModal((prev) => ({ ...prev, formData: { ...prev.formData, discountValue: parseInt(e.target.value, 10) || 0 } }))}
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   />
                 </div>
               </div>
@@ -6209,7 +6210,7 @@ export default function AdminConsolePage() {
 
             <form onSubmit={handleSaveCategory} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Category Name *</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Category Name *</label>
                 <input
                   type="text"
                   required
@@ -6220,19 +6221,19 @@ export default function AdminConsolePage() {
                     setCategoryModal((prev) => ({ ...prev, formData: { ...prev.formData, name, slug } }));
                   }}
                   placeholder="e.g. Comedy Specials"
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Category Slug *</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Category Slug *</label>
                 <input
                   type="text"
                   required
                   value={categoryModal.formData.slug}
                   onChange={(e) => setCategoryModal((prev) => ({ ...prev, formData: { ...prev.formData, slug: e.target.value } }))}
                   placeholder="COMEDY"
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
@@ -6291,26 +6292,26 @@ export default function AdminConsolePage() {
 
             <form onSubmit={handleSaveCity} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>City Name *</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>City Name *</label>
                 <input
                   type="text"
                   required
                   value={cityModal.formData.name}
                   onChange={(e) => setCityModal((prev) => ({ ...prev, formData: { ...prev.formData, name: e.target.value } }))}
                   placeholder="e.g. Pune"
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>State *</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>State *</label>
                 <input
                   type="text"
                   required
                   value={cityModal.formData.state}
                   onChange={(e) => setCityModal((prev) => ({ ...prev, formData: { ...prev.formData, state: e.target.value } }))}
                   placeholder="e.g. Maharashtra"
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
@@ -6369,47 +6370,47 @@ export default function AdminConsolePage() {
 
             <form onSubmit={handleSaveVenue} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Venue Name *</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Venue Name *</label>
                 <input
                   type="text"
                   required
                   value={venueModal.formData.name}
                   onChange={(e) => setVenueModal((prev) => ({ ...prev, formData: { ...prev.formData, name: e.target.value } }))}
                   placeholder="e.g. Manpho Convention Centre"
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Full Physical Address *</label>
+                <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Full Physical Address *</label>
                 <input
                   type="text"
                   required
                   value={venueModal.formData.address}
                   onChange={(e) => setVenueModal((prev) => ({ ...prev, formData: { ...prev.formData, address: e.target.value } }))}
                   placeholder="e.g. Near Manyata Tech Park, Nagavara"
-                  style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                  style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>City *</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>City *</label>
                   <input
                     type="text"
                     required
                     value={venueModal.formData.city}
                     onChange={(e) => setVenueModal((prev) => ({ ...prev, formData: { ...prev.formData, city: e.target.value } }))}
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px' }}>Capacity</label>
+                  <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: '6px', color: '#111827' }}>Capacity</label>
                   <input
                     type="number"
                     value={venueModal.formData.capacity}
                     onChange={(e) => setVenueModal((prev) => ({ ...prev, formData: { ...prev.formData, capacity: parseInt(e.target.value, 10) || 1000 } }))}
-                    style={{ width: '100%', padding: '10px', background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xs)', color: '#fff' }}
+                    style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid #D1D5DB', borderRadius: 'var(--radius-xs)', color: '#111827', fontSize: '0.9rem' }}
                   />
                 </div>
               </div>

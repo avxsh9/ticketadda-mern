@@ -338,7 +338,8 @@ export default function EventDetailPage() {
             style={{
               position: 'absolute',
               inset: 0,
-              background: 'linear-gradient(180deg, rgba(9, 10, 14, 0.35) 0%, rgba(9, 10, 14, 0.95) 100%)',
+              background:
+                'linear-gradient(180deg, rgba(9, 10, 14, 0.4) 0%, rgba(9, 10, 14, 0.75) 50%, rgba(9, 10, 14, 0.98) 100%)',
             }}
           />
 
@@ -356,24 +357,66 @@ export default function EventDetailPage() {
           >
             <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
               <span className="tag-badge-live">TICKETS LIVE</span>
-              <span className="tag-badge tag-badge-accent">
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '5px 12px',
+                  borderRadius: '9999px',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  background: 'rgba(255, 255, 255, 0.15)',
+                  backdropFilter: 'blur(10px)',
+                  color: '#FFFFFF',
+                  border: '1px solid rgba(255, 255, 255, 0.3)',
+                  letterSpacing: '0.04em',
+                }}
+              >
                 PARTNER: {event.organizer.companyName.toUpperCase()}
               </span>
-              <span className="tag-badge">{event.city}</span>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '5px 12px',
+                  borderRadius: '9999px',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  background: 'rgba(255, 255, 255, 0.15)',
+                  backdropFilter: 'blur(10px)',
+                  color: '#FFFFFF',
+                  border: '1px solid rgba(255, 255, 255, 0.3)',
+                }}
+              >
+                📍 {event.city}
+              </span>
             </div>
 
             <h1
               style={{
                 fontSize: 'clamp(2.2rem, 5vw, 3.8rem)',
-                lineHeight: 1.1,
+                lineHeight: 1.15,
                 marginBottom: '16px',
-                color: 'var(--text-primary)',
+                color: '#FFFFFF',
+                fontWeight: 900,
+                letterSpacing: '-0.02em',
+                textShadow: '0 3px 24px rgba(0, 0, 0, 0.9), 0 1px 4px rgba(0, 0, 0, 0.95)',
               }}
             >
               {event.title}
             </h1>
 
-            <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', maxWidth: '820px' }}>
+            <p
+              style={{
+                fontSize: '1.15rem',
+                color: 'rgba(255, 255, 255, 0.94)',
+                maxWidth: '820px',
+                lineHeight: 1.5,
+                textShadow: '0 2px 12px rgba(0, 0, 0, 0.85)',
+              }}
+            >
               {event.tagline}
             </p>
           </div>

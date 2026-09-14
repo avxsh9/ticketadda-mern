@@ -11,14 +11,26 @@
  */
 
 import { prisma } from './prisma';
+import { Prisma } from '@prisma/client';
 import { commitSoldTickets } from './inventory';
 import { generateTicketSignature, generateQrDataUrl } from './qr';
 import { sendOrderConfirmationEmail } from './email';
 import { logAudit } from './audit';
 
+export interface EnrichedTicket {
+  id: string;
+  ticketCode: string;
+  attendeeName: string;
+  qrData: string;
+  qrCodeDataUrl: string;
+  qrCodeUrl: string;
+  tierName?: string;
+  [key: string]: unknown;
+}
+
 export interface FulfillmentResult {
   alreadyFulfilled: boolean;
-  tickets: any[];
+  tickets: EnrichedTicket[];
   orderNumber: string;
 }
 
@@ -39,7 +51,7 @@ export async function fulfillVerifiedPayment(
   gatewayOrderId: string,
   gatewayPaymentId?: string,
   paymentMethod?: string,
-  rawResponse?: any
+  rawResponse?: Record<string, unknown> | null
 ): Promise<FulfillmentResult> {
   // Fetch order with all relations needed for ticket generation
   const order = await prisma.order.findUnique({
@@ -63,7 +75,15 @@ export async function fulfillVerifiedPayment(
   if (order.status === 'PAID' && order.tickets.length > 0) {
     // Ensure all tickets have a rendered QR code (may have been skipped if webhook arrived before browser)
     const enriched = await Promise.all(
-      order.tickets.map(async (t) => {
+      order.tickets.map(async (t: {
+        id: string;
+        ticketCode: string;
+        attendeeName: string;
+        qrData: string | null;
+        qrSignature: string | null;
+        ticketType?: { name: string } | null;
+        [key: string]: unknown;
+      }) => {
         let qrCodeDataUrl = t.qrData;
         if (!qrCodeDataUrl || !qrCodeDataUrl.startsWith('data:image/')) {
           const sig = t.qrSignature || generateTicketSignature(t.ticketCode, order.eventId);
@@ -99,9 +119,9 @@ export async function fulfillVerifiedPayment(
   // -----------------------------------------------------------------------
   // ATOMIC FULFILLMENT TRANSACTION
   // -----------------------------------------------------------------------
-  const generatedTickets: any[] = [];
+  const generatedTickets: EnrichedTicket[] = [];
 
-  await prisma.$transaction(async (tx) => {
+  await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
     // 1. Update Payment record to SUCCESS
     await tx.payment.updateMany({
       where: { orderId: order.id },
@@ -203,7 +223,7 @@ export async function fulfillVerifiedPayment(
   });
 
   // 6. Send confirmation email (non-blocking)
-  sendOrderConfirmationEmail(order.id).catch((err) =>
+  sendOrderConfirmationEmail(order.id).catch((err: unknown) =>
     console.error('[Fulfillment] Confirmation email error:', err)
   );
 

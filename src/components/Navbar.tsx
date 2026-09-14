@@ -170,13 +170,14 @@ export default function Navbar() {
       style={{
         position: 'sticky',
         top: 0,
-        zIndex: 80,
+        zIndex: 1000,
+        width: '100%',
         transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-        background: scrolled ? 'rgba(255, 255, 255, 0.96)' : 'rgba(255, 255, 255, 0.90)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
+        background: scrolled ? 'rgba(255, 255, 255, 0.98)' : 'rgba(255, 255, 255, 0.92)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
         borderBottom: `1px solid ${scrolled ? '#E5E7EB' : '#EFEFEA'}`,
-        boxShadow: scrolled ? '0 4px 20px rgba(0, 0, 0, 0.04)' : 'none',
+        boxShadow: scrolled ? '0 4px 24px rgba(0, 0, 0, 0.08)' : 'none',
       }}
     >
       <div

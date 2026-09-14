@@ -118,7 +118,7 @@ export default function GateScannerPage() {
       .then((data) => {
         if (data?.events?.length) {
           setEventsList(data.events);
-          setSelectedEventId(data.events[0].id);
+          setSelectedEventId('ALL');
         }
       })
       .catch(() => {});
@@ -223,14 +223,22 @@ export default function GateScannerPage() {
   };
 
   const stopCamera = async () => {
-    if (html5QrCodeRef.current && html5QrCodeRef.current.isScanning) {
-      try {
-        await html5QrCodeRef.current.stop();
-      } catch (err) {
-        console.error('Error stopping camera:', err);
+    try {
+      const scanner = html5QrCodeRef.current;
+      if (scanner) {
+        if (scanner.isScanning) {
+          await scanner.stop().catch(() => {});
+        }
+        try {
+          const res = scanner.clear();
+          if (res && typeof res.catch === 'function') res.catch(() => {});
+        } catch {}
       }
+    } catch (err) {
+      console.error('Error stopping camera:', err);
+    } finally {
+      setCameraActive(false);
     }
-    setCameraActive(false);
   };
 
   // Switch between back/rear and front camera
@@ -253,20 +261,24 @@ export default function GateScannerPage() {
     return () => {
       const scanner = html5QrCodeRef.current;
       if (scanner) {
-        if (scanner.isScanning) {
-          scanner
-            .stop()
-            .then(() => {
-              try {
-                scanner.clear();
-              } catch {}
-            })
-            .catch(() => {});
-        } else {
-          try {
-            scanner.clear();
-          } catch {}
-        }
+        try {
+          if (scanner.isScanning) {
+            scanner
+              .stop()
+              .then(() => {
+                try {
+                  const res = scanner.clear();
+                  if (res && typeof res.catch === 'function') res.catch(() => {});
+                } catch {}
+              })
+              .catch(() => {});
+          } else {
+            try {
+              const res = scanner.clear();
+              if (res && typeof res.catch === 'function') res.catch(() => {});
+            } catch {}
+          }
+        } catch {}
       }
     };
   }, []);
@@ -423,6 +435,9 @@ export default function GateScannerPage() {
                 outline: 'none',
               }}
             >
+              <option value="ALL" style={{ background: '#0E1017', color: '#FFF' }}>
+                ⚡ All Events (Automatic Detection)
+              </option>
               {eventsList.map((ev) => (
                 <option key={ev.id} value={ev.id} style={{ background: '#0E1017', color: '#FFF' }}>
                   {ev.title} ({ev.city})
@@ -727,16 +742,20 @@ export default function GateScannerPage() {
         </div>
 
         {/* ========================================================
-            MANUAL CODE SEARCH FALLBACK
+            MANUAL CODE SEARCH FALLBACK & DEMO TEST
             ======================================================== */}
         <div style={{ background: '#0E1017', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '8px', padding: '18px', marginBottom: '24px' }}>
-          <div style={{ fontSize: '0.84rem', fontWeight: 700, marginBottom: '10px' }}>
-            Manual Ticket Code Entry (Damaged/Crumpled Pass Fallback)
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ fontSize: '0.84rem', fontWeight: 700 }}>
+              Manual Ticket Code Entry (Damaged / Crumpled Pass Fallback)
+            </div>
+            <span style={{ fontSize: '0.74rem', color: '#8E8B85' }}>Accepts Ticket Code or Order #</span>
           </div>
-          <form onSubmit={handleManualSubmit} style={{ display: 'flex', gap: '8px' }}>
+
+          <form onSubmit={handleManualSubmit} style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
             <input
               type="text"
-              placeholder="e.g. TA-DAN-GEN-3VZK557"
+              placeholder="e.g. TA-DAN-... or TA-2026-..."
               value={manualCode}
               onChange={(e) => setManualCode(e.target.value)}
               className="ta-input"
@@ -747,6 +766,45 @@ export default function GateScannerPage() {
               <span>Verify</span>
             </button>
           </form>
+
+          {/* Quick diagnostic shortcuts for instant testing */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', paddingTop: '8px', borderTop: '1px solid rgba(255, 255, 255, 0.05)' }}>
+            <span style={{ fontSize: '0.72rem', color: '#68645E', fontWeight: 600 }}>Quick Test:</span>
+            <button
+              type="button"
+              onClick={() => handleVerifyScan('TA-2026-772137')}
+              disabled={isProcessing}
+              style={{
+                background: 'rgba(255, 85, 0, 0.1)',
+                border: '1px solid rgba(255, 85, 0, 0.25)',
+                color: 'var(--accent-primary)',
+                padding: '3px 8px',
+                borderRadius: '4px',
+                fontSize: '0.74rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              Test Order Booking Pass
+            </button>
+            <button
+              type="button"
+              onClick={() => handleVerifyScan('INVALID-CODE-999')}
+              disabled={isProcessing}
+              style={{
+                background: 'rgba(239, 68, 68, 0.1)',
+                border: '1px solid rgba(239, 68, 68, 0.25)',
+                color: '#EF4444',
+                padding: '3px 8px',
+                borderRadius: '4px',
+                fontSize: '0.74rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              Test Invalid / Counterfeit
+            </button>
+          </div>
         </div>
 
         {/* ========================================================

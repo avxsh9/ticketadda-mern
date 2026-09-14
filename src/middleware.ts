@@ -37,15 +37,13 @@ export function middleware(request: NextRequest) {
   // Protected route groupings
   const isAdminRoute = pathname.startsWith('/admin') || pathname.startsWith('/console');
   const isScannerRoute = pathname.startsWith('/scanner') || pathname.startsWith('/gate');
-  const isOrganizerRoute = pathname.startsWith('/organizer');
   const isCustomerProtectedRoute =
     pathname.startsWith('/account') ||
-    pathname.startsWith('/my-tickets') ||
     pathname.startsWith('/my-listings') ||
     pathname.startsWith('/my-requests');
 
   // If not a protected route, continue
-  if (!isAdminRoute && !isScannerRoute && !isOrganizerRoute && !isCustomerProtectedRoute) {
+  if (!isAdminRoute && !isScannerRoute && !isCustomerProtectedRoute) {
     return NextResponse.next();
   }
 
@@ -82,17 +80,7 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // 4. Organizer Portal: Restricted to ORGANIZER, ADMIN, SUPER_ADMIN
-  if (isOrganizerRoute) {
-    const allowedOrganizerRoles = ['ORGANIZER', 'ADMIN', 'SUPER_ADMIN'];
-    if (!allowedOrganizerRoles.includes(role)) {
-      const forbiddenUrl = new URL('/forbidden', request.url);
-      forbiddenUrl.searchParams.set('reason', 'organizer_access_required');
-      return NextResponse.redirect(forbiddenUrl);
-    }
-  }
-
-  // 5. Customer Protected routes (account, my-tickets, my-listings, my-requests)
+  // 4. Customer Protected routes (account, my-listings, my-requests)
   // Any valid logged-in role is allowed
   return NextResponse.next();
 }
@@ -103,9 +91,7 @@ export const config = {
     '/console/:path*',
     '/scanner/:path*',
     '/gate/:path*',
-    '/organizer/:path*',
     '/account/:path*',
-    '/my-tickets/:path*',
     '/my-listings/:path*',
     '/my-requests/:path*',
   ],
