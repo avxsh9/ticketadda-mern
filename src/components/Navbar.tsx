@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Search,
   MapPin,
@@ -12,6 +12,8 @@ import {
   LogOut,
   Ticket,
   ChevronDown,
+  ChevronRight,
+  ArrowRight,
   Sparkles,
   QrCode,
   ShieldCheck,
@@ -35,9 +37,11 @@ import { getCachedUser, broadcastAuthChange, CachedUser } from '@/lib/auth-event
 type AuthUser = CachedUser;
 
 export default function Navbar() {
+  const router = useRouter();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSearchQuery, setMobileSearchQuery] = useState('');
   const [selectedCity, setSelectedCity] = useState('Delhi NCR');
   const [isGps, setIsGps] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
@@ -167,6 +171,7 @@ export default function Navbar() {
 
   return (
     <header
+      className="ta-navbar-header"
       style={{
         position: 'sticky',
         top: 0,
@@ -181,17 +186,17 @@ export default function Navbar() {
       }}
     >
       <div
-        className="editorial-container"
+        className="editorial-container navbar-inner-container"
         style={{
-          height: '76px',
+          height: '72px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '20px',
+          gap: '12px',
         }}
       >
         {/* Left: Official Logo & City Selector Pill */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flexShrink: 1 }}>
           {/* Official Ticket Adda Logo */}
           <Link
             href="/"
@@ -200,16 +205,18 @@ export default function Navbar() {
               alignItems: 'center',
               textDecoration: 'none',
               lineHeight: 0,
+              flexShrink: 0,
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/ticketadda-logo.png"
               alt="Ticket Adda"
+              className="navbar-brand-logo"
               style={{
-                height: '44px',
+                height: '40px',
                 width: 'auto',
-                maxWidth: '180px',
+                maxWidth: '160px',
                 objectFit: 'contain',
                 display: 'block',
               }}
@@ -228,37 +235,39 @@ export default function Navbar() {
                 border: '1px solid #E5E7EB',
                 borderRadius: '9999px',
                 color: '#111827',
-                fontSize: '0.84rem',
+                fontSize: '0.82rem',
                 fontWeight: 600,
                 display: 'flex',
                 alignItems: 'center',
-                gap: '6px',
+                gap: '5px',
                 cursor: 'pointer',
-                padding: '6px 13px',
+                padding: '5px 10px',
                 transition: 'all 0.18s ease',
                 boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
                 whiteSpace: 'nowrap',
+                maxWidth: '140px',
               }}
             >
-              <MapPin size={13} color="var(--accent-primary)" />
-              <span style={{ color: '#111827', fontWeight: 600, whiteSpace: 'nowrap' }}>{selectedCity}</span>
+              <MapPin size={13} color="var(--accent-primary)" style={{ flexShrink: 0 }} />
+              <span style={{ color: '#111827', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '85px' }}>{selectedCity}</span>
               {isGps && (
                 <span
                   style={{
-                    fontSize: '0.62rem',
+                    fontSize: '0.6rem',
                     background: 'rgba(16, 185, 129, 0.1)',
                     color: '#059669',
                     fontWeight: 700,
-                    padding: '1px 5px',
+                    padding: '1px 4px',
                     borderRadius: '9999px',
                     textTransform: 'uppercase',
                     whiteSpace: 'nowrap',
                   }}
+                  className="desktop-only"
                 >
                   Nearby
                 </span>
               )}
-              <ChevronDown size={12} color="#6B7280" />
+              <ChevronDown size={11} color="#6B7280" style={{ flexShrink: 0 }} />
             </button>
 
             {cityDropdownOpen && (
@@ -771,6 +780,7 @@ export default function Navbar() {
           ) : (
             <Link
               href="/login"
+              className="desktop-only"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -796,177 +806,461 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             style={{
-              background: 'none',
-              border: 'none',
-              color: '#FAF8F5',
+              background: mobileMenuOpen ? '#FEE2E2' : '#F4F4F1',
+              border: mobileMenuOpen ? '1.5px solid #FCA5A5' : '1px solid #E5E7EB',
+              color: mobileMenuOpen ? '#DC2626' : '#111827',
+              borderRadius: '10px',
               cursor: 'pointer',
               padding: '6px',
-              display: 'none',
+              width: '40px',
+              height: '40px',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+              transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
             }}
             className="mobile-menu-btn"
             aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Slide-down Drawer */}
+      {/* Mobile Animated Backdrop & Slide-down Drawer */}
       {mobileMenuOpen && (
-        <div
-          style={{
-            background: '#0D0F16',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
-            padding: '20px 24px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '14px',
-          }}
-          className="mobile-drawer"
-        >
-          <Link
-            href="/events"
+        <>
+          <div
+            className="mobile-drawer-backdrop"
             onClick={() => setMobileMenuOpen(false)}
-            style={{ fontSize: '1rem', color: '#FAF8F5', fontWeight: 600 }}
-          >
-            Explore Events
-          </Link>
-          <Link
-            href="/search"
-            onClick={() => setMobileMenuOpen(false)}
-            style={{ fontSize: '1rem', color: '#A39E96', fontWeight: 500 }}
-          >
-            Search Events
-          </Link>
-          <Link
-            href="/#categories"
-            onClick={() => setMobileMenuOpen(false)}
-            style={{ fontSize: '1rem', color: '#A39E96', fontWeight: 500 }}
-          >
-            Categories
-          </Link>
-          <Link
-            href="/#organizers"
-            onClick={() => setMobileMenuOpen(false)}
-            style={{ fontSize: '1rem', color: '#A39E96', fontWeight: 500 }}
-          >
-            For Organizers
-          </Link>
-
-          {/* Role-aware links in mobile drawer */}
-          {user ? (
-            <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '14px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <div style={{ fontSize: '0.82rem', color: '#A39E96' }}>
-                Signed in as <strong style={{ color: '#FAF8F5' }}>{user.name}</strong> ({user.role})
+            aria-hidden="true"
+          />
+          <div className="mobile-drawer-panel">
+            {/* Drawer Header with Title & Dismiss Button */}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '2px' }}>
+              <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#111827', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <Sparkles size={14} color="var(--accent-primary)" />
+                <span>Quick Menu</span>
               </div>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                style={{
+                  background: '#FEE2E2',
+                  border: '1px solid #FECACA',
+                  borderRadius: '9999px',
+                  padding: '5px 12px',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  color: '#DC2626',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04)',
+                }}
+                aria-label="Close navigation menu"
+              >
+                <X size={14} />
+                <span>Close</span>
+              </button>
+            </div>
+
+            {/* Drawer Top Row: Quick Search Pill */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                if (mobileSearchQuery.trim()) {
+                  router.push(`/events?search=${encodeURIComponent(mobileSearchQuery.trim())}`);
+                } else {
+                  router.push('/events');
+                }
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                background: '#F4F4F5',
+                border: '1px solid #E4E4E7',
+                borderRadius: '14px',
+                padding: '10px 14px',
+              }}
+            >
+              <Search size={18} color="#71717A" />
+              <input
+                type="text"
+                placeholder="Search concerts, festivals, artists..."
+                value={mobileSearchQuery}
+                onChange={(e) => setMobileSearchQuery(e.target.value)}
+                style={{
+                  border: 'none',
+                  background: 'transparent',
+                  outline: 'none',
+                  fontSize: '0.92rem',
+                  color: '#18181B',
+                  width: '100%',
+                }}
+              />
+              {mobileSearchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setMobileSearchQuery('')}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+                >
+                  <X size={16} color="#A1A1AA" />
+                </button>
+              )}
+            </form>
+
+            {/* Quick City Strip */}
+            <div>
+              <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#9CA3AF', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                Select City / Region
+              </div>
+              <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px', scrollbarWidth: 'none' }}>
+                {['Delhi NCR', 'Mumbai', 'Bengaluru', 'Ahmedabad', 'Pune', 'Jaipur', 'Goa'].map((city) => (
+                  <button
+                    key={city}
+                    type="button"
+                    onClick={() => handleSelectCity(city)}
+                    style={{
+                      padding: '6px 12px',
+                      borderRadius: '9999px',
+                      fontSize: '0.78rem',
+                      fontWeight: 600,
+                      whiteSpace: 'nowrap',
+                      border: selectedCity === city ? '1.5px solid var(--accent-primary)' : '1px solid #E5E7EB',
+                      background: selectedCity === city ? 'var(--accent-soft)' : '#FFFFFF',
+                      color: selectedCity === city ? 'var(--accent-primary)' : '#4B5563',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      flexShrink: 0,
+                      transition: 'all 0.15s ease',
+                    }}
+                  >
+                    {selectedCity === city && <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--accent-primary)' }} />}
+                    {city}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Primary Navigation Cards */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <Link
+                href="/events"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mobile-nav-tile"
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div className="mobile-nav-icon-box" style={{ background: '#FFF0EB' }}>
+                    <Sparkles size={18} color="var(--accent-primary)" />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.94rem', fontWeight: 700, color: '#111827' }}>Explore Events</div>
+                    <div style={{ fontSize: '0.76rem', color: '#6B7280' }}>Concerts, Dandiya nights, live festivals</div>
+                  </div>
+                </div>
+                <ChevronRight size={18} color="#9CA3AF" />
+              </Link>
+
+              <Link
+                href="/#categories"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mobile-nav-tile"
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div className="mobile-nav-icon-box" style={{ background: '#EFF6FF' }}>
+                    <Layers size={18} color="#2563EB" />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.94rem', fontWeight: 700, color: '#111827' }}>Browse Categories</div>
+                    <div style={{ fontSize: '0.76rem', color: '#6B7280' }}>Music, comedy, festivals, sports</div>
+                  </div>
+                </div>
+                <ChevronRight size={18} color="#9CA3AF" />
+              </Link>
+
               <Link
                 href="/my-tickets"
                 onClick={() => setMobileMenuOpen(false)}
-                style={{ fontSize: '0.94rem', color: '#FAF8F5', display: 'flex', alignItems: 'center', gap: '8px' }}
+                className="mobile-nav-tile"
               >
-                <Ticket size={16} color="var(--accent-primary)" />
-                <span>My Passes & Tickets</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div className="mobile-nav-icon-box" style={{ background: '#ECFDF5' }}>
+                    <Ticket size={18} color="#059669" />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.94rem', fontWeight: 700, color: '#111827' }}>My Passes & Tickets</div>
+                    <div style={{ fontSize: '0.76rem', color: '#6B7280' }}>Instant QR entry & digital ticket wallet</div>
+                  </div>
+                </div>
+                <ChevronRight size={18} color="#9CA3AF" />
               </Link>
+
               <Link
-                href="/account"
+                href="/organizer"
                 onClick={() => setMobileMenuOpen(false)}
-                style={{ fontSize: '0.94rem', color: '#FAF8F5', display: 'flex', alignItems: 'center', gap: '8px' }}
+                className="mobile-nav-tile"
               >
-                <User size={16} color="#A39E96" />
-                <span>Account & Orders</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div className="mobile-nav-icon-box" style={{ background: '#FEF3C7' }}>
+                    <Building2 size={18} color="#D97706" />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.94rem', fontWeight: 700, color: '#111827' }}>For Organizers</div>
+                    <div style={{ fontSize: '0.76rem', color: '#6B7280' }}>Host events, manage passes & fast payouts</div>
+                  </div>
+                </div>
+                <ChevronRight size={18} color="#9CA3AF" />
               </Link>
-              <Link
-                href="/my-listings"
-                onClick={() => setMobileMenuOpen(false)}
-                style={{ fontSize: '0.94rem', color: '#A39E96', display: 'flex', alignItems: 'center', gap: '8px' }}
-              >
-                <ShoppingBag size={16} />
-                <span>My Resale Listings (Beta)</span>
-              </Link>
-              <Link
-                href="/my-requests"
-                onClick={() => setMobileMenuOpen(false)}
-                style={{ fontSize: '0.94rem', color: '#A39E96', display: 'flex', alignItems: 'center', gap: '8px' }}
-              >
-                <Package size={16} />
-                <span>My Ticket Requests (Beta)</span>
-              </Link>
+            </div>
 
-              {isOrganizerOrAdmin && (
-                <Link
-                  href="/organizer"
-                  onClick={() => setMobileMenuOpen(false)}
-                  style={{ fontSize: '0.94rem', color: 'var(--accent-amber)', display: 'flex', alignItems: 'center', gap: '8px' }}
-                >
-                  <Building2 size={16} />
-                  <span>Organizer Hub</span>
-                </Link>
-              )}
-
-              {isAdmin && (
-                <Link
-                  href="/admin"
-                  onClick={() => setMobileMenuOpen(false)}
-                  style={{ fontSize: '0.94rem', color: 'var(--status-success)', display: 'flex', alignItems: 'center', gap: '8px' }}
-                >
-                  <ShieldCheck size={16} />
-                  <span>Admin Console</span>
-                </Link>
-              )}
-
-              {isStaffOrAdmin && (
-                <Link
-                  href="/scanner"
-                  onClick={() => setMobileMenuOpen(false)}
-                  style={{ fontSize: '0.94rem', color: 'var(--accent-primary)', display: 'flex', alignItems: 'center', gap: '8px' }}
-                >
-                  <QrCode size={16} />
-                  <span>Gate Scanner</span>
-                </Link>
-              )}
-
-              <button
-                onClick={handleLogout}
+            {/* Auth Section: Logged-in profile card OR Sign In Promo card */}
+            {user ? (
+              <div
                 style={{
-                  background: 'none',
-                  border: 'none',
-                  color: 'var(--status-danger)',
-                  fontSize: '0.92rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  padding: '8px 0 0',
+                  background: '#F9FAFB',
+                  border: '1px solid #E5E7EB',
+                  borderRadius: '16px',
+                  padding: '14px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px',
                 }}
               >
-                Sign Out
-              </button>
-            </div>
-          ) : (
-            <Link
-              href="/login"
-              onClick={() => setMobileMenuOpen(false)}
-              className="ta-btn-primary"
-              style={{ marginTop: '8px', textAlign: 'center' }}
+                {/* User Info Header */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div
+                    style={{
+                      width: '40px',
+                      height: '40px',
+                      borderRadius: '50%',
+                      background: 'var(--accent-primary)',
+                      color: '#FFF',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontWeight: 800,
+                      fontSize: '1rem',
+                      flexShrink: 0,
+                    }}
+                  >
+                    {user.name.charAt(0).toUpperCase()}
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#111827', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {user.name}
+                    </div>
+                    <div style={{ fontSize: '0.76rem', color: '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {user.email}
+                    </div>
+                  </div>
+                  <span className={`ta-badge ${isAdmin ? 'ta-badge-green' : user.role === 'ORGANIZER' ? 'ta-badge-yellow' : 'ta-badge-gray'}`} style={{ fontSize: '0.7rem' }}>
+                    {user.role}
+                  </span>
+                </div>
+
+                <div style={{ height: '1px', background: '#E5E7EB' }} />
+
+                {/* Account Links */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                  <Link
+                    href="/account"
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={{
+                      padding: '8px 10px',
+                      borderRadius: '10px',
+                      background: '#FFFFFF',
+                      border: '1px solid #E5E7EB',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      fontSize: '0.8rem',
+                      fontWeight: 600,
+                      color: '#374151',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <User size={14} color="#6B7280" />
+                    <span>My Account</span>
+                  </Link>
+
+                  <Link
+                    href="/my-listings"
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={{
+                      padding: '8px 10px',
+                      borderRadius: '10px',
+                      background: '#FFFFFF',
+                      border: '1px solid #E5E7EB',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      fontSize: '0.8rem',
+                      fontWeight: 600,
+                      color: '#374151',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <ShoppingBag size={14} color="#6B7280" />
+                    <span>Resale (Beta)</span>
+                  </Link>
+
+                  {isAdmin && (
+                    <Link
+                      href="/admin"
+                      onClick={() => setMobileMenuOpen(false)}
+                      style={{
+                        padding: '8px 10px',
+                        borderRadius: '10px',
+                        background: '#ECFDF5',
+                        border: '1px solid #A7F3D0',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '0.8rem',
+                        fontWeight: 700,
+                        color: '#065F46',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <ShieldCheck size={14} color="#059669" />
+                      <span>Admin Portal</span>
+                    </Link>
+                  )}
+
+                  {isStaffOrAdmin && (
+                    <Link
+                      href="/scanner"
+                      onClick={() => setMobileMenuOpen(false)}
+                      style={{
+                        padding: '8px 10px',
+                        borderRadius: '10px',
+                        background: '#FFF0EB',
+                        border: '1px solid #FED7AA',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '0.8rem',
+                        fontWeight: 700,
+                        color: 'var(--accent-primary)',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <QrCode size={14} color="var(--accent-primary)" />
+                      <span>Gate Scanner</span>
+                    </Link>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                    padding: '8px 14px',
+                    borderRadius: '10px',
+                    border: '1px solid #FCA5A5',
+                    background: '#FEF2F2',
+                    color: '#DC2626',
+                    fontSize: '0.82rem',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  <LogOut size={14} />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            ) : (
+              <div
+                style={{
+                  background: 'linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%)',
+                  border: '1px solid #FFEDD5',
+                  borderRadius: '18px',
+                  padding: '16px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px',
+                  boxShadow: '0 4px 15px -3px rgba(255, 85, 0, 0.08)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <div
+                    style={{
+                      width: '36px',
+                      height: '36px',
+                      borderRadius: '50%',
+                      background: 'var(--accent-primary)',
+                      color: '#FFF',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <User size={18} />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#111827' }}>
+                      Ready to experience live?
+                    </div>
+                    <div style={{ fontSize: '0.74rem', color: '#6B7280' }}>
+                      Sign in for instant QR passes & WhatsApp updates
+                    </div>
+                  </div>
+                </div>
+
+                <Link
+                  href="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="ta-btn-primary"
+                  style={{
+                    width: '100%',
+                    padding: '11px 18px',
+                    fontSize: '0.92rem',
+                    fontWeight: 700,
+                    borderRadius: '12px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    textDecoration: 'none',
+                  }}
+                >
+                  <span>Sign In / Register</span>
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+            )}
+
+            {/* Bottom Trust Badge */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px',
+                fontSize: '0.74rem',
+                color: '#9CA3AF',
+                paddingTop: '6px',
+              }}
             >
-              Sign In / Register
-            </Link>
-          )}
-        </div>
+              <ShieldCheck size={14} color="#10B981" />
+              <span>100% Verified Entry • Instant HMAC Passes</span>
+            </div>
+          </div>
+        </>
       )}
 
-      <style jsx global>{`
-        @media (max-width: 860px) {
-          .desktop-nav {
-            display: none !important;
-          }
-          .desktop-only {
-            display: none !important;
-          }
-          .mobile-menu-btn {
-            display: block !important;
-          }
-        }
-      `}</style>
     </header>
   );
 }

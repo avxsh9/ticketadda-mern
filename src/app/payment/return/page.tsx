@@ -141,7 +141,7 @@ function PaymentReturnContent() {
           alignItems: 'center',
           justifyContent: 'center',
           padding: '24px',
-          background: 'var(--bg-primary, #07080C)',
+          background: 'var(--bg-canvas, #FAFAF8)',
         }}
       >
         <div style={{ textAlign: 'center' }}>
@@ -149,17 +149,17 @@ function PaymentReturnContent() {
             style={{
               width: '72px',
               height: '72px',
-              border: '3px solid rgba(255, 107, 0, 0.15)',
+              border: '3px solid rgba(255, 85, 0, 0.15)',
               borderTop: '3px solid var(--accent-primary, #FF5500)',
               borderRadius: '50%',
               animation: 'spin 0.9s linear infinite',
               margin: '0 auto 24px',
             }}
           />
-          <h2 style={{ color: 'var(--text-primary, #FAF8F5)', fontSize: '1.3rem', fontWeight: 700, marginBottom: '10px' }}>
+          <h2 style={{ color: 'var(--text-primary, #111827)', fontSize: '1.3rem', fontWeight: 700, marginBottom: '10px' }}>
             Verifying your payment...
           </h2>
-          <p style={{ color: 'var(--text-muted, #68645E)', fontSize: '0.9rem' }}>
+          <p style={{ color: 'var(--text-secondary, #4B5563)', fontSize: '0.9rem' }}>
             Please keep this tab open. Do not press back.
           </p>
           <div
@@ -170,7 +170,7 @@ function PaymentReturnContent() {
               gap: '6px',
               marginTop: '20px',
               fontSize: '0.8rem',
-              color: '#22c55e',
+              color: '#10B981',
             }}
           >
             <ShieldCheck size={14} />
@@ -191,18 +191,19 @@ function PaymentReturnContent() {
         alignItems: 'center',
         justifyContent: 'center',
         padding: '24px',
-        background: 'var(--bg-primary, #07080C)',
+        background: 'var(--bg-canvas, #FAFAF8)',
       }}
     >
       <div
         style={{
           maxWidth: '520px',
           width: '100%',
-          background: 'var(--bg-card, #0E1017)',
-          border: '1px solid var(--border-subtle, rgba(255,255,255,0.08))',
+          background: 'var(--bg-surface, #FFFFFF)',
+          border: '1px solid var(--border-subtle, #E5E7EB)',
           borderRadius: '24px',
           padding: '56px 40px',
           textAlign: 'center',
+          boxShadow: '0 10px 35px rgba(0, 0, 0, 0.05)',
         }}
       >
         {/* ================================================================ */}
@@ -215,41 +216,41 @@ function PaymentReturnContent() {
                 width: '80px',
                 height: '80px',
                 borderRadius: '50%',
-                background: 'rgba(34, 197, 94, 0.15)',
+                background: 'rgba(16, 185, 129, 0.12)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 margin: '0 auto 24px',
-                boxShadow: '0 0 40px rgba(34,197,94,0.15)',
+                boxShadow: '0 0 30px rgba(16, 185, 129, 0.15)',
               }}
             >
-              <CheckCircle2 size={44} color="#22c55e" />
+              <CheckCircle2 size={44} color="#10B981" />
             </div>
             <h1
               style={{
                 fontSize: '2rem',
                 fontWeight: 800,
                 marginBottom: '12px',
-                color: 'var(--text-primary, #FAF8F5)',
+                color: 'var(--text-primary, #111827)',
               }}
             >
               Booking Confirmed! 🎉
             </h1>
-            <p style={{ color: 'var(--text-secondary, #A39E96)', marginBottom: '8px', fontSize: '1rem', lineHeight: 1.6 }}>
+            <p style={{ color: 'var(--text-secondary, #4B5563)', marginBottom: '8px', fontSize: '1rem', lineHeight: 1.6 }}>
               Your payment was successful. Tickets have been issued and emailed to you.
             </p>
             {orderNumber && (
               <div
                 style={{
-                  background: 'rgba(255,107,0,0.08)',
-                  border: '1px solid rgba(255,107,0,0.2)',
+                  background: 'rgba(255, 85, 0, 0.08)',
+                  border: '1px solid rgba(255, 85, 0, 0.2)',
                   borderRadius: '12px',
                   padding: '12px 20px',
                   display: 'inline-block',
                   margin: '16px 0 28px',
                 }}
               >
-                <div style={{ color: 'var(--text-muted, #68645E)', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '2px' }}>
+                <div style={{ color: 'var(--text-muted, #6B7280)', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '2px' }}>
                   Order Number
                 </div>
                 <div
@@ -265,7 +266,7 @@ function PaymentReturnContent() {
                 </div>
               </div>
             )}
-            <p style={{ color: 'var(--text-muted, #68645E)', fontSize: '0.85rem', marginBottom: '28px' }}>
+            <p style={{ color: 'var(--text-muted, #6B7280)', fontSize: '0.85rem', marginBottom: '28px' }}>
               Redirecting you to your tickets shortly...
             </p>
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -294,14 +295,14 @@ function PaymentReturnContent() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '8px',
-                  background: 'rgba(255,255,255,0.05)',
-                  color: 'var(--text-secondary, #A39E96)',
+                  background: 'var(--bg-canvas, #F9FAFB)',
+                  color: 'var(--text-secondary, #4B5563)',
                   padding: '12px 24px',
                   borderRadius: '12px',
                   fontWeight: 600,
                   fontSize: '0.95rem',
                   textDecoration: 'none',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  border: '1px solid var(--border-subtle, #E5E7EB)',
                 }}
               >
                 Browse More Events
@@ -320,7 +321,7 @@ function PaymentReturnContent() {
                 width: '80px',
                 height: '80px',
                 borderRadius: '50%',
-                background: 'rgba(251, 191, 36, 0.15)',
+                background: 'rgba(245, 158, 11, 0.15)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -328,9 +329,9 @@ function PaymentReturnContent() {
               }}
             >
               {isPolling ? (
-                <Loader2 size={44} color="#fbbf24" style={{ animation: 'spin 1s linear infinite' }} />
+                <Loader2 size={44} color="#F59E0B" style={{ animation: 'spin 1s linear infinite' }} />
               ) : (
-                <Clock size={44} color="#fbbf24" />
+                <Clock size={44} color="#F59E0B" />
               )}
             </div>
             <h1
@@ -338,12 +339,12 @@ function PaymentReturnContent() {
                 fontSize: '1.8rem',
                 fontWeight: 700,
                 marginBottom: '12px',
-                color: 'var(--text-primary, #FAF8F5)',
+                color: 'var(--text-primary, #111827)',
               }}
             >
               {isPolling ? 'Confirming Payment...' : 'Payment Pending'}
             </h1>
-            <p style={{ color: 'var(--text-secondary, #A39E96)', marginBottom: '24px', lineHeight: 1.7 }}>
+            <p style={{ color: 'var(--text-secondary, #4B5563)', marginBottom: '24px', lineHeight: 1.7 }}>
               {isPolling
                 ? 'Waiting for your bank to confirm the payment. Please do not close this tab.'
                 : 'Payment confirmation is taking longer than expected. Check My Tickets or your email in a few minutes.'}
@@ -355,8 +356,8 @@ function PaymentReturnContent() {
                   fontSize: '1rem',
                   color: 'var(--accent-primary, #FF5500)',
                   marginBottom: '24px',
-                  background: 'rgba(255,107,0,0.08)',
-                  border: '1px solid rgba(255,107,0,0.15)',
+                  background: 'rgba(255, 85, 0, 0.08)',
+                  border: '1px solid rgba(255, 85, 0, 0.15)',
                   padding: '10px 20px',
                   borderRadius: '8px',
                   display: 'inline-block',
@@ -398,26 +399,26 @@ function PaymentReturnContent() {
                 width: '80px',
                 height: '80px',
                 borderRadius: '50%',
-                background: 'rgba(239, 68, 68, 0.15)',
+                background: 'rgba(239, 68, 68, 0.12)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 margin: '0 auto 24px',
               }}
             >
-              <XCircle size={44} color="#ef4444" />
+              <XCircle size={44} color="#EF4444" />
             </div>
             <h1
               style={{
                 fontSize: '2rem',
                 fontWeight: 700,
                 marginBottom: '12px',
-                color: 'var(--text-primary, #FAF8F5)',
+                color: 'var(--text-primary, #111827)',
               }}
             >
               Payment Failed
             </h1>
-            <p style={{ color: 'var(--text-secondary, #A39E96)', marginBottom: '24px', lineHeight: 1.7 }}>
+            <p style={{ color: 'var(--text-secondary, #4B5563)', marginBottom: '24px', lineHeight: 1.7 }}>
               Your payment could not be processed. <strong>No amount has been charged.</strong>
               <br />
               Your reserved seats have been released back to the pool.
@@ -448,14 +449,14 @@ function PaymentReturnContent() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '8px',
-                  background: 'rgba(255,255,255,0.05)',
-                  color: 'var(--text-secondary, #A39E96)',
+                  background: 'var(--bg-canvas, #F9FAFB)',
+                  color: 'var(--text-secondary, #4B5563)',
                   padding: '12px 24px',
                   borderRadius: '12px',
                   fontWeight: 600,
                   fontSize: '0.95rem',
                   textDecoration: 'none',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  border: '1px solid var(--border-subtle, #E5E7EB)',
                 }}
               >
                 Browse Events
@@ -481,27 +482,27 @@ function PaymentReturnContent() {
                 margin: '0 auto 24px',
               }}
             >
-              <XCircle size={44} color="#ef4444" />
+              <XCircle size={44} color="#EF4444" />
             </div>
             <h1
               style={{
                 fontSize: '1.8rem',
                 fontWeight: 700,
                 marginBottom: '12px',
-                color: 'var(--text-primary, #FAF8F5)',
+                color: 'var(--text-primary, #111827)',
               }}
             >
               Something Went Wrong
             </h1>
-            <p style={{ color: 'var(--text-secondary, #A39E96)', marginBottom: '8px', lineHeight: 1.7 }}>
+            <p style={{ color: 'var(--text-secondary, #4B5563)', marginBottom: '8px', lineHeight: 1.7 }}>
               We encountered an issue processing your order.
               {reason && (
-                <span style={{ display: 'block', fontSize: '0.82rem', marginTop: '8px', color: 'var(--text-muted, #68645E)' }}>
+                <span style={{ display: 'block', fontSize: '0.82rem', marginTop: '8px', color: 'var(--text-muted, #6B7280)' }}>
                   Reason: {reason.replace(/_/g, ' ')}
                 </span>
               )}
             </p>
-            <p style={{ color: 'var(--text-muted, #68645E)', fontSize: '0.88rem', marginBottom: '28px' }}>
+            <p style={{ color: 'var(--text-muted, #6B7280)', fontSize: '0.88rem', marginBottom: '28px' }}>
               If you were charged, contact us at{' '}
               <a href="mailto:support@ticketadda.in" style={{ color: 'var(--accent-primary, #FF5500)' }}>
                 support@ticketadda.in
@@ -532,14 +533,14 @@ function PaymentReturnContent() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '8px',
-                  background: 'rgba(255,255,255,0.05)',
-                  color: 'var(--text-secondary, #A39E96)',
+                  background: 'var(--bg-canvas, #F9FAFB)',
+                  color: 'var(--text-secondary, #4B5563)',
                   padding: '12px 24px',
                   borderRadius: '12px',
                   fontWeight: 600,
                   fontSize: '0.95rem',
                   textDecoration: 'none',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  border: '1px solid var(--border-subtle, #E5E7EB)',
                 }}
               >
                 Home
@@ -562,7 +563,7 @@ export default function PaymentReturnPage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: '#07080C',
+            background: 'var(--bg-canvas, #FAFAF8)',
           }}
         >
           <Loader2 size={32} color="#FF5500" style={{ animation: 'spin 1s linear infinite' }} />
@@ -573,3 +574,4 @@ export default function PaymentReturnPage() {
     </Suspense>
   );
 }
+

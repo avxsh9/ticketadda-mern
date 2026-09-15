@@ -9,13 +9,13 @@ export const metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <div style={{ background: '#07080C', color: '#FAF8F5', minHeight: '100vh', paddingBottom: '120px' }}>
+    <div style={{ background: 'var(--bg-canvas)', color: 'var(--text-primary)', minHeight: '100vh', paddingBottom: '120px' }}>
       {/* Header */}
       <section
         style={{
-          padding: '64px 0 40px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-          background: 'linear-gradient(180deg, #10121A 0%, #07080C 100%)',
+          padding: '56px 0 36px',
+          borderBottom: '1px solid var(--border-hairline)',
+          background: 'var(--bg-surface)',
         }}
       >
         <div className="editorial-container">
@@ -25,7 +25,7 @@ export default function TermsOfServicePage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              color: '#A39E96',
+              color: 'var(--text-secondary)',
               fontSize: '0.86rem',
               marginBottom: '20px',
               textDecoration: 'none',
@@ -37,14 +37,14 @@ export default function TermsOfServicePage() {
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
             <span className="ta-badge ta-badge-orange">LEGAL DOCUMENTATION</span>
-            <span style={{ fontSize: '0.82rem', color: '#A39E96' }}>Last Updated: September 2026</span>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>Last Updated: September 2026</span>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '-0.02em', marginBottom: '12px' }}>
+          <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '-0.02em', marginBottom: '12px', color: 'var(--text-primary)' }}>
             TERMS OF <span style={{ color: 'var(--accent-primary)' }}>SERVICE</span>
           </h1>
 
-          <p style={{ fontSize: '1rem', color: '#A39E96', maxWidth: '720px', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', maxWidth: '720px', lineHeight: 1.6 }}>
             Please read these Terms of Service carefully before purchasing tickets, listing events, or accessing services provided by Ticket Adda Technologies.
           </p>
         </div>
@@ -57,17 +57,18 @@ export default function TermsOfServicePage() {
             style={{
               maxWidth: '820px',
               margin: '0 auto',
-              background: '#10121A',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'var(--bg-surface)',
+              border: '1px solid var(--border-hairline)',
               borderRadius: '16px',
-              padding: '48px 40px',
+              padding: '36px 20px',
               lineHeight: 1.7,
               fontSize: '0.94rem',
-              color: '#D1D5DB',
+              color: 'var(--text-secondary)',
+              boxShadow: 'var(--shadow-subtle)',
             }}
           >
             {/* 1. Introduction */}
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FAF8F5', marginBottom: '12px' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px' }}>
               1. Acceptance of Terms
             </h2>
             <p style={{ marginBottom: '24px' }}>
@@ -75,7 +76,7 @@ export default function TermsOfServicePage() {
             </p>
 
             {/* 2. Platform Role */}
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FAF8F5', marginBottom: '12px' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px' }}>
               2. Ticket Adda as a Facilitator
             </h2>
             <p style={{ marginBottom: '24px' }}>
@@ -83,7 +84,7 @@ export default function TermsOfServicePage() {
             </p>
 
             {/* 3. Ticket Booking & Anti-Scalping */}
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FAF8F5', marginBottom: '12px' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px' }}>
               3. Booking, Payment &amp; Anti-Counterfeit Passes
             </h2>
             <p style={{ marginBottom: '16px' }}>
@@ -91,18 +92,18 @@ export default function TermsOfServicePage() {
             </p>
             <ul style={{ paddingLeft: '20px', marginBottom: '24px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <li>
-                <strong>Official Payment Gateway:</strong> Payments are processed through RBI-authorized payment aggregators (Cashfree Payments). Ticket Adda does not store full credit/debit card numbers or UPI MPINs.
+                <strong style={{ color: 'var(--text-primary)' }}>Official Payment Gateway:</strong> Payments are processed through RBI-authorized payment aggregators (Cashfree Payments). Ticket Adda does not store full credit/debit card numbers or UPI MPINs.
               </li>
               <li>
-                <strong>Cryptographic HMAC Verification:</strong> Each ticket generated by Ticket Adda contains a unique, tamper-proof HMAC-SHA256 signature. Any screenshot, alteration, duplicate duplication, or counterfeit reproduction will be denied entry at the venue gates.
+                <strong style={{ color: 'var(--text-primary)' }}>Cryptographic HMAC Verification:</strong> Each ticket generated by Ticket Adda contains a unique, tamper-proof HMAC-SHA256 signature. Any screenshot, alteration, duplicate duplication, or counterfeit reproduction will be denied entry at the venue gates.
               </li>
               <li>
-                <strong>Anti-Scalping Policy:</strong> Unofficial resale, ticket scalping, or black-marketing of passes at prices higher than face value is strictly prohibited. Ticket Adda reserves the right to void any scalped tickets without refund.
+                <strong style={{ color: 'var(--text-primary)' }}>Anti-Scalping Policy:</strong> Unofficial resale, ticket scalping, or black-marketing of passes at prices higher than face value is strictly prohibited. Ticket Adda reserves the right to void any scalped tickets without refund.
               </li>
             </ul>
 
             {/* 4. Gate Admission & Security */}
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FAF8F5', marginBottom: '12px' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px' }}>
               4. Venue Entry &amp; Gate Check-In Rules
             </h2>
             <p style={{ marginBottom: '16px' }}>
@@ -116,7 +117,7 @@ export default function TermsOfServicePage() {
             </ul>
 
             {/* 5. Pricing, Convenience Fees & Taxes */}
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FAF8F5', marginBottom: '12px' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px' }}>
               5. Convenience Fees &amp; Applicable Taxes
             </h2>
             <p style={{ marginBottom: '24px' }}>
@@ -124,7 +125,7 @@ export default function TermsOfServicePage() {
             </p>
 
             {/* 6. Intellectual Property */}
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FAF8F5', marginBottom: '12px' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px' }}>
               6. Intellectual Property Rights
             </h2>
             <p style={{ marginBottom: '24px' }}>
@@ -132,7 +133,7 @@ export default function TermsOfServicePage() {
             </p>
 
             {/* 7. Limitation of Liability */}
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FAF8F5', marginBottom: '12px' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px' }}>
               7. Limitation of Liability
             </h2>
             <p style={{ marginBottom: '24px' }}>
@@ -140,13 +141,13 @@ export default function TermsOfServicePage() {
             </p>
 
             {/* 8. Contact & Legal Helpdesk */}
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#FAF8F5', marginBottom: '12px' }}>
+            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px' }}>
               8. Contacting the Legal Desk
             </h2>
             <p style={{ marginBottom: '16px' }}>
               If you have any legal inquiries or require assistance with these Terms:
             </p>
-            <div style={{ background: '#07080C', padding: '16px 20px', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.88rem' }}>
+            <div style={{ background: 'var(--bg-elevated)', padding: '16px 20px', borderRadius: '10px', border: '1px solid var(--border-hairline)', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.88rem', color: 'var(--text-primary)' }}>
               <div><strong>Email:</strong> legal@ticketadda.in / contact@ticketadda.in</div>
               <div><strong>WhatsApp Concierge:</strong> +91 9310429158</div>
               <div><strong>Jurisdiction:</strong> Courts in Bengaluru, Karnataka, India</div>

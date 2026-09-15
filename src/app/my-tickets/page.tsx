@@ -179,36 +179,36 @@ function MyTicketsContent() {
 
   if (loading) {
     return (
-      <div style={{ background: '#07080C', color: '#FAF8F5', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '16px' }}>
+      <div style={{ background: 'var(--bg-canvas)', color: 'var(--text-primary)', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '16px' }}>
         <Loader2 size={36} color="var(--accent-primary)" style={{ animation: 'spin 1s linear infinite' }} />
-        <div style={{ color: '#A39E96', fontSize: '0.95rem', fontWeight: 600 }}>Syncing your digital pass wallet...</div>
+        <div style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', fontWeight: 600 }}>Syncing your digital pass wallet...</div>
       </div>
     );
   }
 
   return (
-    <div style={{ background: '#07080C', color: '#FAF8F5', minHeight: '100vh', paddingBottom: '120px' }}>
+    <div style={{ background: 'var(--bg-canvas)', color: 'var(--text-primary)', minHeight: '100vh', paddingBottom: '120px' }}>
       {/* Editorial Header */}
       <section
         style={{
-          padding: '64px 0 40px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-          background: 'linear-gradient(180deg, #10121A 0%, #07080C 100%)',
+          padding: '56px 0 36px',
+          borderBottom: '1px solid var(--border-hairline)',
+          background: 'var(--bg-surface)',
         }}
       >
         <div className="editorial-container">
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '24px' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
                 <span className="ta-badge ta-badge-orange">DIGITAL WALLET</span>
-                <span style={{ fontSize: '0.84rem', color: '#A39E96', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <ShieldCheck size={14} color="#10B981" /> HMAC-SHA256 Anti-Counterfeit Passes
                 </span>
               </div>
-              <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '-0.03em', marginBottom: '12px' }}>
+              <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '-0.03em', marginBottom: '12px', color: 'var(--text-primary)' }}>
                 MY PASSES &amp; <span style={{ color: 'var(--accent-primary)' }}>TICKETS</span>
               </h1>
-              <p style={{ fontSize: '0.95rem', color: '#A39E96', maxWidth: '640px', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', maxWidth: '640px', lineHeight: 1.6 }}>
                 Access verified entry QR passes directly from your phone. Present these at turnstiles for high-speed gate admission.
               </p>
 
@@ -219,7 +219,7 @@ function MyTicketsContent() {
                     marginTop: '16px',
                     padding: '12px 18px',
                     borderRadius: '8px',
-                    background: 'rgba(255, 85, 0, 0.08)',
+                    background: 'var(--accent-soft)',
                     border: '1px solid rgba(255, 85, 0, 0.25)',
                     display: 'flex',
                     alignItems: 'center',
@@ -227,7 +227,7 @@ function MyTicketsContent() {
                     flexWrap: 'wrap',
                   }}
                 >
-                  <span style={{ fontSize: '0.88rem', color: '#FAF8F5' }}>
+                  <span style={{ fontSize: '0.88rem', color: 'var(--text-primary)', fontWeight: 600 }}>
                     💡 Have an account or need to link your tickets?
                   </span>
                   <Link
@@ -236,7 +236,7 @@ function MyTicketsContent() {
                       background: 'var(--accent-primary)',
                       color: '#FFFFFF',
                       padding: '6px 14px',
-                      borderRadius: '4px',
+                      borderRadius: '6px',
                       fontSize: '0.82rem',
                       fontWeight: 700,
                       textDecoration: 'none',
@@ -299,7 +299,7 @@ function MyTicketsContent() {
               flexWrap: 'wrap',
               gap: '20px',
               marginBottom: '32px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+              borderBottom: '1px solid var(--border-hairline)',
               paddingBottom: '20px',
             }}
           >
@@ -310,14 +310,15 @@ function MyTicketsContent() {
                 onClick={() => setActiveTab('UPCOMING')}
                 style={{
                   padding: '8px 18px',
-                  borderRadius: '6px',
+                  borderRadius: '8px',
                   fontSize: '0.86rem',
                   fontWeight: 700,
-                  border: 'none',
+                  border: activeTab === 'UPCOMING' ? '1px solid var(--accent-primary)' : '1px solid var(--border-hairline)',
                   cursor: 'pointer',
-                  background: activeTab === 'UPCOMING' ? 'var(--accent-primary)' : 'rgba(255, 255, 255, 0.05)',
-                  color: activeTab === 'UPCOMING' ? '#FFFFFF' : '#A39E96',
+                  background: activeTab === 'UPCOMING' ? 'var(--accent-primary)' : 'var(--bg-surface)',
+                  color: activeTab === 'UPCOMING' ? '#FFFFFF' : 'var(--text-secondary)',
                   transition: 'all 0.15s ease',
+                  boxShadow: activeTab === 'UPCOMING' ? '0 4px 14px rgba(255, 85, 0, 0.25)' : 'var(--shadow-subtle)',
                 }}
               >
                 Upcoming Passes ({allTickets.filter((t) => t.status === 'VALID').length})
@@ -327,14 +328,15 @@ function MyTicketsContent() {
                 onClick={() => setActiveTab('ALL')}
                 style={{
                   padding: '8px 18px',
-                  borderRadius: '6px',
+                  borderRadius: '8px',
                   fontSize: '0.86rem',
                   fontWeight: 700,
-                  border: 'none',
+                  border: activeTab === 'ALL' ? '1px solid var(--accent-primary)' : '1px solid var(--border-hairline)',
                   cursor: 'pointer',
-                  background: activeTab === 'ALL' ? 'var(--accent-primary)' : 'rgba(255, 255, 255, 0.05)',
-                  color: activeTab === 'ALL' ? '#FFFFFF' : '#A39E96',
+                  background: activeTab === 'ALL' ? 'var(--accent-primary)' : 'var(--bg-surface)',
+                  color: activeTab === 'ALL' ? '#FFFFFF' : 'var(--text-secondary)',
                   transition: 'all 0.15s ease',
+                  boxShadow: activeTab === 'ALL' ? '0 4px 14px rgba(255, 85, 0, 0.25)' : 'var(--shadow-subtle)',
                 }}
               >
                 All Bookings ({allTickets.length})
@@ -344,14 +346,15 @@ function MyTicketsContent() {
                 onClick={() => setActiveTab('PAST')}
                 style={{
                   padding: '8px 18px',
-                  borderRadius: '6px',
+                  borderRadius: '8px',
                   fontSize: '0.86rem',
                   fontWeight: 700,
-                  border: 'none',
+                  border: activeTab === 'PAST' ? '1px solid var(--accent-primary)' : '1px solid var(--border-hairline)',
                   cursor: 'pointer',
-                  background: activeTab === 'PAST' ? 'var(--accent-primary)' : 'rgba(255, 255, 255, 0.05)',
-                  color: activeTab === 'PAST' ? '#FFFFFF' : '#A39E96',
+                  background: activeTab === 'PAST' ? 'var(--accent-primary)' : 'var(--bg-surface)',
+                  color: activeTab === 'PAST' ? '#FFFFFF' : 'var(--text-secondary)',
                   transition: 'all 0.15s ease',
+                  boxShadow: activeTab === 'PAST' ? '0 4px 14px rgba(255, 85, 0, 0.25)' : 'var(--shadow-subtle)',
                 }}
               >
                 Past &amp; Used
@@ -359,9 +362,9 @@ function MyTicketsContent() {
             </div>
 
             {/* In-Page Booking Finder */}
-            <form onSubmit={handleLookup} style={{ display: 'flex', gap: '8px', flex: '1', maxWidth: '440px', minWidth: '280px' }}>
+            <form onSubmit={handleLookup} style={{ display: 'flex', gap: '8px', flex: '1', maxWidth: '440px', minWidth: '0', width: '100%' }}>
               <div style={{ position: 'relative', width: '100%' }}>
-                <Search size={15} color="#A39E96" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
+                <Search size={15} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
                 <input
                   type="text"
                   placeholder="Find booking by Order # or Mobile..."
@@ -369,12 +372,14 @@ function MyTicketsContent() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   style={{
                     width: '100%',
-                    background: '#12141D',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
-                    borderRadius: '6px',
+                    background: 'var(--bg-surface)',
+                    border: '1px solid var(--border-hairline)',
+                    borderRadius: '8px',
                     padding: '9px 12px 9px 36px',
-                    color: '#FAF8F5',
+                    color: 'var(--text-primary)',
                     fontSize: '0.86rem',
+                    outline: 'none',
+                    boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.02)',
                   }}
                 />
               </div>
@@ -409,18 +414,19 @@ function MyTicketsContent() {
           {filteredTickets.length === 0 ? (
             <div
               style={{
-                background: '#10121A',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '12px',
+                background: 'var(--bg-surface)',
+                border: '1px solid var(--border-hairline)',
+                borderRadius: '16px',
                 padding: '60px 24px',
                 textAlign: 'center',
                 maxWidth: '680px',
                 margin: '0 auto',
+                boxShadow: 'var(--shadow-subtle)',
               }}
             >
               <InboxIcon size={48} color="var(--accent-primary)" style={{ margin: '0 auto 16px' }} />
-              <h3 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '10px' }}>No passes found in this view</h3>
-              <p style={{ color: '#A39E96', fontSize: '0.92rem', marginBottom: '28px', lineHeight: 1.6 }}>
+              <h3 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '10px', color: 'var(--text-primary)' }}>No passes found in this view</h3>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginBottom: '28px', lineHeight: 1.6 }}>
                 {activeTab === 'UPCOMING'
                   ? "You don't have any upcoming event passes. Search by your mobile/order number above or book tickets to live concerts & festivals."
                   : 'No tickets matched this filter.'}
@@ -437,7 +443,7 @@ function MyTicketsContent() {
               </div>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))', gap: '28px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: '20px' }}>
               {filteredTickets.map((t) => {
                 const eventDate = t.event?.startDate
                   ? new Date(t.event.startDate).toLocaleDateString('en-IN', {
@@ -461,15 +467,16 @@ function MyTicketsContent() {
                   <div
                     key={t.id}
                     style={{
-                      background: '#10121A',
-                      border: `1px solid ${isUsed ? 'rgba(255,255,255,0.06)' : isCancelled ? 'rgba(239,68,68,0.25)' : 'rgba(255,255,255,0.12)'}`,
-                      borderRadius: '12px',
+                      background: 'var(--bg-surface)',
+                      border: `1px solid ${isUsed ? 'var(--border-hairline)' : isCancelled ? 'rgba(239,68,68,0.3)' : 'var(--border-hairline)'}`,
+                      borderRadius: '16px',
                       overflow: 'hidden',
                       display: 'flex',
                       flexDirection: 'column',
-                      boxShadow: '0 8px 30px rgba(0, 0, 0, 0.4)',
+                      boxShadow: 'var(--shadow-subtle)',
                       opacity: isUsed ? 0.75 : 1,
                       position: 'relative',
+                      transition: 'all 0.2s ease',
                     }}
                   >
                     {/* Top Notch Accent Bar */}
@@ -479,7 +486,7 @@ function MyTicketsContent() {
                         background: isCancelled
                           ? '#EF4444'
                           : isUsed
-                          ? '#6B7280'
+                          ? '#9CA3AF'
                           : 'linear-gradient(90deg, #FF5500 0%, #FFAA00 100%)',
                       }}
                     />
@@ -509,11 +516,11 @@ function MyTicketsContent() {
                         </span>
                       </div>
 
-                      <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#FAF8F5', marginBottom: '8px', lineHeight: 1.3 }}>
+                      <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '8px', lineHeight: 1.3 }}>
                         {t.event?.title || 'Live Festival Event'}
                       </h3>
 
-                      <div style={{ fontSize: '0.84rem', color: '#A39E96', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <Calendar size={14} color="var(--accent-primary)" />
                           <span>{eventDate} {eventTime ? `• ${eventTime}` : ''}</span>
@@ -526,7 +533,7 @@ function MyTicketsContent() {
                     </div>
 
                     {/* Tear-Off Divider Line with Left & Right Cutout Notches */}
-                    <div style={{ position: 'relative', margin: '4px 0', borderTop: '1px dashed rgba(255, 255, 255, 0.12)' }}>
+                    <div style={{ position: 'relative', margin: '4px 0', borderTop: '1px dashed var(--border-hairline)' }}>
                       <div
                         style={{
                           position: 'absolute',
@@ -535,7 +542,8 @@ function MyTicketsContent() {
                           width: '20px',
                           height: '20px',
                           borderRadius: '50%',
-                          background: '#07080C',
+                          background: 'var(--bg-canvas)',
+                          boxShadow: 'inset -2px 0 3px rgba(0,0,0,0.04)',
                         }}
                       />
                       <div
@@ -546,7 +554,8 @@ function MyTicketsContent() {
                           width: '20px',
                           height: '20px',
                           borderRadius: '50%',
-                          background: '#07080C',
+                          background: 'var(--bg-canvas)',
+                          boxShadow: 'inset 2px 0 3px rgba(0,0,0,0.04)',
                         }}
                       />
                     </div>
@@ -555,28 +564,31 @@ function MyTicketsContent() {
                     <div style={{ padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
                       {/* Left: Attendee Info */}
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: '0.72rem', color: '#68645E', textTransform: 'uppercase', fontWeight: 700, marginBottom: '2px' }}>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700, marginBottom: '2px' }}>
                           PASS TIER
                         </div>
-                        <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#FAF8F5', marginBottom: '10px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '10px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {t.ticketType?.name || 'General Access Pass'}
                         </div>
 
-                        <div style={{ fontSize: '0.72rem', color: '#68645E', textTransform: 'uppercase', fontWeight: 700, marginBottom: '2px' }}>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700, marginBottom: '2px' }}>
                           ATTENDEE
                         </div>
-                        <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#FAF8F5', marginBottom: '10px' }}>
+                        <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '10px' }}>
                           {t.attendeeName}
                         </div>
 
-                        <div style={{ fontSize: '0.72rem', color: '#68645E', textTransform: 'uppercase', fontWeight: 700, marginBottom: '2px' }}>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700, marginBottom: '2px' }}>
                           CODE &amp; ORDER
                         </div>
                         <div style={{ fontFamily: 'monospace', fontSize: '0.78rem', color: 'var(--accent-primary)', fontWeight: 700 }}>
                           {t.ticketCode}
                         </div>
-                        <div style={{ fontFamily: 'monospace', fontSize: '0.72rem', color: '#6B7280' }}>
+                        <div style={{ fontFamily: 'monospace', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                           Ref: {t.orderNumber}
+                        </div>
+                        <div style={{ fontSize: '0.72rem', color: '#059669', fontWeight: 600, marginTop: '4px' }}>
+                          📅 Booked: {new Date(t.createdAt || t.order?.createdAt || Date.now()).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} at {new Date(t.createdAt || t.order?.createdAt || Date.now()).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })}
                         </div>
                       </div>
 
@@ -602,7 +614,8 @@ function MyTicketsContent() {
                             flexDirection: 'column',
                             alignItems: 'center',
                             flexShrink: 0,
-                            boxShadow: '0 4px 14px rgba(0, 0, 0, 0.5)',
+                            border: '1px solid var(--border-hairline)',
+                            boxShadow: 'var(--shadow-subtle)',
                             transition: 'transform 0.15s ease',
                           }}
                         >
@@ -612,7 +625,7 @@ function MyTicketsContent() {
                             alt={`QR for ${t.ticketCode}`}
                             style={{ width: '84px', height: '84px', display: 'block' }}
                           />
-                          <span style={{ fontSize: '0.62rem', fontWeight: 800, color: '#08090C', marginTop: '3px' }}>
+                          <span style={{ fontSize: '0.62rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '3px' }}>
                             TAP TO ENLARGE
                           </span>
                         </div>
@@ -620,7 +633,7 @@ function MyTicketsContent() {
                         <Link
                           href={`/tickets/${t.ticketCode}`}
                           style={{
-                            background: '#171922',
+                            background: 'var(--bg-elevated)',
                             padding: '16px',
                             borderRadius: '8px',
                             display: 'flex',
@@ -628,7 +641,8 @@ function MyTicketsContent() {
                             alignItems: 'center',
                             gap: '6px',
                             textDecoration: 'none',
-                            color: '#A39E96',
+                            color: 'var(--text-secondary)',
+                            border: '1px solid var(--border-hairline)',
                           }}
                         >
                           <QrCode size={36} color="var(--accent-primary)" />
@@ -641,8 +655,8 @@ function MyTicketsContent() {
                     <div
                       style={{
                         padding: '16px 24px',
-                        background: '#0B0D13',
-                        borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+                        background: 'var(--bg-elevated)',
+                        borderTop: '1px solid var(--border-hairline)',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '8px',
@@ -677,9 +691,9 @@ function MyTicketsContent() {
                             onClick={() => handleDownloadQr(qrSrc, t.ticketCode)}
                             style={{
                               flex: 1,
-                              background: 'rgba(255, 255, 255, 0.05)',
-                              border: '1px solid rgba(255, 255, 255, 0.1)',
-                              color: '#FAF8F5',
+                              background: 'var(--bg-surface)',
+                              border: '1px solid var(--border-hairline)',
+                              color: 'var(--text-primary)',
                               padding: '8px 12px',
                               borderRadius: '6px',
                               fontSize: '0.78rem',
@@ -689,6 +703,7 @@ function MyTicketsContent() {
                               alignItems: 'center',
                               justifyContent: 'center',
                               gap: '6px',
+                              boxShadow: '0 1px 2px rgba(0,0,0,0.02)',
                             }}
                           >
                             <Download size={13} />
@@ -703,9 +718,9 @@ function MyTicketsContent() {
                             disabled={resendingOrderId === t.orderId}
                             style={{
                               flex: 1,
-                              background: 'rgba(255, 255, 255, 0.05)',
-                              border: '1px solid rgba(255, 255, 255, 0.1)',
-                              color: '#A39E96',
+                              background: 'var(--bg-surface)',
+                              border: '1px solid var(--border-hairline)',
+                              color: 'var(--text-secondary)',
                               padding: '8px 12px',
                               borderRadius: '6px',
                               fontSize: '0.78rem',
@@ -715,6 +730,7 @@ function MyTicketsContent() {
                               alignItems: 'center',
                               justifyContent: 'center',
                               gap: '6px',
+                              boxShadow: '0 1px 2px rgba(0,0,0,0.02)',
                             }}
                           >
                             <Mail size={13} />
@@ -734,21 +750,22 @@ function MyTicketsContent() {
             style={{
               marginTop: '56px',
               padding: '28px',
-              background: '#10121A',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: '12px',
+              background: 'var(--bg-surface)',
+              border: '1px solid var(--border-hairline)',
+              borderRadius: '16px',
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
               gap: '24px',
+              boxShadow: 'var(--shadow-subtle)',
             }}
           >
             <div style={{ display: 'flex', gap: '14px' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '8px', background: 'rgba(255, 85, 0, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '8px', background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <QrCode size={20} color="var(--accent-primary)" />
               </div>
               <div>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '4px' }}>Keep Screen Bright at Gate</h4>
-                <p style={{ fontSize: '0.82rem', color: '#A39E96', lineHeight: 1.5 }}>
+                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '4px', color: 'var(--text-primary)' }}>Keep Screen Bright at Gate</h4>
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   Turn up your phone brightness when presenting the QR pass to the gate laser scanner for instant entry.
                 </p>
               </div>
@@ -759,8 +776,8 @@ function MyTicketsContent() {
                 <ShieldCheck size={20} color="#10B981" />
               </div>
               <div>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '4px' }}>One Pass Per Attendee</h4>
-                <p style={{ fontSize: '0.82rem', color: '#A39E96', lineHeight: 1.5 }}>
+                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '4px', color: 'var(--text-primary)' }}>One Pass Per Attendee</h4>
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   Each QR code admits 1 person (or 1 couple for couple passes). Once checked in, duplicate scans are automatically flagged.
                 </p>
               </div>
@@ -771,8 +788,8 @@ function MyTicketsContent() {
                 <HelpCircle size={20} color="#3B82F6" />
               </div>
               <div>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '4px' }}>Need Gate Concierge?</h4>
-                <p style={{ fontSize: '0.82rem', color: '#A39E96', lineHeight: 1.5 }}>
+                <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '4px', color: 'var(--text-primary)' }}>Need Gate Concierge?</h4>
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   Lost phone or pass issues? Visit the Ticket Adda Box Office Desk at the venue entrance with your Govt ID.
                 </p>
               </div>
@@ -802,10 +819,12 @@ function MyTicketsContent() {
             style={{
               background: '#FFFFFF',
               color: '#08090C',
-              padding: '32px',
+              padding: '24px 20px',
               borderRadius: '16px',
-              maxWidth: '380px',
+              maxWidth: 'min(380px, calc(100vw - 32px))',
               width: '100%',
+              maxHeight: '90vh',
+              overflowY: 'auto',
               textAlign: 'center',
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
               position: 'relative',
@@ -891,7 +910,7 @@ export default function MyTicketsPage() {
   return (
     <Suspense
       fallback={
-        <div style={{ background: '#07080C', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ background: 'var(--bg-canvas)', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Loader2 size={32} color="var(--accent-primary)" style={{ animation: 'spin 1s linear infinite' }} />
         </div>
       }

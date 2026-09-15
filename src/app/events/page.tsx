@@ -113,14 +113,14 @@ export default function EventsPage() {
     });
 
   return (
-    <div style={{ background: '#07080C', color: '#FAF8F5', minHeight: '100vh', paddingBottom: '100px' }}>
+    <div style={{ background: 'var(--bg-canvas)', color: 'var(--text-primary)', minHeight: '100vh', paddingBottom: '100px' }}>
       {/* Editorial Header */}
-      <section className="hero-atmosphere" style={{ padding: '60px 0 40px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)' }}>
+      <section style={{ padding: '56px 0 36px', borderBottom: '1px solid var(--border-hairline)', background: 'var(--bg-surface)' }}>
         <div className="editorial-container" style={{ position: 'relative', zIndex: 1 }}>
           <div style={{ maxWidth: '800px' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
               <span className="ta-badge ta-badge-orange">EXPLORE EXPERIENCES</span>
-              <span style={{ fontSize: '0.85rem', color: '#A39E96' }}>Live Verified Tickets</span>
+              <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Live Verified Tickets</span>
             </div>
             <h1
               style={{
@@ -130,12 +130,13 @@ export default function EventsPage() {
                 fontWeight: 800,
                 textTransform: 'uppercase',
                 marginBottom: '16px',
+                color: 'var(--text-primary)',
               }}
             >
               DISCOVER LIVE EVENTS <br />
               <span style={{ color: 'var(--accent-primary)' }}>WORTH SHOWING UP FOR.</span>
             </h1>
-            <p style={{ fontSize: '1.05rem', color: '#A39E96', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
               Browse upcoming Dandiya nights, electronic concerts, cultural festivals, college gatherings, and signature nightlife.
             </p>
           </div>
@@ -145,7 +146,7 @@ export default function EventsPage() {
             {/* Search Input Bar */}
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <div style={{ position: 'relative', flex: '1 1 340px' }}>
-                <Search size={18} color="#7A7E89" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
+                <Search size={18} color="var(--text-muted)" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
                 <input
                   type="text"
                   placeholder="Search events, artists, venues or cities..."
@@ -173,7 +174,7 @@ export default function EventsPage() {
 
             {/* City Filter Pills */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#68645E', textTransform: 'uppercase', letterSpacing: '0.05em', marginRight: '6px' }}>
+              <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginRight: '6px' }}>
                 City:
               </span>
               {cities.map((city) => {
@@ -186,15 +187,16 @@ export default function EventsPage() {
                       setSavedCity(city.label, false);
                     }}
                     style={{
-                      background: isActive ? 'var(--accent-primary)' : 'rgba(255, 255, 255, 0.05)',
-                      color: isActive ? '#FFFFFF' : '#A39E96',
-                      border: `1px solid ${isActive ? 'var(--accent-primary)' : 'rgba(255, 255, 255, 0.1)'}`,
-                      borderRadius: '4px',
+                      background: isActive ? 'var(--accent-primary)' : 'var(--bg-surface)',
+                      color: isActive ? '#FFFFFF' : 'var(--text-secondary)',
+                      border: `1px solid ${isActive ? 'var(--accent-primary)' : 'var(--border-hairline)'}`,
+                      borderRadius: '8px',
                       padding: '6px 14px',
                       fontSize: '0.84rem',
                       fontWeight: isActive ? 700 : 500,
                       cursor: 'pointer',
                       transition: 'all 0.18s ease',
+                      boxShadow: isActive ? '0 2px 8px rgba(255, 85, 0, 0.25)' : 'var(--shadow-subtle)',
                     }}
                   >
                     {city.label}
@@ -205,7 +207,7 @@ export default function EventsPage() {
 
             {/* Category Filter Pills */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#68645E', textTransform: 'uppercase', letterSpacing: '0.05em', marginRight: '6px' }}>
+              <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginRight: '6px' }}>
                 Category:
               </span>
               {categories.map((cat) => {
@@ -215,15 +217,16 @@ export default function EventsPage() {
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
                     style={{
-                      background: isActive ? 'rgba(255, 85, 0, 0.15)' : 'rgba(255, 255, 255, 0.03)',
-                      color: isActive ? 'var(--accent-primary)' : '#A39E96',
-                      border: `1px solid ${isActive ? 'var(--accent-primary)' : 'rgba(255, 255, 255, 0.08)'}`,
-                      borderRadius: '4px',
+                      background: isActive ? 'var(--accent-soft)' : 'var(--bg-surface)',
+                      color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
+                      border: `1px solid ${isActive ? 'rgba(255, 85, 0, 0.3)' : 'var(--border-hairline)'}`,
+                      borderRadius: '8px',
                       padding: '6px 12px',
                       fontSize: '0.84rem',
                       fontWeight: isActive ? 700 : 500,
                       cursor: 'pointer',
                       transition: 'all 0.18s ease',
+                      boxShadow: 'var(--shadow-subtle)',
                     }}
                   >
                     {cat.label}
@@ -240,8 +243,8 @@ export default function EventsPage() {
         <div className="editorial-container">
           {/* Results Summary */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '28px' }}>
-            <div style={{ fontSize: '0.9rem', color: '#A39E96' }}>
-              Showing <strong style={{ color: '#FAF8F5' }}>{filteredEvents.length}</strong> live experiences
+            <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+              Showing <strong style={{ color: 'var(--text-primary)' }}>{filteredEvents.length}</strong> live experiences
             </div>
             {(selectedCity !== 'ALL' || selectedCategory !== 'ALL' || searchQuery) && (
               <button
@@ -259,7 +262,7 @@ export default function EventsPage() {
 
           {/* Loading State */}
           {loading ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '28px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '20px' }}>
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div key={i} className="ta-card" style={{ height: '380px', opacity: 0.6 }}>
                   <div style={{ height: '200px', background: 'rgba(255, 255, 255, 0.05)', borderRadius: '4px', marginBottom: '16px' }} />
@@ -290,8 +293,8 @@ export default function EventsPage() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-                gap: '28px',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))',
+                gap: '20px',
               }}
             >
               {filteredEvents.map((ev) => {
@@ -355,7 +358,7 @@ export default function EventsPage() {
 
                     {/* Content Details */}
                     <div style={{ padding: '20px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: '#A39E96', marginBottom: '8px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>
                         <Calendar size={13} color="var(--accent-primary)" />
                         <span>{eventDate}</span>
                         <span>•</span>
@@ -368,7 +371,7 @@ export default function EventsPage() {
                           fontWeight: 700,
                           lineHeight: 1.3,
                           marginBottom: '8px',
-                          color: '#FAF8F5',
+                          color: 'var(--text-primary)',
                         }}
                       >
                         {ev.title}
@@ -377,7 +380,7 @@ export default function EventsPage() {
                       <p
                         style={{
                           fontSize: '0.86rem',
-                          color: '#A39E96',
+                          color: 'var(--text-secondary)',
                           lineHeight: 1.5,
                           marginBottom: '18px',
                           display: '-webkit-box',
@@ -396,16 +399,16 @@ export default function EventsPage() {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
-                          borderTop: '1px solid rgba(255, 255, 255, 0.07)',
+                          borderTop: '1px solid var(--border-hairline)',
                           paddingTop: '14px',
                           marginTop: 'auto',
                         }}
                       >
                         <div>
-                          <div style={{ fontSize: '0.72rem', color: '#68645E', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                             Tickets From
                           </div>
-                          <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#FAF8F5' }}>
+                          <div style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                             ₹{minPrice}
                           </div>
                         </div>

@@ -63,6 +63,19 @@ function LoginContent() {
     return '/my-tickets';
   };
 
+  // If already logged in, redirect user away from login page immediately
+  useEffect(() => {
+    fetch('/api/auth/me')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.user) {
+          const dest = getDestination(data.user.role || 'CUSTOMER');
+          router.replace(dest);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   // ---------------------------------------------------------------------------
   // ACTION 1: SIGN IN (Email + Password)
   // ---------------------------------------------------------------------------
@@ -315,7 +328,7 @@ function LoginContent() {
             background: '#FFFFFF',
             border: '1px solid #EBE9E4',
             borderRadius: '20px',
-            padding: '32px 28px',
+            padding: '28px 20px',
             boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04)',
           }}
         >
@@ -565,7 +578,7 @@ function LoginContent() {
                 <label style={{ display: 'block', fontSize: '0.82rem', color: '#374151', fontWeight: 700, marginBottom: '8px' }}>
                   I am registering as:
                 </label>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }}>
                   <button
                     type="button"
                     onClick={() => setAccountType('BUYER')}

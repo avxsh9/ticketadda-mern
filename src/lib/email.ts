@@ -19,6 +19,7 @@ export interface SendEmailOptions {
   userId?: string;
   template?: string;
   idempotencyKey?: string;
+  forceResend?: boolean;
   attachments?: SendMailOptions['attachments'];
 }
 
@@ -169,8 +170,8 @@ export async function sendEmail(
   const { to, subject, html, text, replyTo, orderId, userId, template } = options;
   const config = getSmtpConfig();
 
-  // 1. IDEMPOTENCY CHECK — If an identical confirmation email was already sent for this order, skip
-  if (orderId && template && template === 'ORDER_CONFIRMATION') {
+  // 1. IDEMPOTENCY CHECK — If an identical confirmation email was already sent for this order, skip (unless forceResend is requested)
+  if (!options.forceResend && orderId && template && template === 'ORDER_CONFIRMATION') {
     const alreadySent = await prisma.notification.findFirst({
       where: {
         orderId,
@@ -319,7 +320,10 @@ export async function sendOtpEmail(
  * Composes and sends ticket confirmation email with cryptographic QR passes.
  * Fully idempotent to avoid duplicate emails on payment retries.
  */
-export async function sendOrderConfirmationEmail(orderId: string): Promise<boolean> {
+export async function sendOrderConfirmationEmail(
+  orderId: string,
+  options?: { forceResend?: boolean }
+): Promise<boolean> {
   try {
     const order = await prisma.order.findUnique({
       where: { id: orderId },
@@ -417,6 +421,7 @@ export async function sendOrderConfirmationEmail(orderId: string): Promise<boole
       orderId: order.id,
       userId: order.userId || undefined,
       template: 'ORDER_CONFIRMATION',
+      forceResend: options?.forceResend,
       attachments: [
         {
           filename: `ticketadda-gate-pass-${order.orderNumber}.png`,

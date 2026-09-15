@@ -162,10 +162,21 @@ export async function POST(req: Request) {
     const orderNumber = `TA-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minute TTL
 
+    let finalUserId = sessionUser?.userId || null;
+    if (!finalUserId && customerEmail) {
+      const existingUser = await prisma.user.findUnique({
+        where: { email: customerEmail.toLowerCase().trim() },
+        select: { id: true },
+      });
+      if (existingUser) {
+        finalUserId = existingUser.id;
+      }
+    }
+
     const order = await prisma.order.create({
       data: {
         orderNumber,
-        userId: sessionUser?.userId || null,
+        userId: finalUserId,
         eventId,
         customerName: customerName.trim(),
         customerEmail: customerEmail.toLowerCase().trim(),

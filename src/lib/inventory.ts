@@ -118,14 +118,20 @@ export async function commitSoldTickets(orderId: string): Promise<void> {
   const now = new Date();
   await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
     for (const res of reservations) {
-      await tx.ticketInventory.updateMany({
+      const inv = await tx.ticketInventory.findUnique({
         where: { ticketTypeId: res.ticketTypeId },
-        data: {
-          reservedCount: { decrement: res.quantity },
-          soldCount: { increment: res.quantity },
-          version: { increment: 1 },
-        },
+        select: { id: true, reservedCount: true },
       });
+      if (inv) {
+        await tx.ticketInventory.update({
+          where: { id: inv.id },
+          data: {
+            reservedCount: Math.max(0, inv.reservedCount - res.quantity),
+            soldCount: { increment: res.quantity },
+            version: { increment: 1 },
+          },
+        });
+      }
 
       await tx.ticketReservation.update({
         where: { id: res.id },
@@ -146,12 +152,18 @@ export async function releaseOrderReservation(orderId: string): Promise<void> {
   const now = new Date();
   await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
     for (const res of reservations) {
-      await tx.ticketInventory.updateMany({
+      const inv = await tx.ticketInventory.findUnique({
         where: { ticketTypeId: res.ticketTypeId },
-        data: {
-          reservedCount: { decrement: res.quantity },
-        },
+        select: { id: true, reservedCount: true },
       });
+      if (inv) {
+        await tx.ticketInventory.update({
+          where: { id: inv.id },
+          data: {
+            reservedCount: Math.max(0, inv.reservedCount - res.quantity),
+          },
+        });
+      }
 
       await tx.ticketReservation.update({
         where: { id: res.id },

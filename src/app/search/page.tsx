@@ -60,8 +60,8 @@ function SearchContent() {
   });
 
   return (
-    <div style={{ background: '#07080C', color: '#FAF8F5', minHeight: '100vh', paddingBottom: '100px' }}>
-      <section style={{ padding: '60px 0 40px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)' }}>
+    <div style={{ background: 'var(--bg-canvas, #FAFAF8)', color: 'var(--text-primary, #111827)', minHeight: '100vh', paddingBottom: '100px' }}>
+      <section style={{ padding: '60px 0 40px', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', background: 'var(--bg-surface, #FFFFFF)' }}>
         <div className="editorial-container">
           <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
             <h1
@@ -71,17 +71,18 @@ function SearchContent() {
                 textTransform: 'uppercase',
                 letterSpacing: '-0.03em',
                 marginBottom: '16px',
+                color: 'var(--text-primary, #111827)',
               }}
             >
-              SEARCH <span style={{ color: 'var(--accent-primary)' }}>EXPERIENCES</span>
+              SEARCH <span style={{ color: 'var(--accent-primary, #FF5500)' }}>EXPERIENCES</span>
             </h1>
-            <p style={{ color: '#A39E96', fontSize: '1rem', marginBottom: '32px' }}>
+            <p style={{ color: 'var(--text-secondary, #4B5563)', fontSize: '1rem', marginBottom: '32px' }}>
               Find live festivals, arena concerts, comedy gigs, college fests and verified tickets.
             </p>
 
             {/* Large Search Input */}
             <div style={{ position: 'relative', maxWidth: '640px', margin: '0 auto 24px' }}>
-              <Search size={22} color="#7A7E89" style={{ position: 'absolute', left: '20px', top: '50%', transform: 'translateY(-50%)' }} />
+              <Search size={22} color="#9CA3AF" style={{ position: 'absolute', left: '20px', top: '50%', transform: 'translateY(-50%)' }} />
               <input
                 type="text"
                 placeholder="Search by event, artist, venue or city..."
@@ -94,9 +95,10 @@ function SearchContent() {
                   paddingLeft: '56px',
                   paddingRight: '48px',
                   fontSize: '1.05rem',
-                  borderRadius: '10px',
-                  background: '#10121A',
-                  border: '1px solid rgba(255, 255, 255, 0.16)',
+                  borderRadius: '12px',
+                  background: 'var(--bg-canvas, #FAFAF8)',
+                  border: '1.5px solid var(--border-subtle, #E5E7EB)',
+                  color: 'var(--text-primary, #111827)',
                 }}
               />
               {query && (
@@ -109,7 +111,7 @@ function SearchContent() {
                     transform: 'translateY(-50%)',
                     background: 'none',
                     border: 'none',
-                    color: '#A39E96',
+                    color: 'var(--text-secondary, #6B7280)',
                     cursor: 'pointer',
                   }}
                 >
@@ -120,20 +122,21 @@ function SearchContent() {
 
             {/* Quick City Filters */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.82rem', color: '#68645E', fontWeight: 700, textTransform: 'uppercase' }}>City:</span>
+              <span style={{ fontSize: '0.82rem', color: 'var(--text-muted, #6B7280)', fontWeight: 700, textTransform: 'uppercase' }}>City:</span>
               {cities.map((city) => (
                 <button
                   key={city}
                   onClick={() => setSelectedCity(city)}
                   style={{
-                    background: selectedCity === city ? 'var(--accent-primary)' : 'rgba(255, 255, 255, 0.05)',
-                    color: selectedCity === city ? '#FFF' : '#A39E96',
-                    border: `1px solid ${selectedCity === city ? 'var(--accent-primary)' : 'rgba(255, 255, 255, 0.1)'}`,
-                    borderRadius: '4px',
-                    padding: '5px 12px',
-                    fontSize: '0.82rem',
+                    background: selectedCity === city ? 'var(--accent-primary, #FF5500)' : 'var(--bg-canvas, #F3F4F6)',
+                    color: selectedCity === city ? '#FFFFFF' : 'var(--text-secondary, #4B5563)',
+                    border: `1px solid ${selectedCity === city ? 'var(--accent-primary, #FF5500)' : 'var(--border-subtle, #E5E7EB)'}`,
+                    borderRadius: '6px',
+                    padding: '6px 14px',
+                    fontSize: '0.84rem',
                     fontWeight: selectedCity === city ? 700 : 500,
                     cursor: 'pointer',
+                    transition: 'all 0.15s ease',
                   }}
                 >
                   {city === 'ALL' ? 'All Cities' : city}
@@ -146,27 +149,27 @@ function SearchContent() {
 
       <section style={{ padding: '48px 0' }}>
         <div className="editorial-container">
-          <div style={{ marginBottom: '24px', fontSize: '0.9rem', color: '#A39E96' }}>
+          <div style={{ marginBottom: '24px', fontSize: '0.9rem', color: 'var(--text-secondary, #4B5563)' }}>
             {query ? (
               <span>
-                Found <strong style={{ color: '#FAF8F5' }}>{results.length}</strong> results for &ldquo;{query}&rdquo;
+                Found <strong style={{ color: 'var(--text-primary, #111827)' }}>{results.length}</strong> results for &ldquo;{query}&rdquo;
               </span>
             ) : (
               <span>
-                Displaying all <strong style={{ color: '#FAF8F5' }}>{results.length}</strong> available experiences
+                Displaying all <strong style={{ color: 'var(--text-primary, #111827)' }}>{results.length}</strong> available experiences
               </span>
             )}
           </div>
 
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px 0', color: '#A39E96' }}>
+            <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-secondary, #6B7280)' }}>
               Searching active experiences...
             </div>
           ) : results.length === 0 ? (
-            <div className="ta-empty-state" style={{ maxWidth: '600px', margin: '0 auto' }}>
-              <Compass size={42} color="var(--accent-primary)" style={{ margin: '0 auto 16px' }} />
-              <h3>No matching events found</h3>
-              <p>We couldn&apos;t find any events matching your search. Check your spelling or browse our full festival collection.</p>
+            <div className="ta-empty-state" style={{ maxWidth: '600px', margin: '0 auto', background: 'var(--bg-surface, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '16px', padding: '40px 24px' }}>
+              <Compass size={42} color="var(--accent-primary, #FF5500)" style={{ margin: '0 auto 16px' }} />
+              <h3 style={{ color: 'var(--text-primary, #111827)' }}>No matching events found</h3>
+              <p style={{ color: 'var(--text-secondary, #6B7280)' }}>We couldn&apos;t find any events matching your search. Check your spelling or browse our full festival collection.</p>
               <Link href="/events" className="ta-btn-primary">
                 Browse All Events
               </Link>
@@ -175,8 +178,8 @@ function SearchContent() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-                gap: '28px',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))',
+                gap: '24px',
               }}
             >
               {results.map((ev) => {
@@ -195,6 +198,10 @@ function SearchContent() {
                       display: 'flex',
                       flexDirection: 'column',
                       textDecoration: 'none',
+                      background: 'var(--bg-surface, #FFFFFF)',
+                      border: '1px solid var(--border-subtle, #E5E7EB)',
+                      borderRadius: '16px',
+                      boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04)',
                     }}
                   >
                     <div style={{ position: 'relative', height: '190px' }}>
@@ -208,25 +215,25 @@ function SearchContent() {
                         <span className="ta-badge ta-badge-orange">{ev.category || 'FESTIVAL'}</span>
                       </div>
                       <div style={{ position: 'absolute', top: '12px', right: '12px' }}>
-                        <span className="ta-badge ta-badge-gray" style={{ background: 'rgba(0, 0, 0, 0.7)' }}>
-                          <MapPin size={11} color="var(--accent-primary)" />
+                        <span className="ta-badge ta-badge-gray" style={{ background: 'rgba(255, 255, 255, 0.9)', color: '#111827', backdropFilter: 'blur(8px)' }}>
+                          <MapPin size={11} color="var(--accent-primary, #FF5500)" />
                           <span>{ev.city}</span>
                         </span>
                       </div>
                     </div>
 
                     <div style={{ padding: '20px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                      <div style={{ fontSize: '0.8rem', color: '#A39E96', marginBottom: '8px' }}>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary, #6B7280)', marginBottom: '8px' }}>
                         {new Date(ev.startDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} • {ev.venue?.name}
                       </div>
-                      <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '8px', color: '#FAF8F5' }}>
+                      <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '8px', color: 'var(--text-primary, #111827)' }}>
                         {ev.title}
                       </h3>
-                      <p style={{ fontSize: '0.85rem', color: '#A39E96', marginBottom: '16px', flex: 1 }}>
+                      <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary, #4B5563)', marginBottom: '16px', flex: 1 }}>
                         {ev.tagline}
                       </p>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '12px' }}>
-                        <span style={{ fontSize: '1.1rem', fontWeight: 800, color: '#FAF8F5' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border-subtle, #E5E7EB)', paddingTop: '12px' }}>
+                        <span style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary, #111827)' }}>
                           ₹{minPrice}
                         </span>
                         <span className="ta-btn-primary ta-btn-sm">
@@ -248,8 +255,9 @@ function SearchContent() {
 
 export default function SearchPage() {
   return (
-    <Suspense fallback={<div style={{ background: '#07080C', color: '#FAF8F5', minHeight: '100vh', padding: '60px 20px', textAlign: 'center' }}>Loading search...</div>}>
+    <Suspense fallback={<div style={{ background: 'var(--bg-canvas, #FAFAF8)', color: 'var(--text-primary, #111827)', minHeight: '100vh', padding: '60px 20px', textAlign: 'center' }}>Loading search...</div>}>
       <SearchContent />
     </Suspense>
   );
 }
+

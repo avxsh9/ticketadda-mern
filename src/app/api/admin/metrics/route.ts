@@ -135,7 +135,7 @@ export async function GET(req: Request) {
       0
     );
     const totalInventorySold = allInventories.reduce(
-      (sum: number, inv: { soldCount: number }) => sum + inv.soldCount,
+      (sum: number, inv: { soldCount: number }) => sum + Math.max(0, inv.soldCount),
       0
     );
     const totalRemainingCapacity = Math.max(0, totalCapacity - totalInventorySold);
@@ -150,8 +150,8 @@ export async function GET(req: Request) {
       inventory?: { totalCapacity: number; soldCount: number; reservedCount: number } | null;
     }) => {
       const cap = tier.inventory?.totalCapacity || tier.totalCapacity;
-      const sold = tier.inventory?.soldCount || 0;
-      const reserved = tier.inventory?.reservedCount || 0;
+      const sold = Math.max(0, tier.inventory?.soldCount || 0);
+      const reserved = Math.max(0, tier.inventory?.reservedCount || 0);
       const remaining = Math.max(0, cap - sold - reserved);
       const tierRevenueInPaise = sold * tier.priceInPaise;
 

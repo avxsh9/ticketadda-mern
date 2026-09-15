@@ -6,8 +6,8 @@ export default function NotFound() {
   return (
     <div
       style={{
-        background: '#07080C',
-        color: '#FAF8F5',
+        background: 'var(--bg-canvas, #FAFAF8)',
+        color: 'var(--text-primary, #111827)',
         minHeight: '85vh',
         display: 'flex',
         alignItems: 'center',
@@ -22,8 +22,10 @@ export default function NotFound() {
           width: '100%',
           textAlign: 'center',
           padding: '48px 36px',
-          background: '#0E1017',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
+          background: 'var(--bg-surface, #FFFFFF)',
+          border: '1px solid var(--border-subtle, #E5E7EB)',
+          borderRadius: '16px',
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.05)',
         }}
       >
         <div
@@ -39,7 +41,7 @@ export default function NotFound() {
             margin: '0 auto 20px',
           }}
         >
-          <Compass size={32} color="var(--accent-primary)" />
+          <Compass size={32} color="var(--accent-primary, #FF5500)" />
         </div>
 
         <span className="ta-badge ta-badge-orange" style={{ marginBottom: '14px' }}>
@@ -52,7 +54,7 @@ export default function NotFound() {
             fontWeight: 800,
             letterSpacing: '-0.02em',
             marginBottom: '12px',
-            color: '#FAF8F5',
+            color: 'var(--text-primary, #111827)',
           }}
         >
           PAGE NOT FOUND
@@ -61,7 +63,7 @@ export default function NotFound() {
         <p
           style={{
             fontSize: '0.94rem',
-            color: '#A39E96',
+            color: 'var(--text-secondary, #4B5563)',
             lineHeight: 1.6,
             marginBottom: '32px',
           }}
@@ -70,12 +72,12 @@ export default function NotFound() {
         </p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <Link href="/events" className="ta-btn-primary" style={{ width: '100%' }}>
+          <Link href="/events" className="ta-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
             <Search size={16} />
             <span>Explore Live Events</span>
           </Link>
 
-          <Link href="/" className="ta-btn-secondary" style={{ width: '100%' }}>
+          <Link href="/" className="ta-btn-secondary" style={{ width: '100%', justifyContent: 'center' }}>
             <ArrowLeft size={16} />
             <span>Return to Homepage</span>
           </Link>
@@ -84,3 +86,4 @@ export default function NotFound() {
     </div>
   );
 }
+

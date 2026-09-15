@@ -4,6 +4,7 @@ import { Prisma } from '@prisma/client';
 import { getCurrentUser, requireAuth } from '@/lib/auth-server';
 import { logAudit } from '@/lib/audit';
 import { generateTicketSignature, generateQrDataUrl } from '@/lib/qr';
+import { sendOrderConfirmationEmail } from '@/lib/email';
 
 // GET orders with search and filtering
 export async function GET(req: Request) {
@@ -81,14 +82,20 @@ export async function POST(req: Request) {
           data: { status: 'REFUNDED' },
         });
 
-        // Release inventory back to available capacity
+        // Release inventory back to available capacity safely
         for (const item of order.orderItems) {
-          await tx.ticketInventory.updateMany({
+          const inv = await tx.ticketInventory.findUnique({
             where: { ticketTypeId: item.ticketTypeId },
-            data: {
-              soldCount: { decrement: item.quantity },
-            },
+            select: { soldCount: true },
           });
+          if (inv) {
+            await tx.ticketInventory.update({
+              where: { ticketTypeId: item.ticketTypeId },
+              data: {
+                soldCount: Math.max(0, inv.soldCount - item.quantity),
+              },
+            });
+          }
         }
 
         // Create official refund record
@@ -141,13 +148,19 @@ export async function POST(req: Request) {
         // Release reservations if any
         await tx.ticketReservation.deleteMany({ where: { orderId: order.id } });
 
-        // If it had sold count decremented
+        // If it had sold count, decrement safely without going below 0
         if (order.status === 'PAID') {
           for (const item of order.orderItems) {
-            await tx.ticketInventory.updateMany({
+            const inv = await tx.ticketInventory.findUnique({
               where: { ticketTypeId: item.ticketTypeId },
-              data: { soldCount: { decrement: item.quantity } },
+              select: { soldCount: true },
             });
+            if (inv) {
+              await tx.ticketInventory.update({
+                where: { ticketTypeId: item.ticketTypeId },
+                data: { soldCount: Math.max(0, inv.soldCount - item.quantity) },
+              });
+            }
           }
         }
 
@@ -256,18 +269,8 @@ export async function POST(req: Request) {
       const order = await prisma.order.findUnique({ where: { id: orderId } });
       if (!order) return NextResponse.json({ error: 'Order not found' }, { status: 404 });
 
-      // Queue an official notification
-      await prisma.notification.create({
-        data: {
-          userId: order.userId,
-          type: 'EMAIL',
-          recipient: order.customerEmail,
-          subject: `Your Ticket Adda Passes — Order #${order.orderNumber}`,
-          content: `Your confirmed tickets for order #${order.orderNumber} are ready. View anytime at ticketadda.in/account`,
-          status: 'SENT',
-          sentAt: new Date(),
-        },
-      });
+      // Actually dispatch the passes confirmation email with QR code
+      const emailSent = await sendOrderConfirmationEmail(order.id, { forceResend: true });
 
       await logAudit({
         userId: currentUser.userId,
@@ -275,12 +278,12 @@ export async function POST(req: Request) {
         action: 'ORDER_CONFIRMATION_RESENT',
         resourceType: 'ORDER',
         resourceId: orderId,
-        afterValue: { recipient: order.customerEmail },
+        afterValue: { recipient: order.customerEmail, delivered: emailSent },
       });
 
       return NextResponse.json({
         success: true,
-        message: `Passes resent to ${order.customerEmail}.`,
+        message: `Passes successfully dispatched to ${order.customerEmail}.`,
       });
     }
 
@@ -321,15 +324,22 @@ export async function POST(req: Request) {
       const subtotal = tier.priceInPaise * parsedQty;
       const orderNumber = `TA-MANUAL-${Math.floor(100000 + Math.random() * 900000)}`;
 
+      const cleanEmail = customerEmail.toLowerCase().trim();
+      const existingUser = await prisma.user.findUnique({
+        where: { email: cleanEmail },
+        select: { id: true },
+      });
+
       const createdOrder = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
         // Create Order
         const ord = await tx.order.create({
           data: {
             orderNumber,
+            userId: existingUser?.id || null,
             eventId,
-            customerName,
-            customerEmail,
-            customerPhone,
+            customerName: customerName.trim(),
+            customerEmail: cleanEmail,
+            customerPhone: customerPhone.trim(),
             subtotalInPaise: subtotal,
             discountInPaise: 0,
             platformFeeInPaise: 0,
@@ -413,6 +423,13 @@ export async function POST(req: Request) {
         return ord;
       });
 
+      // Dispatch official confirmation email with QR gate pass to the customer immediately
+      try {
+        await sendOrderConfirmationEmail(createdOrder.id, { forceResend: true });
+      } catch (mailErr) {
+        console.error('[Admin Manual Order] Failed to dispatch passes confirmation email:', mailErr);
+      }
+
       await logAudit({
         userId: currentUser.userId,
         actorRole: currentUser.role,
@@ -424,7 +441,7 @@ export async function POST(req: Request) {
 
       return NextResponse.json({
         success: true,
-        message: `Manual order #${orderNumber} created with ${parsedQty} valid passes issued.`,
+        message: `Manual order #${orderNumber} created with ${parsedQty} valid passes issued and emailed to ${customerEmail}.`,
         order: createdOrder,
       });
     }
@@ -465,13 +482,19 @@ export async function DELETE(req: Request) {
     // ACTION 1: PERMANENT WIPE / HARD DELETE
     if (action === 'PERMANENT') {
       await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
-        // If order was PAID, release sold capacity back to inventory
+        // If order was PAID, release sold capacity back to inventory safely
         if (order.status === 'PAID') {
           for (const item of order.orderItems) {
-            await tx.ticketInventory.updateMany({
+            const inv = await tx.ticketInventory.findUnique({
               where: { ticketTypeId: item.ticketTypeId },
-              data: { soldCount: { decrement: item.quantity } },
+              select: { soldCount: true },
             });
+            if (inv) {
+              await tx.ticketInventory.update({
+                where: { ticketTypeId: item.ticketTypeId },
+                data: { soldCount: Math.max(0, inv.soldCount - item.quantity) },
+              });
+            }
           }
         }
 
@@ -519,13 +542,19 @@ export async function DELETE(req: Request) {
       // Release reservations
       await tx.ticketReservation.deleteMany({ where: { orderId: order.id } });
 
-      // If order was PAID, restore capacity back to inventory
+      // If order was PAID, restore capacity back to inventory safely
       if (order.status === 'PAID') {
         for (const item of order.orderItems) {
-          await tx.ticketInventory.updateMany({
+          const inv = await tx.ticketInventory.findUnique({
             where: { ticketTypeId: item.ticketTypeId },
-            data: { soldCount: { decrement: item.quantity } },
+            select: { soldCount: true },
           });
+          if (inv) {
+            await tx.ticketInventory.update({
+              where: { ticketTypeId: item.ticketTypeId },
+              data: { soldCount: Math.max(0, inv.soldCount - item.quantity) },
+            });
+          }
         }
       }
 

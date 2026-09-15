@@ -230,6 +230,19 @@ export async function POST(req: Request) {
       data: { updatedAt: new Date() },
     });
 
+    // Auto-link any prior guest or offline orders made with this email address
+    if (user.email) {
+      await prisma.order.updateMany({
+        where: {
+          customerEmail: user.email.toLowerCase().trim(),
+          userId: null,
+        },
+        data: {
+          userId: user.id,
+        },
+      });
+    }
+
     const token = signJwtToken({
       userId: user.id,
       email: user.email,

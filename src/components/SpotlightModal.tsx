@@ -123,10 +123,11 @@ export default function SpotlightModal() {
         style={{
           position: 'relative',
           width: '100%',
-          maxWidth: '560px',
+          maxWidth: 'min(560px, calc(100vw - 28px))',
+          maxHeight: '92vh',
+          overflowY: 'auto',
           background: '#FFFFFF',
           borderRadius: '24px',
-          overflow: 'hidden',
           boxShadow:
             '0 25px 60px -12px rgba(255, 85, 0, 0.35), 0 20px 45px -8px rgba(0, 0, 0, 0.4)',
           border: '1px solid rgba(255, 85, 0, 0.35)',
@@ -260,7 +261,7 @@ export default function SpotlightModal() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
               gap: '12px',
               padding: '14px 16px',
               background: '#F9FAFB',
@@ -340,9 +341,9 @@ export default function SpotlightModal() {
             <button
               onClick={handleBookNow}
               style={{
-                flex: 1,
-                minWidth: '200px',
-                padding: '14px 24px',
+                flex: '1 1 180px',
+                minWidth: 'min(100%, 180px)',
+                padding: '14px 20px',
                 background: 'linear-gradient(135deg, #FF5500 0%, #E04B00 100%)',
                 color: '#FFFFFF',
                 border: 'none',

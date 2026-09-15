@@ -125,6 +125,19 @@ export async function POST(req: Request) {
       );
     }
 
+    // Auto-link any prior guest or offline orders made with this email address
+    if (user.email) {
+      await prisma.order.updateMany({
+        where: {
+          customerEmail: user.email.toLowerCase().trim(),
+          userId: null,
+        },
+        data: {
+          userId: user.id,
+        },
+      });
+    }
+
     // 7. Issue Signed JWT Session Cookie
     const token = signJwtToken({
       userId: user.id,

@@ -167,6 +167,17 @@ export async function POST(req: Request) {
       createdUserId = newUser.id;
     }
 
+    // Auto-link any prior guest or offline orders made with this email address
+    await prisma.order.updateMany({
+      where: {
+        customerEmail: cleanEmail,
+        userId: null,
+      },
+      data: {
+        userId: createdUserId,
+      },
+    });
+
     // If signed up as an ORGANIZER, ensure an Organizer company record exists
     if (targetRole === 'ORGANIZER' && createdUserId) {
       const existingOrg = await prisma.organizer.findFirst({

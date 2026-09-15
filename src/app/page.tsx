@@ -648,13 +648,13 @@ export default function HomePage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
               gap: '16px',
               alignItems: 'center',
             }}
           >
             {/* 1: 100% Verified Entry */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, paddingRight: '12px', borderRight: '1px solid #EBE9E4' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
               <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: '#FFF0EB', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <ShieldCheck size={18} color="var(--accent-primary)" />
               </div>
@@ -665,7 +665,7 @@ export default function HomePage() {
             </div>
 
             {/* 2: Instant Digital Passes */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, paddingRight: '12px', borderRight: '1px solid #EBE9E4' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
               <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: '#F0FDF4', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <Zap size={18} color="#16A34A" />
               </div>
@@ -676,7 +676,7 @@ export default function HomePage() {
             </div>
 
             {/* 3: Cashfree Verified Payments */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, paddingRight: '12px', borderRight: '1px solid #EBE9E4' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
               <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <Lock size={18} color="#2563EB" />
               </div>
@@ -810,7 +810,7 @@ export default function HomePage() {
                   key={ev.id}
                   href={`/events/${ev.slug}`}
                   style={{
-                    minWidth: '280px',
+                    minWidth: 'min(280px, 85vw)',
                     maxWidth: '295px',
                     flexShrink: 0,
                     background: '#FFFFFF',
@@ -953,32 +953,50 @@ export default function HomePage() {
             <p style={{ color: '#6B7280', fontSize: '0.92rem', marginTop: '8px' }}>More verticals launching soon — stay tuned!</p>
           </div>
 
-          <div style={{ display: 'flex', gap: '18px', alignItems: 'stretch' }}>
-            {/* PINNED: Festivals & Garba */}
+          {/* Smooth Touch Carousel with Visible Peek Cards */}
+          <div
+            style={{
+              display: 'flex',
+              gap: '16px',
+              overflowX: 'auto',
+              WebkitOverflowScrolling: 'touch',
+              scrollSnapType: 'x mandatory',
+              paddingBottom: '12px',
+              scrollbarWidth: 'none',
+            }}
+          >
+            {/* FEATURED / LIVE: Festivals & Garba */}
             <Link
               href={`/events?category=${categories[0].id}`}
               className="ta-card ta-card-interactive"
               style={{
-                flex: '0 0 280px', height: '210px', padding: 0, overflow: 'hidden',
-                position: 'relative', borderRadius: '16px', textDecoration: 'none',
+                flex: '0 0 clamp(210px, 58vw, 260px)',
+                height: '200px',
+                padding: 0,
+                overflow: 'hidden',
+                position: 'relative',
+                borderRadius: '16px',
+                textDecoration: 'none',
                 border: '2px solid var(--accent-primary)',
-                boxShadow: '0 8px 28px rgba(255, 85, 0, 0.15)',
-                cursor: 'pointer', zIndex: 5, flexShrink: 0,
+                boxShadow: '0 8px 24px rgba(255, 85, 0, 0.18)',
+                cursor: 'pointer',
+                flexShrink: 0,
+                scrollSnapAlign: 'start',
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={categories[0].image} alt={categories[0].label} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s ease' }} />
-              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(17,24,39,0.85) 100%)' }} />
-              <div style={{ position: 'absolute', inset: 0, padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', zIndex: 2 }}>
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(17,24,39,0.88) 100%)' }} />
+              <div style={{ position: 'absolute', inset: 0, padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', zIndex: 2 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}>
-                    <Tent size={18} color="var(--accent-primary)" />
+                  <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}>
+                    <Tent size={17} color="var(--accent-primary)" />
                   </div>
                   <span className="ta-badge ta-badge-orange" style={{ fontSize: '0.72rem', fontWeight: 800 }}>1 Live</span>
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#FFF' }}>Festivals &amp; Garba</h3>
-                  <div style={{ fontSize: '0.8rem', color: '#FF9E2C', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px' }}>
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#FFF' }}>Festivals &amp; Garba</h3>
+                  <div style={{ fontSize: '0.78rem', color: '#FF9E2C', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px' }}>
                     <span>Explore vertical</span>
                     <ArrowRight size={12} />
                   </div>
@@ -986,35 +1004,47 @@ export default function HomePage() {
               </div>
             </Link>
 
-            {/* SCROLLING: Remaining categories */}
-            <div style={{ flex: 1, overflow: 'hidden', position: 'relative', WebkitMaskImage: 'linear-gradient(to right, black 85%, transparent 100%)', maskImage: 'linear-gradient(to right, black 85%, transparent 100%)', minWidth: 0 }}>
-              <div className="category-marquee" style={{ display: 'flex', gap: '18px', width: 'max-content' }}>
-                {[...categories.slice(1), ...categories.slice(1)].map((cat, idx) => {
-                  const Icon = cat.icon;
-                  return (
-                    <div key={`${cat.id}-${idx}`} className="ta-card" style={{ flex: '0 0 230px', height: '210px', padding: 0, overflow: 'hidden', position: 'relative', borderRadius: '16px', border: '1px solid #E5E7EB', boxShadow: '0 4px 18px rgba(0,0,0,0.04)', cursor: 'default' }}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={cat.image} alt={cat.label} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(30%) brightness(0.75)', transition: 'transform 0.4s ease' }} />
-                      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(17,24,39,0.82) 100%)' }} />
-                      <div style={{ position: 'absolute', inset: 0, padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', zIndex: 2 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}>
-                            <Icon size={18} color="#6B7280" />
-                          </div>
-                          <span className="ta-badge" style={{ fontSize: '0.72rem', background: 'rgba(17,24,39,0.8)', color: '#F9FAFB', border: '1px solid rgba(255,255,255,0.2)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                            <Lock size={10} /><span>Soon</span>
-                          </span>
-                        </div>
-                        <div>
-                          <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#FFF' }}>{cat.label}</h3>
-                          <div style={{ fontSize: '0.78rem', color: '#9CA3AF', fontWeight: 700, marginTop: '4px' }}>Opening Soon</div>
-                        </div>
+            {/* UPCOMING CATEGORIES */}
+            {categories.slice(1).map((cat) => {
+              const Icon = cat.icon;
+              return (
+                <div
+                  key={cat.id}
+                  className="ta-card"
+                  style={{
+                    flex: '0 0 clamp(180px, 50vw, 230px)',
+                    height: '200px',
+                    padding: 0,
+                    overflow: 'hidden',
+                    position: 'relative',
+                    borderRadius: '16px',
+                    border: '1px solid #E5E7EB',
+                    boxShadow: '0 4px 16px rgba(0,0,0,0.04)',
+                    cursor: 'default',
+                    flexShrink: 0,
+                    scrollSnapAlign: 'start',
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={cat.image} alt={cat.label} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(25%) brightness(0.72)', transition: 'transform 0.4s ease' }} />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(17,24,39,0.85) 100%)' }} />
+                  <div style={{ position: 'absolute', inset: 0, padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', zIndex: 2 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <div style={{ width: '34px', height: '34px', borderRadius: '8px', background: '#FFF', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}>
+                        <Icon size={17} color="#6B7280" />
                       </div>
+                      <span className="ta-badge" style={{ fontSize: '0.7rem', background: 'rgba(17,24,39,0.8)', color: '#F9FAFB', border: '1px solid rgba(255,255,255,0.2)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <Lock size={10} /><span>Soon</span>
+                      </span>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
+                    <div>
+                      <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#FFF' }}>{cat.label}</h3>
+                      <div style={{ fontSize: '0.76rem', color: '#9CA3AF', fontWeight: 700, marginTop: '4px' }}>Opening Soon</div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1243,7 +1273,7 @@ export default function HomePage() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))',
                 gap: '24px',
               }}
             >
@@ -1370,7 +1400,7 @@ export default function HomePage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
               gap: '20px',
             }}
           >
@@ -1450,32 +1480,32 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================
-          8. TRUST & PLATFORM INFRASTRUCTURE PILLARS (SLEEK DARK CONTRAST)
+          8. TRUST & PLATFORM INFRASTRUCTURE PILLARS
           ======================================================== */}
-      <section style={{ padding: '80px 0 90px', background: '#0D0F17', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+      <section style={{ padding: '80px 0 90px', background: 'var(--bg-canvas, #FAFAF8)', borderTop: '1px solid var(--border-subtle, #E5E7EB)' }}>
         <div className="editorial-container">
           <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 52px' }}>
             <span
               className="ta-badge"
               style={{
                 marginBottom: '12px',
-                background: 'rgba(255, 85, 0, 0.12)',
-                color: 'var(--accent-primary)',
-                border: '1px solid rgba(255, 85, 0, 0.3)',
+                background: 'rgba(255, 85, 0, 0.1)',
+                color: 'var(--accent-primary, #FF5500)',
+                border: '1px solid rgba(255, 85, 0, 0.25)',
                 fontWeight: 800,
               }}
             >
               PLATFORM ARCHITECTURE
             </span>
-            <h2 style={{ fontSize: 'clamp(2rem, 3.4vw, 2.6rem)', fontWeight: 900, color: '#FFFFFF', letterSpacing: '-0.02em' }}>
+            <h2 style={{ fontSize: 'clamp(2rem, 3.4vw, 2.6rem)', fontWeight: 900, color: 'var(--text-primary, #111827)', letterSpacing: '-0.02em' }}>
               Built for Serious Event Operations
             </h2>
-            <p style={{ fontSize: '0.96rem', color: '#9CA3AF', marginTop: '10px', lineHeight: 1.6 }}>
+            <p style={{ fontSize: '0.96rem', color: 'var(--text-secondary, #4B5563)', marginTop: '10px', lineHeight: 1.6 }}>
               Ticket Adda handles mission-critical ticketing infrastructure so organizers and attendees enjoy flawless, real-time live event experiences.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '22px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '20px' }}>
             {[
               { title: 'Secure Payments', desc: '256-bit encrypted checkout via Cashfree with instant refunds and fraud detection', icon: Lock },
               { title: 'Digital Tickets', desc: 'Cryptographic HMAC-SHA256 Apple Wallet-style pass generation', icon: QrCode },
@@ -1488,12 +1518,12 @@ export default function HomePage() {
                 <div
                   key={pillar.title}
                   style={{
-                    background: '#151822',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    background: 'var(--bg-surface, #FFFFFF)',
+                    border: '1px solid var(--border-subtle, #E5E7EB)',
                     borderRadius: '18px',
                     padding: '24px',
                     textAlign: 'left',
-                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)',
+                    boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)',
                     transition: 'all 0.25s ease',
                   }}
                 >
@@ -1502,20 +1532,20 @@ export default function HomePage() {
                       width: '42px',
                       height: '42px',
                       borderRadius: '10px',
-                      background: 'rgba(255, 85, 0, 0.12)',
-                      border: '1px solid rgba(255, 85, 0, 0.25)',
+                      background: 'rgba(255, 85, 0, 0.1)',
+                      border: '1px solid rgba(255, 85, 0, 0.2)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       marginBottom: '16px',
                     }}
                   >
-                    <Icon size={20} color="var(--accent-primary)" />
+                    <Icon size={20} color="var(--accent-primary, #FF5500)" />
                   </div>
-                  <h4 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: '8px', color: '#FFFFFF' }}>
+                  <h4 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: '8px', color: 'var(--text-primary, #111827)' }}>
                     {pillar.title}
                   </h4>
-                  <p style={{ fontSize: '0.86rem', color: '#9CA3AF', lineHeight: 1.55 }}>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary, #4B5563)', lineHeight: 1.55 }}>
                     {pillar.desc}
                   </p>
                 </div>

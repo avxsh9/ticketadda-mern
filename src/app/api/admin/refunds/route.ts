@@ -248,10 +248,16 @@ export async function PATCH(req: Request) {
         });
 
         for (const item of existing.order.orderItems) {
-          await tx.ticketInventory.updateMany({
+          const inv = await tx.ticketInventory.findUnique({
             where: { ticketTypeId: item.ticketTypeId },
-            data: { soldCount: { decrement: item.quantity } },
+            select: { soldCount: true },
           });
+          if (inv) {
+            await tx.ticketInventory.update({
+              where: { ticketTypeId: item.ticketTypeId },
+              data: { soldCount: Math.max(0, inv.soldCount - item.quantity) },
+            });
+          }
         }
 
         await tx.order.update({

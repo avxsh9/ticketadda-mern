@@ -289,6 +289,10 @@ export function renderOrderConfirmationEmail(data: OrderConfirmationEmailData): 
                 <td style="padding-bottom: 8px; font-size: 13px; font-weight: 700; color: ${BRAND_ORANGE}; font-family: monospace;">${data.orderNumber}</td>
               </tr>
               <tr>
+                <td style="padding-bottom: 8px; font-size: 12px; color: ${TEXT_MUTED};">Booked On:</td>
+                <td style="padding-bottom: 8px; font-size: 13px; font-weight: 700; color: #FAF8F5;">${(data as any).bookingDate || new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })}</td>
+              </tr>
+              <tr>
                 <td style="font-size: 12px; color: ${TEXT_MUTED};">Total Paid:</td>
                 <td style="font-size: 15px; font-weight: 800; color: #25D366;">&#8377;${data.totalAmountRupees} (Paid &bull; Incl. GST)</td>
               </tr>

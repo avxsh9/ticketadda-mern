@@ -80,22 +80,22 @@ export default function TicketPassPage() {
 
   if (loading) {
     return (
-      <div style={{ background: '#050608', color: '#FAF8F5', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ color: '#A39E96' }}>Loading verified ticket pass...</div>
+      <div style={{ background: 'var(--bg-canvas, #FAFAF8)', color: 'var(--text-primary, #111827)', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ color: 'var(--text-secondary, #4B5563)' }}>Loading verified ticket pass...</div>
       </div>
     );
   }
 
   if (error || !ticket) {
     return (
-      <div style={{ background: '#050608', color: '#FAF8F5', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
-        <div className="ta-card" style={{ maxWidth: '480px', textAlign: 'center', padding: '40px 24px' }}>
-          <AlertCircle size={44} color="var(--status-danger)" style={{ margin: '0 auto 16px' }} />
-          <h2 style={{ fontSize: '1.6rem', marginBottom: '10px' }}>Ticket Not Found</h2>
-          <p style={{ color: '#A39E96', marginBottom: '24px', fontSize: '0.9rem' }}>
+      <div style={{ background: 'var(--bg-canvas, #FAFAF8)', color: 'var(--text-primary, #111827)', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
+        <div className="ta-card" style={{ maxWidth: '480px', textAlign: 'center', padding: '40px 24px', background: 'var(--bg-surface, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '16px', boxShadow: '0 8px 30px rgba(0,0,0,0.05)' }}>
+          <AlertCircle size={44} color="#EF4444" style={{ margin: '0 auto 16px' }} />
+          <h2 style={{ fontSize: '1.6rem', marginBottom: '10px', color: 'var(--text-primary, #111827)' }}>Ticket Not Found</h2>
+          <p style={{ color: 'var(--text-secondary, #4B5563)', marginBottom: '24px', fontSize: '0.9rem' }}>
             {error || 'This digital pass could not be retrieved. Check your code or booking confirmation.'}
           </p>
-          <Link href="/events" className="ta-btn-primary">
+          <Link href="/events" className="ta-btn-primary" style={{ justifyContent: 'center' }}>
             Explore Events
           </Link>
         </div>
@@ -108,7 +108,7 @@ export default function TicketPassPage() {
   const isCancelled = ticket.status === 'CANCELLED';
 
   return (
-    <div style={{ background: '#050608', color: '#FAF8F5', minHeight: '100vh', padding: '40px 20px 80px' }}>
+    <div style={{ background: 'var(--bg-canvas, #FAFAF8)', color: 'var(--text-primary, #111827)', minHeight: '100vh', padding: '40px 20px 80px' }}>
       <div style={{ maxWidth: '600px', margin: '0 auto' }}>
         {/* Top Controls */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
@@ -119,7 +119,9 @@ export default function TicketPassPage() {
               alignItems: 'center',
               gap: '6px',
               fontSize: '0.86rem',
-              color: '#A39E96',
+              color: 'var(--text-secondary, #4B5563)',
+              textDecoration: 'none',
+              fontWeight: 600,
             }}
           >
             <ArrowLeft size={16} />
@@ -162,11 +164,11 @@ export default function TicketPassPage() {
             style={{
               padding: '10px 14px',
               marginBottom: '16px',
-              borderRadius: '6px',
+              borderRadius: '8px',
               fontSize: '0.85rem',
-              background: emailStatus.startsWith('✓') ? 'rgba(29, 185, 84, 0.15)' : 'rgba(230, 57, 70, 0.15)',
-              border: `1px solid ${emailStatus.startsWith('✓') ? '#1DB954' : '#E63946'}`,
-              color: emailStatus.startsWith('✓') ? '#1DB954' : '#E63946',
+              background: emailStatus.startsWith('✓') ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)',
+              border: `1px solid ${emailStatus.startsWith('✓') ? '#10B981' : '#EF4444'}`,
+              color: emailStatus.startsWith('✓') ? '#10B981' : '#EF4444',
             }}
           >
             {emailStatus}
@@ -174,16 +176,18 @@ export default function TicketPassPage() {
         )}
 
         {/* PHYSICAL NOTCH DIGITAL PASS */}
-        <div className="ta-pass-ticket">
+        <div className="ta-pass-ticket" style={{ background: 'var(--bg-surface, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '20px', overflow: 'hidden', boxShadow: '0 12px 40px rgba(0, 0, 0, 0.08)' }}>
           {/* Header Strip with Official Logo */}
           <div
             style={{
-              padding: '24px 28px',
-              background: '#0D0F18',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+              padding: '18px 20px',
+              background: 'var(--bg-surface, #FFFFFF)',
+              borderBottom: '1px solid var(--border-subtle, #E5E7EB)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
+              gap: '12px',
+              flexWrap: 'wrap',
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -210,77 +214,104 @@ export default function TicketPassPage() {
               alt={event.title}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
-            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 20%, rgba(15, 17, 27, 0.95) 100%)' }} />
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 20%, rgba(0, 0, 0, 0.8) 100%)' }} />
 
-            <div style={{ position: 'absolute', bottom: '16px', left: '28px', right: '28px' }}>
-              <div style={{ fontSize: '0.75rem', color: 'var(--accent-primary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
+            <div style={{ position: 'absolute', bottom: '16px', left: '20px', right: '20px' }}>
+              <div style={{ fontSize: '0.75rem', color: 'var(--accent-primary, #FF5500)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
                 {event.organizer?.companyName || 'The Eventbash'}
               </div>
-              <h2 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#FAF8F5', lineHeight: 1.2 }}>
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.2 }}>
                 {event.title}
               </h2>
             </div>
           </div>
 
           {/* Pass Metadata Grid */}
-          <div style={{ padding: '24px 28px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+          <div style={{ padding: '20px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '16px', borderBottom: '1px dashed var(--border-subtle, #E5E7EB)' }}>
             <div>
-              <div style={{ fontSize: '0.74rem', color: '#68645E', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted, #6B7280)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Event Date &bull; Gates
               </div>
-              <div style={{ fontSize: '0.98rem', fontWeight: 700, color: '#FAF8F5', marginTop: '4px' }}>
+              <div style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-primary, #111827)', marginTop: '4px' }}>
                 {new Date(event.startDate).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}
               </div>
-              <div style={{ fontSize: '0.82rem', color: '#A39E96' }}>Gates: {event.gatesOpenTime || '06:00 PM'}</div>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary, #4B5563)' }}>Gates: {event.gatesOpenTime || '06:00 PM'}</div>
             </div>
 
             <div>
-              <div style={{ fontSize: '0.74rem', color: '#68645E', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted, #6B7280)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Venue Location
               </div>
-              <div style={{ fontSize: '0.98rem', fontWeight: 700, color: '#FAF8F5', marginTop: '4px' }}>
+              <div style={{ fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-primary, #111827)', marginTop: '4px' }}>
                 {event.venue.name}
               </div>
-              <div style={{ fontSize: '0.82rem', color: '#A39E96' }}>{event.venue.city}</div>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary, #4B5563)' }}>{event.venue.city}</div>
             </div>
 
             <div>
-              <div style={{ fontSize: '0.74rem', color: '#68645E', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted, #6B7280)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Pass Tier
               </div>
-              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--accent-primary)', marginTop: '4px' }}>
+              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--accent-primary, #FF5500)', marginTop: '4px' }}>
                 {ticket.ticketType.name}
               </div>
             </div>
 
             <div>
-              <div style={{ fontSize: '0.74rem', color: '#68645E', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted, #6B7280)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Ticket Holder
               </div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#FAF8F5', marginTop: '4px' }}>
+              <div style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary, #111827)', marginTop: '4px' }}>
                 {ticket.attendeeName}
               </div>
+            </div>
+
+            <div>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted, #6B7280)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                Purchased On
+              </div>
+              <div style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--text-primary, #111827)', marginTop: '4px' }}>
+                {new Date(ticket.createdAt || ticket.order?.createdAt || Date.now()).toLocaleDateString('en-IN', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                })}
+              </div>
+              <div style={{ fontSize: '0.82rem', color: '#059669', fontWeight: 600 }}>
+                {new Date(ticket.createdAt || ticket.order?.createdAt || Date.now()).toLocaleTimeString('en-IN', {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  hour12: true,
+                })}
+              </div>
+            </div>
+
+            <div>
+              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted, #6B7280)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                Order Ref
+              </div>
+              <div style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--text-primary, #111827)', marginTop: '4px', fontFamily: 'monospace' }}>
+                {ticket.order?.orderNumber || ticket.orderNumber || 'CONFIRMED'}
+              </div>
+              <div style={{ fontSize: '0.8rem', color: '#10B981', fontWeight: 600 }}>100% Verified Entry</div>
             </div>
           </div>
 
           {/* Check-in Log if Used */}
           {ticket.checkIns && ticket.checkIns.length > 0 && (
-            <div style={{ margin: '0 28px 16px', padding: '12px 16px', background: 'rgba(255, 107, 0, 0.08)', borderRadius: '6px', border: '1px solid rgba(255, 107, 0, 0.2)' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-primary)', textTransform: 'uppercase' }}>
+            <div style={{ margin: '16px 20px 0', padding: '12px 16px', background: 'rgba(255, 85, 0, 0.08)', borderRadius: '8px', border: '1px solid rgba(255, 85, 0, 0.2)' }}>
+              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-primary, #FF5500)', textTransform: 'uppercase' }}>
                 Gate Check-in Record
               </div>
-              <div style={{ fontSize: '0.82rem', color: '#FAF8F5', marginTop: '4px' }}>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-primary, #111827)', marginTop: '4px' }}>
                 Scanned at {ticket.checkIns[0].gate || 'Main Gate'} on {new Date(ticket.checkIns[0].scannedAt).toLocaleTimeString()}
               </div>
             </div>
           )}
 
-          {/* Perforation Line with Cutouts */}
-          <div className="ta-pass-perforation" />
-
           {/* Bottom QR Code & Anti-Counterfeit Section */}
-          <div style={{ padding: '0 28px 28px', textAlign: 'center' }}>
-            <div style={{ fontSize: '0.75rem', color: '#68645E', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '14px' }}>
+          <div style={{ padding: '24px 16px', textAlign: 'center', background: 'var(--bg-canvas, #F9FAFB)' }}>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted, #6B7280)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '14px', fontWeight: 700 }}>
               Official Entrance QR &bull; Scan at Turnstile
             </div>
 
@@ -289,9 +320,10 @@ export default function TicketPassPage() {
               style={{
                 background: '#FFFFFF',
                 padding: '16px',
-                borderRadius: '8px',
+                borderRadius: '12px',
                 display: 'inline-block',
-                boxShadow: '0 8px 30px rgba(0, 0, 0, 0.6)',
+                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
+                border: '1px solid var(--border-subtle, #E5E7EB)',
                 marginBottom: '14px',
                 opacity: isUsed ? 0.6 : 1,
               }}
@@ -304,7 +336,7 @@ export default function TicketPassPage() {
                   style={{ width: '180px', height: '180px', display: 'block' }}
                 />
               ) : (
-                <div style={{ width: '180px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#090A0E', fontSize: '0.85rem' }}>
+                <div style={{ width: '180px', height: '180px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted, #6B7280)', fontSize: '0.85rem' }}>
                   <span>Generating Secure QR...</span>
                 </div>
               )}
@@ -316,15 +348,16 @@ export default function TicketPassPage() {
                 fontFamily: 'var(--font-mono)',
                 fontSize: '1.15rem',
                 fontWeight: 800,
-                color: '#FAF8F5',
+                color: 'var(--text-primary, #111827)',
                 letterSpacing: '0.12em',
                 marginBottom: '8px',
+                wordBreak: 'break-all',
               }}
             >
               {ticket.ticketCode}
             </div>
 
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', color: '#1DB954' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '0.76rem', color: '#10B981', fontWeight: 600, flexWrap: 'wrap' }}>
               <ShieldCheck size={14} />
               <span>Cryptographically Signed HMAC-SHA256 &bull; Anti-Counterfeit</span>
             </div>
@@ -332,10 +365,11 @@ export default function TicketPassPage() {
         </div>
 
         {/* Security & Gate Tips */}
-        <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '0.82rem', color: '#68645E', lineHeight: 1.6 }}>
+        <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '0.82rem', color: 'var(--text-muted, #6B7280)', lineHeight: 1.6 }}>
           Present this digital ticket directly on your mobile screen at Gate entrance. Cryptographic signatures verify authenticity offline without sensitive customer credentials.
         </div>
       </div>
     </div>
   );
 }
+

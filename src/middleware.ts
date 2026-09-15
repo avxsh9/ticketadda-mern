@@ -34,6 +34,32 @@ function parseSessionToken(token: string): SessionPayload | null {
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // If user is already authenticated and tries to visit /login or /signup, redirect them away
+  if (pathname === '/login' || pathname === '/signup' || pathname === '/register') {
+    const token = request.cookies.get(AUTH_COOKIE_NAME)?.value;
+    const session = token ? parseSessionToken(token) : null;
+    if (session) {
+      const redirectParam = request.nextUrl.searchParams.get('redirect');
+      if (redirectParam && !redirectParam.startsWith('/login') && !redirectParam.startsWith('/signup')) {
+        return NextResponse.redirect(new URL(redirectParam, request.url));
+      }
+      if (session.role === 'ADMIN' || session.role === 'SUPER_ADMIN') {
+        return NextResponse.redirect(new URL('/admin', request.url));
+      }
+      if (session.role === 'ORGANIZER') {
+        return NextResponse.redirect(new URL('/organizer', request.url));
+      }
+      if (session.role === 'GATE_STAFF') {
+        return NextResponse.redirect(new URL('/scanner', request.url));
+      }
+      return NextResponse.redirect(new URL('/my-tickets', request.url));
+    }
+    if (pathname === '/signup' || pathname === '/register') {
+      return NextResponse.redirect(new URL('/login?tab=register', request.url));
+    }
+    return NextResponse.next();
+  }
+
   // Protected route groupings
   const isAdminRoute = pathname.startsWith('/admin') || pathname.startsWith('/console');
   const isScannerRoute = pathname.startsWith('/scanner') || pathname.startsWith('/gate');

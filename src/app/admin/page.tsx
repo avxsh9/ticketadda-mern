@@ -1177,40 +1177,75 @@ export default function AdminConsolePage() {
             position: 'fixed',
             top: '24px',
             right: '24px',
-            zIndex: 9999,
+            zIndex: 99999,
             display: 'flex',
             alignItems: 'center',
-            gap: '12px',
+            gap: '14px',
             padding: '14px 20px',
-            borderRadius: 'var(--radius-sm)',
-            background:
+            borderRadius: '12px',
+            background: '#FFFFFF',
+            color: '#111827',
+            border: `1.5px solid ${
               statusToast.type === 'error'
-                ? '#2A0E10'
+                ? '#EF4444'
                 : statusToast.type === 'warning'
-                ? '#2A1F0E'
-                : '#0E2A1A',
-            border: `1px solid ${
-              statusToast.type === 'error'
-                ? 'var(--status-danger)'
-                : statusToast.type === 'warning'
-                ? 'var(--status-warning)'
-                : 'var(--status-success)'
+                ? '#F59E0B'
+                : '#10B981'
             }`,
-            boxShadow: '0 12px 36px rgba(0,0,0,0.8)',
-            fontSize: '0.9rem',
-            fontWeight: 600,
-            maxWidth: '480px',
+            borderLeft: `5px solid ${
+              statusToast.type === 'error'
+                ? '#EF4444'
+                : statusToast.type === 'warning'
+                ? '#F59E0B'
+                : '#10B981'
+            }`,
+            boxShadow: '0 20px 40px -10px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.05)',
+            fontSize: '0.92rem',
+            fontWeight: 700,
+            maxWidth: '520px',
           }}
         >
-          {statusToast.type === 'error' && <XCircle size={18} color="var(--status-danger)" />}
-          {statusToast.type === 'warning' && <AlertTriangle size={18} color="var(--status-warning)" />}
-          {statusToast.type === 'success' && <CheckCircle2 size={18} color="var(--status-success)" />}
-          <span>{statusToast.message}</span>
+          <div
+            style={{
+              width: '32px',
+              height: '32px',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+              background:
+                statusToast.type === 'error'
+                  ? 'rgba(239, 68, 68, 0.12)'
+                  : statusToast.type === 'warning'
+                  ? 'rgba(245, 158, 11, 0.12)'
+                  : 'rgba(16, 185, 129, 0.12)',
+            }}
+          >
+            {statusToast.type === 'error' && <XCircle size={18} color="#DC2626" />}
+            {statusToast.type === 'warning' && <AlertTriangle size={18} color="#D97706" />}
+            {statusToast.type === 'success' && <CheckCircle2 size={18} color="#059669" />}
+          </div>
+          <span style={{ color: '#111827', lineHeight: 1.4, flex: 1 }}>{statusToast.message}</span>
           <button
             onClick={() => setStatusToast(null)}
-            style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', marginLeft: 'auto' }}
+            style={{
+              background: '#F3F4F6',
+              border: 'none',
+              borderRadius: '50%',
+              width: '24px',
+              height: '24px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#4B5563',
+              cursor: 'pointer',
+              marginLeft: '8px',
+              flexShrink: 0,
+            }}
+            title="Dismiss notification"
           >
-            <X size={14} />
+            <X size={13} />
           </button>
         </div>
       )}
@@ -1307,9 +1342,9 @@ export default function AdminConsolePage() {
       </header>
 
       {/* MAIN TWO-COLUMN WORKBENCH */}
-      <div style={{ display: 'flex', maxWidth: '1680px', margin: '0 auto', padding: '24px 32px', gap: '32px' }}>
+      <div className="admin-workbench" style={{ display: 'flex', maxWidth: '1680px', margin: '0 auto', padding: '24px 32px', gap: '32px' }}>
         {/* SIDEBAR NAVIGATION */}
-        <aside style={{ width: '260px', flexShrink: 0 }}>
+        <aside className="admin-sidebar" style={{ width: '260px', flexShrink: 0 }}>
           <nav style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -1378,7 +1413,7 @@ export default function AdminConsolePage() {
         </aside>
 
         {/* WORKBENCH CONTENT PANE */}
-        <main style={{ flex: 1, minWidth: 0 }}>
+        <main className="admin-main" style={{ flex: 1, minWidth: 0 }}>
           {/* TAB 1: OVERVIEW DASHBOARD */}
           {activeTab === 'dashboard' && (
             <div>
@@ -1444,7 +1479,7 @@ export default function AdminConsolePage() {
               </div>
 
               {/* RECENT ACTIVITY DOUBLE COLUMN */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
                 {/* RECENT ORDERS STREAM */}
                 <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', borderRadius: 'var(--radius-sm)', padding: '20px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
@@ -1888,7 +1923,7 @@ export default function AdminConsolePage() {
                       .filter((t) => (ticketFilterEvent !== 'ALL' ? t.eventId === ticketFilterEvent : true))
                       .map((tier) => {
                         const totalCap = tier.inventory?.totalCapacity || tier.totalCapacity;
-                        const sold = tier.inventory?.soldCount || 0;
+                        const sold = Math.max(0, tier.inventory?.soldCount || 0);
                         const remaining = Math.max(0, totalCap - sold);
                         return (
                           <tr key={tier.id} style={{ borderBottom: '1px solid var(--border-hairline)' }}>
@@ -2809,7 +2844,7 @@ export default function AdminConsolePage() {
               </div>
 
               {/* METRICS ROW */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '24px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '16px', marginBottom: '24px' }}>
                 <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', padding: '16px', borderRadius: 'var(--radius-xs)' }}>
                   <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Total Issued Passes</div>
                   <div style={{ fontSize: '1.6rem', fontWeight: 800 }}>{checkInsData.metrics?.totalTickets || 0}</div>
@@ -3191,7 +3226,7 @@ export default function AdminConsolePage() {
               </div>
 
               {/* THREE COLUMN GRID FOR TAXONOMY */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '24px' }}>
                 {/* 1. CATEGORIES */}
                 <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', borderRadius: 'var(--radius-sm)', padding: '20px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
@@ -3481,7 +3516,7 @@ export default function AdminConsolePage() {
                     </div>
 
                     {/* CONFIGURATION DETAILS GRID */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '20px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '16px', marginBottom: '20px' }}>
                       <div style={{ background: 'var(--bg-elevated)', padding: '14px', borderRadius: 'var(--radius-xs)', border: '1px solid var(--border-hairline)' }}>
                         <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '4px' }}>Phone Number ID</div>
                         <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-primary)', fontFamily: 'monospace' }}>
@@ -3524,7 +3559,7 @@ export default function AdminConsolePage() {
                   </div>
 
                   {/* TELEMETRY METRICS CARDS */}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '16px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: '16px' }}>
                     <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', borderRadius: 'var(--radius-sm)', padding: '18px' }}>
                       <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Total Messages</div>
                       <div style={{ fontSize: '1.6rem', fontWeight: 800, marginTop: '6px' }}>{whatsappData?.metrics?.totalMessages ?? 0}</div>
@@ -3552,7 +3587,7 @@ export default function AdminConsolePage() {
                   </div>
 
                   {/* TWO COLUMN: TEST CONSOLE & RECENT SUCCESS/FAILURE */}
-                  <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '24px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '24px' }}>
                     {/* LIVE TESTING CONSOLE */}
                     <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', borderRadius: 'var(--radius-sm)', padding: '24px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
@@ -3847,7 +3882,7 @@ export default function AdminConsolePage() {
                     </div>
 
                     {/* CONFIGURATION DETAILS GRID */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '20px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '16px', marginBottom: '20px' }}>
                       <div style={{ background: 'var(--bg-elevated)', padding: '14px', borderRadius: 'var(--radius-xs)', border: '1px solid var(--border-hairline)' }}>
                         <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>SMTP Host</div>
                         <div style={{ fontSize: '0.95rem', fontWeight: 700, marginTop: '4px', color: 'var(--text-primary)', wordBreak: 'break-all' }}>
@@ -3883,7 +3918,7 @@ export default function AdminConsolePage() {
                   </div>
 
                   {/* TELEMETRY METRICS ROW */}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '16px' }}>
                     <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', borderRadius: 'var(--radius-sm)', padding: '18px' }}>
                       <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Total Sent</div>
                       <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#25D366', marginTop: '6px' }}>{emailData?.stats?.totalSent ?? 0}</div>
@@ -5634,7 +5669,7 @@ export default function AdminConsolePage() {
             </div>
 
             {/* CUSTOMER & PAYMENT CARDS */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '24px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '16px', marginBottom: '24px' }}>
               <div style={{ background: 'var(--bg-elevated)', padding: '16px', borderRadius: 'var(--radius-xs)', border: '1px solid var(--border-hairline)' }}>
                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600, marginBottom: '6px' }}>Attendee Details</div>
                 <div style={{ fontWeight: 700 }}>{orderDetailsModal.order.customerName}</div>

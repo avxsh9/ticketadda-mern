@@ -18,13 +18,13 @@ export default function ContactPage() {
   };
 
   return (
-    <div style={{ background: '#07080C', color: '#FAF8F5', minHeight: '100vh', paddingBottom: '120px' }}>
+    <div style={{ background: 'var(--bg-canvas)', color: 'var(--text-primary)', minHeight: '100vh', paddingBottom: '120px' }}>
       {/* Header */}
       <section
         style={{
-          padding: '64px 0 40px',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-          background: 'linear-gradient(180deg, #10121A 0%, #07080C 100%)',
+          padding: '56px 0 36px',
+          borderBottom: '1px solid var(--border-hairline)',
+          background: 'var(--bg-surface)',
         }}
       >
         <div className="editorial-container">
@@ -34,7 +34,7 @@ export default function ContactPage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              color: '#A39E96',
+              color: 'var(--text-secondary)',
               fontSize: '0.86rem',
               marginBottom: '20px',
               textDecoration: 'none',
@@ -46,14 +46,14 @@ export default function ContactPage() {
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
             <span className="ta-badge ta-badge-orange">CUSTOMER CONCIERGE</span>
-            <span style={{ fontSize: '0.82rem', color: '#A39E96' }}>7 Days a Week • 10:00 AM – 10:00 PM IST</span>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>7 Days a Week • 10:00 AM – 10:00 PM IST</span>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '-0.02em', marginBottom: '12px' }}>
+          <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '-0.02em', marginBottom: '12px', color: 'var(--text-primary)' }}>
             CONTACT &amp; <span style={{ color: 'var(--accent-primary)' }}>SUPPORT</span>
           </h1>
 
-          <p style={{ fontSize: '1rem', color: '#A39E96', maxWidth: '720px', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', maxWidth: '720px', lineHeight: 1.6 }}>
             Have a question about your booking, venue entry, or event partnership? Our concierge desk is here to help.
           </p>
         </div>
@@ -62,28 +62,29 @@ export default function ContactPage() {
       {/* Main Grid */}
       <section style={{ padding: '48px 0' }}>
         <div className="editorial-container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '36px', maxWidth: '1000px', margin: '0 auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '32px', maxWidth: '1000px', margin: '0 auto' }}>
             {/* Direct Channels Column */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
               {/* WhatsApp Fast Channel */}
               <div
                 style={{
-                  background: 'rgba(37, 211, 102, 0.08)',
-                  border: '1px solid rgba(37, 211, 102, 0.3)',
-                  borderRadius: '12px',
+                  background: 'var(--bg-surface)',
+                  border: '1.5px solid #25D366',
+                  borderRadius: '16px',
                   padding: '28px',
+                  boxShadow: 'var(--shadow-subtle)',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#25D366', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#000' }}>
+                  <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#25D366', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#FFFFFF' }}>
                     <MessageSquare size={24} />
                   </div>
                   <div>
-                    <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#FAF8F5' }}>WhatsApp Concierge</div>
-                    <div style={{ fontSize: '0.82rem', color: '#25D366', fontWeight: 700 }}>⚡ Fastest Response Time</div>
+                    <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>WhatsApp Concierge</div>
+                    <div style={{ fontSize: '0.82rem', color: '#059669', fontWeight: 700 }}>⚡ Fastest Response Time</div>
                   </div>
                 </div>
-                <p style={{ fontSize: '0.88rem', color: '#A39E96', marginBottom: '18px', lineHeight: 1.5 }}>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginBottom: '18px', lineHeight: 1.5 }}>
                   Chat directly with our support team on WhatsApp for instant ticket pass re-issuances, directions, and box office queries.
                 </p>
                 <a
@@ -95,7 +96,7 @@ export default function ContactPage() {
                     alignItems: 'center',
                     gap: '8px',
                     background: '#25D366',
-                    color: '#000000',
+                    color: '#FFFFFF',
                     fontWeight: 800,
                     fontSize: '0.9rem',
                     padding: '12px 20px',
@@ -103,6 +104,7 @@ export default function ContactPage() {
                     textDecoration: 'none',
                     width: '100%',
                     justifyContent: 'center',
+                    boxShadow: '0 4px 14px rgba(37, 211, 102, 0.3)',
                   }}
                 >
                   <MessageSquare size={16} />
@@ -111,33 +113,33 @@ export default function ContactPage() {
               </div>
 
               {/* Email Support Card */}
-              <div style={{ background: '#10121A', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '12px', padding: '24px' }}>
+              <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', borderRadius: '16px', padding: '24px', boxShadow: 'var(--shadow-subtle)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-                  <div style={{ width: '40px', height: '40px', borderRadius: '8px', background: 'rgba(255, 85, 0, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '40px', height: '40px', borderRadius: '8px', background: 'var(--accent-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Mail size={20} color="var(--accent-primary)" />
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: 0 }}>Email Support</h3>
-                    <div style={{ fontSize: '0.82rem', color: '#A39E96' }}>contact@ticketadda.in</div>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: 0, color: 'var(--text-primary)' }}>Email Support</h3>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>contact@ticketadda.in</div>
                   </div>
                 </div>
-                <p style={{ fontSize: '0.84rem', color: '#A39E96', margin: 0, lineHeight: 1.5 }}>
+                <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
                   For corporate bookings, organizer sponsorships, and official press inquiries.
                 </p>
               </div>
 
               {/* Offices & Hubs */}
-              <div style={{ background: '#10121A', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '12px', padding: '24px' }}>
+              <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-hairline)', borderRadius: '16px', padding: '24px', boxShadow: 'var(--shadow-subtle)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
                   <div style={{ width: '40px', height: '40px', borderRadius: '8px', background: 'rgba(59, 130, 246, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <MapPin size={20} color="#3B82F6" />
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: 0 }}>Hub Cities</h3>
-                    <div style={{ fontSize: '0.82rem', color: '#A39E96' }}>Bengaluru • Mumbai • Ahmedabad</div>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: 0, color: 'var(--text-primary)' }}>Hub Cities</h3>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Bengaluru • Mumbai • Ahmedabad</div>
                   </div>
                 </div>
-                <p style={{ fontSize: '0.84rem', color: '#A39E96', margin: 0, lineHeight: 1.5 }}>
+                <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
                   Ticket Adda operates field box offices and on-ground gate coordination across India&apos;s leading festival hubs.
                 </p>
               </div>
@@ -146,14 +148,15 @@ export default function ContactPage() {
             {/* Contact Message Form */}
             <div
               style={{
-                background: '#10121A',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: 'var(--bg-surface)',
+                border: '1px solid var(--border-hairline)',
                 borderRadius: '16px',
-                padding: '36px',
+                padding: '28px 20px',
+                boxShadow: 'var(--shadow-subtle)',
               }}
             >
-              <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '6px' }}>Send Us a Message</h2>
-              <p style={{ color: '#A39E96', fontSize: '0.88rem', marginBottom: '24px' }}>
+              <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '6px', color: 'var(--text-primary)' }}>Send Us a Message</h2>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginBottom: '24px' }}>
                 Fill in your details below and our team will get back to you within 2 to 4 hours.
               </p>
 
@@ -165,7 +168,7 @@ export default function ContactPage() {
                   <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#10B981', marginBottom: '8px' }}>
                     Message Dispatched!
                   </h3>
-                  <p style={{ color: '#A39E96', fontSize: '0.9rem', lineHeight: 1.5, marginBottom: '24px' }}>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.5, marginBottom: '24px' }}>
                     Thank you, <strong>{name}</strong>. Our concierge desk has received your ticket inquiry and will reply to <strong>{email}</strong> shortly.
                   </p>
                   <button
@@ -180,7 +183,7 @@ export default function ContactPage() {
               ) : (
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#A39E96', textTransform: 'uppercase', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '6px' }}>
                       Your Full Name *
                     </label>
                     <input
@@ -189,21 +192,13 @@ export default function ContactPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Priya Patel"
-                      style={{
-                        width: '100%',
-                        background: '#07080C',
-                        border: '1px solid rgba(255, 255, 255, 0.15)',
-                        borderRadius: '8px',
-                        padding: '12px 14px',
-                        color: '#FAF8F5',
-                        fontSize: '0.9rem',
-                      }}
+                      className="ta-input"
                     />
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '14px' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#A39E96', textTransform: 'uppercase', marginBottom: '6px' }}>
+                      <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '6px' }}>
                         Email Address *
                       </label>
                       <input
@@ -212,20 +207,12 @@ export default function ContactPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@example.com"
-                        style={{
-                          width: '100%',
-                          background: '#07080C',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
-                          borderRadius: '8px',
-                          padding: '12px 14px',
-                          color: '#FAF8F5',
-                          fontSize: '0.9rem',
-                        }}
+                        className="ta-input"
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#A39E96', textTransform: 'uppercase', marginBottom: '6px' }}>
+                      <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '6px' }}>
                         Mobile Number
                       </label>
                       <input
@@ -233,35 +220,19 @@ export default function ContactPage() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98765 43210"
-                        style={{
-                          width: '100%',
-                          background: '#07080C',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
-                          borderRadius: '8px',
-                          padding: '12px 14px',
-                          color: '#FAF8F5',
-                          fontSize: '0.9rem',
-                        }}
+                        className="ta-input"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#A39E96', textTransform: 'uppercase', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '6px' }}>
                       Inquiry Topic
                     </label>
                     <select
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      style={{
-                        width: '100%',
-                        background: '#07080C',
-                        border: '1px solid rgba(255, 255, 255, 0.15)',
-                        borderRadius: '8px',
-                        padding: '12px 14px',
-                        color: '#FAF8F5',
-                        fontSize: '0.9rem',
-                      }}
+                      className="ta-select"
                     >
                       <option value="Booking Inquiry / Pass Issue">Booking Inquiry / Pass Issue</option>
                       <option value="Event Organizer / Host Listing">Event Organizer / Host Listing</option>
@@ -272,7 +243,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#A39E96', textTransform: 'uppercase', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '6px' }}>
                       Message *
                     </label>
                     <textarea
@@ -281,16 +252,7 @@ export default function ContactPage() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Please include your Order Number (e.g. TA-2026-...) if referencing a booking..."
-                      style={{
-                        width: '100%',
-                        background: '#07080C',
-                        border: '1px solid rgba(255, 255, 255, 0.15)',
-                        borderRadius: '8px',
-                        padding: '12px 14px',
-                        color: '#FAF8F5',
-                        fontSize: '0.9rem',
-                        resize: 'vertical',
-                      }}
+                      className="ta-textarea"
                     />
                   </div>
 

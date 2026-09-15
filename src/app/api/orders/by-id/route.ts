@@ -13,6 +13,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getCurrentUser } from '@/lib/auth-server';
+import { generateTicketSignature, generateQrDataUrl } from '@/lib/qr';
 
 export async function GET(req: Request) {
   try {
@@ -54,10 +55,13 @@ export async function GET(req: Request) {
             ticketCode: true,
             attendeeName: true,
             attendeeEmail: true,
+            attendeePhone: true,
+            qrData: true,
+            qrSignature: true,
             status: true,
             issuedAt: true,
             ticketType: {
-              select: { id: true, name: true, category: true },
+              select: { id: true, name: true, category: true, priceInPaise: true },
             },
           },
         },
@@ -76,20 +80,54 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 });
     }
 
-    // Return a safe subset of order data (no payment credentials)
+    // Enrich tickets with verified QR codes
+    const ticketsWithQr = await Promise.all(
+      order.tickets.map(async (t) => {
+        let qrDataUrl = '';
+        if (t.qrData && t.qrData.startsWith('data:image/')) {
+          qrDataUrl = t.qrData;
+        } else {
+          const signature = t.qrSignature || generateTicketSignature(t.ticketCode, order.eventId);
+          const qrPayload = {
+            tId: t.id,
+            code: t.ticketCode,
+            eId: order.eventId,
+            type: t.ticketType?.name || 'General Pass',
+            holder: t.attendeeName,
+            sig: signature,
+          };
+          qrDataUrl = await generateQrDataUrl(qrPayload);
+          prisma.ticket
+            .update({
+              where: { id: t.id },
+              data: { qrData: qrDataUrl, qrSignature: signature },
+            })
+            .catch(() => {});
+        }
+
+        return {
+          ...t,
+          priceInPaise: t.ticketType?.priceInPaise || 0,
+          qrDataUrl,
+        };
+      })
+    );
+
+    // Return safe subset of order data with verified QR tickets
     return NextResponse.json({
       order: {
         id: order.id,
         orderNumber: order.orderNumber,
         customerName: order.customerName,
         customerEmail: order.customerEmail,
+        customerPhone: order.customerPhone,
         totalAmountInPaise: order.totalAmountInPaise,
         currency: order.currency,
         status: order.status,
         paidAt: order.paidAt,
         createdAt: order.createdAt,
         event: order.event,
-        tickets: order.tickets,
+        tickets: ticketsWithQr,
       },
     });
   } catch (error: any) {

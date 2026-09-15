@@ -123,12 +123,6 @@ export default function EventDetailPage() {
       })
       .then((data) => {
         setEvent(data.event);
-        if (data.event?.ticketTypes?.length > 0) {
-          const defaultTier = data.event.ticketTypes.find((t: TicketTier) => t.category === 'COUPLE') || data.event.ticketTypes[0];
-          if (!defaultTier.isSoldOut) {
-            setQuantities({ [defaultTier.id]: 1 });
-          }
-        }
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
@@ -159,7 +153,8 @@ export default function EventDetailPage() {
   const discountInPaise = couponDiscount ? couponDiscount.discountInPaise : 0;
   const platformFeeInPaise = subtotalInPaise > 0 ? Math.round(subtotalInPaise * 0.02) : 0;
   const gstInPaise = platformFeeInPaise > 0 ? Math.round(platformFeeInPaise * 0.18) : 0;
-  const grandTotalInPaise = Math.max(0, subtotalInPaise - discountInPaise + platformFeeInPaise + gstInPaise);
+  const convenienceFeeInPaise = platformFeeInPaise + gstInPaise;
+  const grandTotalInPaise = Math.max(0, subtotalInPaise - discountInPaise + convenienceFeeInPaise);
 
   const handleApplyCoupon = async () => {
     if (!couponCode.trim() || !event) return;
@@ -425,26 +420,22 @@ export default function EventDetailPage() {
 
       {/* Main Two-Column Layout */}
       <div
-        className="editorial-container"
+        className="editorial-container event-page-grid"
         style={{
-          marginTop: '48px',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-          gap: '48px',
-          alignItems: 'start',
+          marginTop: '36px',
         }}
       >
         {/* Left Column: Event Schedule, Pass Tiers & Details */}
-        <div style={{ gridColumn: 'span 2' }}>
+        <div style={{ minWidth: 0, width: '100%' }}>
           {/* Key Event Metadata Row */}
           <div
             className="commerce-card"
             style={{
-              padding: '24px 32px',
+              padding: '20px 24px',
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '24px',
-              marginBottom: '48px',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+              gap: '20px',
+              marginBottom: '36px',
             }}
           >
             <div>
@@ -507,17 +498,17 @@ export default function EventDetailPage() {
                     key={tier.id}
                     className="commerce-card"
                     style={{
-                      padding: '24px',
+                      padding: '20px',
                       border: qty > 0 ? '1px solid var(--accent-primary)' : '1px solid var(--border-hairline)',
                       background: qty > 0 ? 'var(--bg-surface-elevated)' : 'var(--bg-surface)',
                       display: 'flex',
                       flexWrap: 'wrap',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      gap: '20px',
+                      gap: '16px',
                     }}
                   >
-                    <div style={{ flex: 1, minWidth: '260px' }}>
+                    <div style={{ flex: '1 1 220px', minWidth: 'min(100%, 220px)' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
                         <h3 style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>{tier.name}</h3>
                         {tier.isFastFilling && (
@@ -586,10 +577,10 @@ export default function EventDetailPage() {
                             display: 'flex',
                             alignItems: 'center',
                             gap: '12px',
-                            background: '#090A0E',
+                            background: 'var(--bg-canvas, #F9FAFB)',
                             padding: '6px 12px',
-                            borderRadius: 'var(--radius-xs)',
-                            border: '1px solid var(--border-subtle)',
+                            borderRadius: '8px',
+                            border: '1.5px solid var(--border-subtle, #E5E7EB)',
                           }}
                         >
                           <button
@@ -597,12 +588,12 @@ export default function EventDetailPage() {
                             onClick={() => updateQuantity(tier.id, -1, tier.maxPerOrder)}
                             disabled={qty === 0}
                             style={{
-                              width: '26px',
-                              height: '26px',
-                              borderRadius: 'var(--radius-xs)',
-                              border: 'none',
-                              background: qty > 0 ? 'rgba(255, 255, 255, 0.08)' : 'transparent',
-                              color: '#FFFFFF',
+                              width: '28px',
+                              height: '28px',
+                              borderRadius: '6px',
+                              border: '1px solid var(--border-subtle, #E5E7EB)',
+                              background: qty > 0 ? 'var(--bg-surface, #FFFFFF)' : 'transparent',
+                              color: 'var(--text-primary, #111827)',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
@@ -613,7 +604,7 @@ export default function EventDetailPage() {
                             <Minus size={13} />
                           </button>
 
-                          <span style={{ fontWeight: 700, fontSize: '0.96rem', minWidth: '18px', textAlign: 'center' }}>
+                          <span style={{ fontWeight: 700, fontSize: '1rem', minWidth: '20px', textAlign: 'center', color: 'var(--text-primary, #111827)' }}>
                             {qty}
                           </span>
 
@@ -622,11 +613,11 @@ export default function EventDetailPage() {
                             onClick={() => updateQuantity(tier.id, 1, Math.min(tier.maxPerOrder, tier.remaining))}
                             disabled={qty >= tier.maxPerOrder || qty >= tier.remaining}
                             style={{
-                              width: '26px',
-                              height: '26px',
-                              borderRadius: 'var(--radius-xs)',
+                              width: '28px',
+                              height: '28px',
+                              borderRadius: '6px',
                               border: 'none',
-                              background: 'var(--accent-primary)',
+                              background: 'var(--accent-primary, #FF5500)',
                               color: '#FFFFFF',
                               display: 'flex',
                               alignItems: 'center',
@@ -644,45 +635,15 @@ export default function EventDetailPage() {
               })}
             </div>
           </div>
-
-          {/* Event Narrative Description */}
-          <div className="commerce-card" style={{ padding: '36px', marginBottom: '40px' }}>
-            <h3 style={{ fontSize: '1.4rem', marginBottom: '16px' }}>Event Experience</h3>
-            <div style={{ color: 'var(--text-secondary)', lineHeight: 1.75, fontSize: '0.98rem', whiteSpace: 'pre-line' }}>
-              {event.description}
-            </div>
-
-            {event.tags && event.tags.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '28px' }}>
-                {event.tags.map((tag, idx) => (
-                  <span key={idx} className="tag-badge">
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Terms & Admission Policy */}
-          {event.termsConditions && (
-            <div className="commerce-card" style={{ padding: '28px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                <Info size={16} color="var(--accent-primary)" />
-                <h4 style={{ fontSize: '1rem', color: 'var(--text-primary)' }}>Important Admission Terms</h4>
-              </div>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.86rem', lineHeight: 1.65, whiteSpace: 'pre-line' }}>
-                {event.termsConditions}
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Right Column: Checkout Drawer / Order Summary */}
-        <div style={{ position: 'sticky', top: '100px' }}>
+        <div style={{ position: 'relative', width: '100%', minWidth: 0 }}>
           <div
+            id="checkout-card"
             className="commerce-card"
             style={{
-              padding: '32px',
+              padding: '24px',
               border: '1px solid var(--border-subtle)',
               boxShadow: 'var(--shadow-editorial)',
             }}
@@ -733,16 +694,16 @@ export default function EventDetailPage() {
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <input
                       type="text"
-                      placeholder="Promo Code (e.g. DANDIYA100)"
+                      placeholder="Enter Promo Code"
                       value={couponCode}
                       onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                       style={{
                         flex: 1,
-                        background: '#090A0E',
-                        border: '1px solid var(--border-subtle)',
+                        background: 'var(--bg-canvas, #F9FAFB)',
+                        border: '1px solid var(--border-subtle, #E5E7EB)',
                         padding: '10px 14px',
-                        borderRadius: 'var(--radius-xs)',
-                        color: '#FFFFFF',
+                        borderRadius: '8px',
+                        color: 'var(--text-primary, #111827)',
                         fontSize: '0.84rem',
                         textTransform: 'uppercase',
                       }}
@@ -789,59 +750,55 @@ export default function EventDetailPage() {
                     <span>₹{(subtotalInPaise / 100).toFixed(2)}</span>
                   </div>
 
-                  {discountInPaise > 0 && (
-                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--status-success)' }}>
-                      <span>Discount</span>
-                      <span>-₹{(discountInPaise / 100).toFixed(2)}</span>
+                  {couponDiscount && couponDiscount.discountInPaise > 0 && (
+                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--status-success)', fontWeight: 600 }}>
+                      <span>Promo Discount</span>
+                      <span>-₹{(couponDiscount.discountInPaise / 100).toFixed(2)}</span>
                     </div>
                   )}
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
-                    <span>Platform Fee (2%)</span>
-                    <span>₹{(platformFeeInPaise / 100).toFixed(2)}</span>
-                  </div>
-
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
-                    <span>GST (18% on fee)</span>
-                    <span>₹{(gstInPaise / 100).toFixed(2)}</span>
+                    <span>Convenience Fee (incl. GST)</span>
+                    <span>₹{(convenienceFeeInPaise / 100).toFixed(2)}</span>
                   </div>
 
                   <div
                     style={{
                       display: 'flex',
                       justifyContent: 'space-between',
-                      color: 'var(--text-primary)',
+                      fontSize: '1.15rem',
                       fontWeight: 800,
-                      fontSize: '1.2rem',
-                      paddingTop: '10px',
-                      borderTop: '1px dashed var(--border-subtle)',
+                      color: 'var(--text-primary)',
+                      marginTop: '8px',
+                      paddingTop: '8px',
+                      borderTop: '1px dashed var(--border-hairline)',
                     }}
                   >
-                    <span>Payable Total</span>
+                    <span>Total Amount</span>
                     <span style={{ color: 'var(--accent-primary)' }}>
                       ₹{(grandTotalInPaise / 100).toFixed(2)}
                     </span>
                   </div>
                 </div>
 
-                {/* Attendee Contact Inputs */}
+                {/* Customer Details for Pass Delivery */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '24px' }}>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                    Primary Pass Holder
+                  <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                    Primary Attendee Pass Holder
                   </div>
 
                   <input
                     type="text"
                     required
-                    placeholder="Full Name"
+                    placeholder="Full Name (for entry pass)"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     style={{
-                      background: '#090A0E',
-                      border: '1px solid var(--border-subtle)',
+                      background: 'var(--bg-canvas, #F9FAFB)',
+                      border: '1px solid var(--border-subtle, #E5E7EB)',
                       padding: '10px 14px',
-                      borderRadius: 'var(--radius-xs)',
-                      color: '#FFFFFF',
+                      borderRadius: '8px',
+                      color: 'var(--text-primary, #111827)',
                       fontSize: '0.88rem',
                     }}
                   />
@@ -849,15 +806,15 @@ export default function EventDetailPage() {
                   <input
                     type="email"
                     required
-                    placeholder="Email for digital pass & QR delivery"
+                    placeholder="Email Address (passes sent here)"
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                     style={{
-                      background: '#090A0E',
-                      border: '1px solid var(--border-subtle)',
+                      background: 'var(--bg-canvas, #F9FAFB)',
+                      border: '1px solid var(--border-subtle, #E5E7EB)',
                       padding: '10px 14px',
-                      borderRadius: 'var(--radius-xs)',
-                      color: '#FFFFFF',
+                      borderRadius: '8px',
+                      color: 'var(--text-primary, #111827)',
                       fontSize: '0.88rem',
                     }}
                   />
@@ -869,11 +826,11 @@ export default function EventDetailPage() {
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     style={{
-                      background: '#090A0E',
-                      border: '1px solid var(--border-subtle)',
+                      background: 'var(--bg-canvas, #F9FAFB)',
+                      border: '1px solid var(--border-subtle, #E5E7EB)',
                       padding: '10px 14px',
-                      borderRadius: 'var(--radius-xs)',
-                      color: '#FFFFFF',
+                      borderRadius: '8px',
+                      color: 'var(--text-primary, #111827)',
                       fontSize: '0.88rem',
                     }}
                   />
@@ -928,6 +885,94 @@ export default function EventDetailPage() {
           </div>
         </div>
       </div>
+
+      {/* Narrative & Policy Sections Below Main Booking Engine */}
+      <div className="editorial-container" style={{ marginTop: '40px', maxWidth: '1000px' }}>
+        {/* Event Narrative Description */}
+        <div className="commerce-card" style={{ padding: '36px', marginBottom: '32px' }}>
+          <h3 style={{ fontSize: '1.4rem', marginBottom: '16px' }}>Event Experience</h3>
+          <div style={{ color: 'var(--text-secondary)', lineHeight: 1.75, fontSize: '0.98rem', whiteSpace: 'pre-line' }}>
+            {event.description}
+          </div>
+
+          {event.tags && event.tags.length > 0 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '28px' }}>
+              {event.tags.map((tag, idx) => (
+                <span key={idx} className="tag-badge">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Terms & Admission Policy */}
+        {event.termsConditions && (
+          <div className="commerce-card" style={{ padding: '28px', marginBottom: '40px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
+              <Info size={16} color="var(--accent-primary)" />
+              <h4 style={{ fontSize: '1rem', color: 'var(--text-primary)' }}>Important Admission Terms</h4>
+            </div>
+            <div style={{ color: 'var(--text-muted)', fontSize: '0.86rem', lineHeight: 1.65, whiteSpace: 'pre-line' }}>
+              {event.termsConditions}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* MOBILE STICKY CHECKOUT BAR (Locked to Bottom on Mobile When Passes Selected) */}
+      {totalTickets > 0 && (
+        <div
+          className="mobile-sticky-checkout-bar"
+          style={{
+            position: 'fixed',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            zIndex: 95,
+            background: 'rgba(255, 255, 255, 0.96)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+            borderTop: '1px solid #E5E7EB',
+            padding: '12px 18px',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.12)',
+          }}
+        >
+          <div>
+            <div style={{ fontSize: '0.76rem', color: '#6B7280', fontWeight: 600 }}>
+              {totalTickets} {totalTickets > 1 ? 'Passes' : 'Pass'} Selected
+            </div>
+            <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#111827' }}>
+              ₹{(grandTotalInPaise / 100).toFixed(0)}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              const el = document.getElementById('checkout-card');
+              if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+            className="ta-btn-primary"
+            style={{
+              padding: '10px 22px',
+              fontSize: '0.92rem',
+              fontWeight: 800,
+              boxShadow: '0 4px 14px rgba(255, 85, 0, 0.35)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            <span>Complete Order</span>
+            <ArrowRight size={15} />
+          </button>
+        </div>
+      )}
 
       {/* Cashfree Loading Overlay — shown while SDK initializes */}
       {processingOrder && paymentStep && (

@@ -20,8 +20,8 @@ function ForbiddenContent() {
   return (
     <div
       style={{
-        background: '#07080C',
-        color: '#FAF8F5',
+        background: 'var(--bg-canvas, #FAFAF8)',
+        color: 'var(--text-primary, #111827)',
         minHeight: '85vh',
         display: 'flex',
         alignItems: 'center',
@@ -36,9 +36,10 @@ function ForbiddenContent() {
           width: '100%',
           textAlign: 'center',
           padding: '48px 36px',
-          background: '#0E1017',
-          border: '1px solid rgba(255, 85, 0, 0.25)',
-          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.8)',
+          background: 'var(--bg-surface, #FFFFFF)',
+          border: '1px solid var(--border-subtle, #E5E7EB)',
+          borderRadius: '16px',
+          boxShadow: '0 8px 30px rgba(0, 0, 0, 0.06)',
         }}
       >
         <div
@@ -46,15 +47,15 @@ function ForbiddenContent() {
             width: '64px',
             height: '64px',
             borderRadius: '50%',
-            background: 'rgba(255, 85, 0, 0.12)',
-            border: '1px solid rgba(255, 85, 0, 0.3)',
+            background: 'rgba(239, 68, 68, 0.1)',
+            border: '1px solid rgba(239, 68, 68, 0.25)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 20px',
           }}
         >
-          <ShieldAlert size={32} color="var(--accent-primary)" />
+          <ShieldAlert size={32} color="#EF4444" />
         </div>
 
         <span className="ta-badge ta-badge-red" style={{ marginBottom: '14px' }}>
@@ -67,7 +68,7 @@ function ForbiddenContent() {
             fontWeight: 800,
             letterSpacing: '-0.02em',
             marginBottom: '12px',
-            color: '#FAF8F5',
+            color: 'var(--text-primary, #111827)',
           }}
         >
           ACCESS RESTRICTED
@@ -76,7 +77,7 @@ function ForbiddenContent() {
         <p
           style={{
             fontSize: '0.94rem',
-            color: '#A39E96',
+            color: 'var(--text-secondary, #4B5563)',
             lineHeight: 1.6,
             marginBottom: '32px',
           }}
@@ -85,12 +86,12 @@ function ForbiddenContent() {
         </p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <Link href="/login" className="ta-btn-primary" style={{ width: '100%' }}>
+          <Link href="/login" className="ta-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
             <LogIn size={16} />
             <span>Sign In with Another Account</span>
           </Link>
 
-          <Link href="/" className="ta-btn-secondary" style={{ width: '100%' }}>
+          <Link href="/" className="ta-btn-secondary" style={{ width: '100%', justifyContent: 'center' }}>
             <ArrowLeft size={16} />
             <span>Back to Homepage</span>
           </Link>
@@ -100,9 +101,9 @@ function ForbiddenContent() {
           style={{
             marginTop: '28px',
             paddingTop: '20px',
-            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+            borderTop: '1px solid var(--border-subtle, #E5E7EB)',
             fontSize: '0.82rem',
-            color: '#68645E',
+            color: 'var(--text-muted, #9CA3AF)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -119,8 +120,9 @@ function ForbiddenContent() {
 
 export default function ForbiddenPage() {
   return (
-    <Suspense fallback={<div style={{ background: '#07080C', color: '#FAF8F5', minHeight: '80vh', textAlign: 'center', padding: '60px' }}>Loading...</div>}>
+    <Suspense fallback={<div style={{ background: 'var(--bg-canvas, #FAFAF8)', color: 'var(--text-primary, #111827)', minHeight: '80vh', textAlign: 'center', padding: '60px' }}>Loading...</div>}>
       <ForbiddenContent />
     </Suspense>
   );
 }
+
