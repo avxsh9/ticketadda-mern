@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import NetworkStatusNotifier from '@/components/NetworkStatusNotifier';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -58,6 +59,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icon.png?v=3" />
       </head>
       <body className="bg-ambient-grid" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <NetworkStatusNotifier />
         <Navbar />
         <main style={{ flex: 1 }}>{children}</main>
         <Footer />

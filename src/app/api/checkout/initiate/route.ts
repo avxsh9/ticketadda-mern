@@ -52,9 +52,38 @@ export async function POST(req: Request) {
     }
 
     // -----------------------------------------------------------------------
-    // 2. Fetch ticket types from DB — server-side price authority
+    // 2. Strict Email Verification Security Check
     // -----------------------------------------------------------------------
     const sessionUser = await getCurrentUser();
+    const cleanCustomerEmail = customerEmail.toLowerCase().trim();
+
+    // If not authenticated with this email, verify that an OTP was verified within the last 30 minutes
+    const isSessionEmailMatch = sessionUser && sessionUser.email.toLowerCase().trim() === cleanCustomerEmail;
+    if (!isSessionEmailMatch) {
+      const recentOtp = await prisma.otpVerification.findFirst({
+        where: {
+          identifier: cleanCustomerEmail,
+          purpose: { in: ['CHECKOUT_VERIFICATION', 'LOGIN', 'SIGNUP', 'VERIFICATION'] },
+          usedAt: {
+            gte: new Date(Date.now() - 30 * 60 * 1000), // verified within last 30 mins
+          },
+        },
+      });
+
+      if (!recentOtp) {
+        return NextResponse.json(
+          {
+            error: 'Security verification required: Please verify the OTP code sent to your email to confirm ticket pass delivery.',
+            requireEmailVerification: true,
+          },
+          { status: 403 }
+        );
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. Fetch ticket types from DB — server-side price authority
+    // -----------------------------------------------------------------------
     const ticketTypeIds = items.map((i: any) => i.ticketTypeId);
 
     const dbTicketTypes = await prisma.ticketType.findMany({

@@ -23,6 +23,9 @@ import {
   Ticket,
   QrCode,
   Check,
+  Mail,
+  AlertTriangle,
+  X,
 } from 'lucide-react';
 
 
@@ -101,11 +104,40 @@ export default function EventDetailPage() {
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [paymentStep, setPaymentStep] = useState<string | null>(null);
 
+  // Auth & OTP verification states
+  const [currentUser, setCurrentUser] = useState<any>(null);
+  const [otpModalOpen, setOtpModalOpen] = useState(false);
+  const [otpCode, setOtpCode] = useState('');
+  const [otpSending, setOtpSending] = useState(false);
+  const [otpVerifying, setOtpVerifying] = useState(false);
+  const [otpError, setOtpError] = useState<string | null>(null);
+  const [otpCooldown, setOtpCooldown] = useState(0);
+
+  useEffect(() => {
+    if (otpCooldown <= 0) return;
+    const timer = setInterval(() => {
+      setOtpCooldown((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [otpCooldown]);
+
+  const getNetworkErrorMessage = (err: any) => {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      return 'Internet Connection Issue: Aapka network connection disconnect ho gaya hai. Please apna WiFi ya mobile data check karein.';
+    }
+    const msg = err?.message || '';
+    if (msg.includes('Failed to fetch') || msg.includes('NetworkError') || msg.includes('Load failed') || msg.toLowerCase().includes('network')) {
+      return 'Internet Connection Issue: Network communication failed ya internet unstable hai. Please internet check karke dobara try karein.';
+    }
+    return msg || 'Something went wrong. Please try again.';
+  };
+
   useEffect(() => {
     fetch('/api/auth/me')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data?.user) {
+          setCurrentUser(data.user);
           if (data.user.name) setCustomerName((prev) => prev || data.user.name);
           if (data.user.email) setCustomerEmail((prev) => prev || data.user.email);
           if (data.user.phone) setCustomerPhone((prev) => prev || data.user.phone);
@@ -210,25 +242,96 @@ export default function EventDetailPage() {
   };
 
   /**
-   * Main checkout handler:
-   * 1. Calls /api/checkout/initiate → gets paymentSessionId from server
-   * 2. Opens Cashfree JS SDK payment sheet
-   * 3. Cashfree handles payment + redirects to /api/checkout/cashfree/return
+   * Dispatches 6-digit verification code to customer's email before payment
    */
-  const handleInitiateCheckout = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!event || totalTickets === 0) return;
+  const sendCheckoutOtp = async () => {
+    setOtpSending(true);
+    setOtpError(null);
+    try {
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        throw new Error('Internet Connection Issue: Aapka network offline hai. Please check your internet connection.');
+      }
+      const res = await fetch('/api/checkout/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: customerEmail.trim(),
+          name: customerName.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to send verification code');
+      }
+      setOtpCooldown(data.cooldownSeconds || 60);
+    } catch (err: any) {
+      setOtpError(getNetworkErrorMessage(err));
+    } finally {
+      setOtpSending(false);
+    }
+  };
 
-    if (!customerName.trim() || !customerEmail.trim() || !customerPhone.trim()) {
-      setCheckoutError('Please provide your full name, email and mobile number.');
+  /**
+   * Verifies 6-digit OTP, creates session, and immediately executes payment checkout
+   */
+  const handleVerifyCheckoutOtp = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!otpCode.trim() || otpCode.trim().length !== 6) {
+      setOtpError('Please enter the full 6-digit verification code.');
       return;
     }
 
-    setProcessingOrder(true);
-    setCheckoutError(null);
-    setPaymentStep('Preparing your order...');
+    setOtpVerifying(true);
+    setOtpError(null);
 
     try {
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        throw new Error('Internet Connection Issue: Aapka network offline hai. Please check your internet connection.');
+      }
+
+      const res = await fetch('/api/checkout/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: customerEmail.trim(),
+          otp: otpCode.trim(),
+          name: customerName.trim(),
+          phone: customerPhone.trim(),
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Invalid verification code');
+      }
+
+      // Successfully verified!
+      setCurrentUser(data.user);
+      setOtpModalOpen(false);
+      setOtpCode('');
+
+      // Immediately continue with Cashfree checkout
+      await executeCashfreeCheckout();
+    } catch (err: any) {
+      setOtpError(getNetworkErrorMessage(err));
+    } finally {
+      setOtpVerifying(false);
+    }
+  };
+
+  /**
+   * Executes Cashfree order creation and launches payment SDK
+   */
+  const executeCashfreeCheckout = async () => {
+    setProcessingOrder(true);
+    setCheckoutError(null);
+    setPaymentStep('Securing your pass reservation...');
+
+    try {
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        throw new Error('Internet Connection Issue: Aapka device offline hai. Please check your internet connection.');
+      }
+
       const items = selectedTiers.map((t) => ({
         ticketTypeId: t.id,
         quantity: quantities[t.id],
@@ -239,7 +342,7 @@ export default function EventDetailPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          eventId: event.id,
+          eventId: event!.id,
           items,
           customerName: customerName.trim(),
           customerEmail: customerEmail.trim(),
@@ -250,6 +353,11 @@ export default function EventDetailPage() {
 
       const data = await res.json();
       if (!res.ok) {
+        if (data.requireEmailVerification) {
+          setOtpModalOpen(true);
+          await sendCheckoutOtp();
+          throw new Error('Please verify your email code to confirm pass delivery.');
+        }
         throw new Error(data.error || 'Checkout initiation failed');
       }
 
@@ -269,28 +377,66 @@ export default function EventDetailPage() {
       });
 
       // Step 4: Open Cashfree payment checkout
-      // Cashfree will redirect to the returnUrl defined server-side
       const checkoutResult = await cashfreeInstance.checkout({
         paymentSessionId: cfData.paymentSessionId,
-        redirectTarget: '_self', // Redirect current tab
+        redirectTarget: '_self',
       });
 
-      // If checkout returns without redirect (rare), handle error
       if (checkoutResult?.error) {
         throw new Error(checkoutResult.error.message || 'Payment was not completed');
       }
 
-      // For popup mode or early return — redirect to return page
       if (checkoutResult?.paymentDetails) {
         router.push(`/payment/return?status=pending&orderId=${data.order.id}&orderNumber=${data.order.orderNumber}`);
       }
-
     } catch (err: any) {
       console.error('[Checkout] Error:', err);
-      setCheckoutError(err.message || 'Something went wrong. Please try again.');
+      setCheckoutError(getNetworkErrorMessage(err));
       setProcessingOrder(false);
       setPaymentStep(null);
     }
+  };
+
+  /**
+   * Main checkout form submission handler:
+   * 1. Validates inputs & email format
+   * 2. If email is not authenticated, dispatches OTP & prompts verification modal
+   * 3. If email is verified, proceeds directly to Cashfree
+   */
+  const handleInitiateCheckout = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!event || totalTickets === 0) return;
+
+    if (!customerName.trim() || !customerEmail.trim() || !customerPhone.trim()) {
+      setCheckoutError('Please provide your full name, email and mobile number.');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(customerEmail.trim())) {
+      setCheckoutError('Please enter a valid email address.');
+      return;
+    }
+
+    const cleanPhone = customerPhone.trim().replace(/\D/g, '');
+    if (cleanPhone.length < 10) {
+      setCheckoutError('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
+    // Check if current user is already authenticated with this exact email
+    const isEmailVerified = currentUser && currentUser.email?.toLowerCase().trim() === customerEmail.toLowerCase().trim();
+
+    if (!isEmailVerified) {
+      // Prompt Email OTP verification modal to prevent tickets going to mistyped emails
+      setCheckoutError(null);
+      setOtpModalOpen(true);
+      await sendCheckoutOtp();
+      return;
+    }
+
+    // Already authenticated & verified — execute payment directly
+    await executeCashfreeCheckout();
   };
 
   if (loading) {
@@ -818,6 +964,19 @@ export default function EventDetailPage() {
                       fontSize: '0.88rem',
                     }}
                   />
+                  {customerEmail && (
+                    <div style={{ fontSize: '0.74rem', display: 'flex', alignItems: 'center', gap: '6px', marginTop: '-4px' }}>
+                      {currentUser && currentUser.email?.toLowerCase().trim() === customerEmail.toLowerCase().trim() ? (
+                        <span style={{ color: '#059669', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
+                          <CheckCircle2 size={13} color="#059669" /> Verified Email ({currentUser.name})
+                        </span>
+                      ) : (
+                        <span style={{ color: '#D97706', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
+                          <Lock size={12} color="#D97706" /> 6-digit email OTP verification required before payment
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   <input
                     type="tel"
@@ -1040,6 +1199,234 @@ export default function EventDetailPage() {
           >
             <ShieldCheck size={14} color="#22c55e" />
             <span>Secured by Cashfree Payments • 256-bit SSL</span>
+          </div>
+        </div>
+      )}
+
+      {/* EMAIL OTP VERIFICATION MODAL (MANDATORY FOR UNVERIFIED GUESTS) */}
+      {otpModalOpen && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.65)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            zIndex: 99999,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+            animation: 'mobileDrawerFadeIn 0.2s ease forwards',
+          }}
+        >
+          <div
+            style={{
+              background: '#FFFFFF',
+              borderRadius: '24px',
+              padding: '28px 24px',
+              maxWidth: '460px',
+              width: '100%',
+              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+              position: 'relative',
+              animation: 'mobileDrawerSlideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            }}
+          >
+            {/* Close modal */}
+            <button
+              type="button"
+              onClick={() => {
+                setOtpModalOpen(false);
+                setProcessingOrder(false);
+              }}
+              style={{
+                position: 'absolute',
+                top: '16px',
+                right: '16px',
+                background: '#F4F4F5',
+                border: 'none',
+                borderRadius: '50%',
+                width: '32px',
+                height: '32px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                color: '#71717A',
+              }}
+              aria-label="Close verification modal"
+            >
+              <X size={16} />
+            </button>
+
+            {/* Icon & Title */}
+            <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+              <div
+                style={{
+                  width: '54px',
+                  height: '54px',
+                  borderRadius: '50%',
+                  background: 'var(--accent-soft)',
+                  border: '2px solid rgba(255, 85, 0, 0.2)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  margin: '0 auto 14px',
+                }}
+              >
+                <Mail size={26} color="var(--accent-primary)" />
+              </div>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#111827', marginBottom: '6px' }}>
+                Verify Pass Delivery Email
+              </h3>
+              <p style={{ fontSize: '0.84rem', color: '#6B7280', lineHeight: 1.5 }}>
+                We sent a 6-digit security code to{' '}
+                <strong style={{ color: '#111827' }}>{customerEmail}</strong>. Please enter the code below to confirm correct pass delivery.
+              </p>
+            </div>
+
+            {/* Error Message */}
+            {otpError && (
+              <div
+                style={{
+                  background: '#FEF2F2',
+                  border: '1px solid #FCA5A5',
+                  borderRadius: '12px',
+                  padding: '10px 14px',
+                  color: '#DC2626',
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
+                  marginBottom: '16px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                }}
+              >
+                <AlertTriangle size={16} style={{ flexShrink: 0 }} />
+                <span>{otpError}</span>
+              </div>
+            )}
+
+            {/* OTP Input Form */}
+            <form onSubmit={handleVerifyCheckoutOtp}>
+              <div style={{ marginBottom: '20px' }}>
+                <label
+                  style={{
+                    display: 'block',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.04em',
+                    color: '#4B5563',
+                    marginBottom: '8px',
+                    textAlign: 'center',
+                  }}
+                >
+                  Enter 6-Digit Code
+                </label>
+                <input
+                  type="text"
+                  maxLength={6}
+                  value={otpCode}
+                  onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="• • • • • •"
+                  autoFocus
+                  style={{
+                    width: '100%',
+                    textAlign: 'center',
+                    fontSize: '1.6rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.35em',
+                    padding: '12px',
+                    borderRadius: '14px',
+                    border: '2px solid #E5E7EB',
+                    outline: 'none',
+                    background: '#F9FAFB',
+                    color: '#111827',
+                    transition: 'border-color 0.2s',
+                  }}
+                  onFocus={(e) => (e.target.style.borderColor = 'var(--accent-primary)')}
+                  onBlur={(e) => (e.target.style.borderColor = '#E5E7EB')}
+                />
+              </div>
+
+              {/* Submit CTA */}
+              <button
+                type="submit"
+                disabled={otpVerifying || otpCode.length !== 6}
+                className="ta-btn-primary"
+                style={{
+                  width: '100%',
+                  padding: '13px',
+                  fontSize: '0.94rem',
+                  fontWeight: 700,
+                  borderRadius: '14px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                }}
+              >
+                {otpVerifying ? (
+                  <>
+                    <Sparkles size={16} style={{ animation: 'spin 1.5s linear infinite' }} />
+                    <span>Verifying Code...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Verify & Continue to Payment</span>
+                    <ArrowRight size={16} />
+                  </>
+                )}
+              </button>
+
+              {/* Resend Code & Change Email */}
+              <div style={{ marginTop: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.8rem' }}>
+                <button
+                  type="button"
+                  disabled={otpCooldown > 0 || otpSending}
+                  onClick={sendCheckoutOtp}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: otpCooldown > 0 ? '#9CA3AF' : 'var(--accent-primary)',
+                    fontWeight: 700,
+                    cursor: otpCooldown > 0 ? 'not-allowed' : 'pointer',
+                    padding: 0,
+                  }}
+                >
+                  {otpSending
+                    ? 'Sending code...'
+                    : otpCooldown > 0
+                    ? `Resend in ${otpCooldown}s`
+                    : 'Resend Code'}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOtpModalOpen(false);
+                    setProcessingOrder(false);
+                  }}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: '#6B7280',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    padding: 0,
+                  }}
+                >
+                  Change Email
+                </button>
+              </div>
+            </form>
+
+            {/* Trust Footnote */}
+            <div style={{ marginTop: '20px', paddingTop: '14px', borderTop: '1px solid #F3F4F6', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '0.74rem', color: '#9CA3AF' }}>
+              <ShieldCheck size={14} color="#10B981" />
+              <span>Safe & Secure Checkout • Encrypted Passes</span>
+            </div>
           </div>
         </div>
       )}
